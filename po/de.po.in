@@ -46,9 +46,9 @@
 # Anonymous <anonymous@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-16 23:26+0100\n"
 "PO-Revision-Date: 2026-11-24 19:57+0000\n"
 "Last-Translator: Anonymous <anonymous@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -1782,7 +1782,8 @@ msgid "_Keep orientation to the North"
 msgstr "_Nordorientierung"
 
 msgid "Switches map orientation to the north or the vehicle"
-msgstr "Die Kartenorientierung zwischen Norden und Fahrzeugausrichtung wechseln"
+msgstr ""
+"Die Kartenorientierung zwischen Norden und Fahrzeugausrichtung wechseln"
 
 msgid "_Roadbook"
 msgstr "_Wegbeschreibung"
@@ -2199,6 +2200,9 @@ msgstr "Achtung Blitzer!"
 #. warning told
 msgid "Please decrease your speed"
 msgstr "Bitte Geschwindigkeit verringern"
+
+msgid "no destination"
+msgstr ""
 
 msgid "Vehicle Position"
 msgstr "Fahrzeugposition"
