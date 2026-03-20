@@ -3373,6 +3373,8 @@ static void osd_text_draw(struct osd_priv_common *opc, struct navit *navit, stru
     char *str, *last, *next, *value, *absbegin;
     int do_draw = opc->osd_item.do_draw;
     struct attr attr, vehicle_attr, maxspeed_attr, imperial_attr;
+    struct attr destination_description_attr, destination_town_attr, destination_street_attr,
+        destination_house_number_attr;
     struct navigation *nav = NULL;
     struct tracking *tracking = NULL;
     struct map *nav_map = NULL;
@@ -3437,6 +3439,8 @@ static void osd_text_draw(struct osd_priv_common *opc, struct navit *navit, stru
                     value = osd_text_format_attr(&attr, oti->format, imperial);
                 }
             }
+
+            //  tracking section
         } else if (oti->section == attr_tracking) {
             if (navit) {
                 tracking = navit_get_tracking(navit);
@@ -3467,7 +3471,9 @@ static void osd_text_draw(struct osd_priv_common *opc, struct navit *navit, stru
                 }
             }
 
+            //  navit section
         } else if (oti->section == attr_navit) {
+            //  messages
             if (oti->attr_typ == attr_message) {
                 struct message *msg;
                 int len, offset;
@@ -3495,6 +3501,46 @@ static void osd_text_draw(struct osd_priv_common *opc, struct navit *navit, stru
 
                 value[len] = '\0';
             }
+
+            // destination_description
+            if (oti->attr_typ == attr_destination_description) {
+                if (navit_get_attr(navit, attr_destination_description, &destination_description_attr, NULL)) {
+                    value = g_strdup(destination_description_attr.u.str);
+                } else {
+                    value = g_strdup(_("no destination"));
+                }
+                dbg(lvl_debug, "value destination description: '%s'", value);
+            }  // destination_description
+
+            // destination_town
+            if (oti->attr_typ == attr_destination_town) {
+                if (navit_get_attr(navit, attr_destination_town, &destination_town_attr, NULL)) {
+                    value = g_strdup(destination_town_attr.u.str);
+                } else {
+                    value = g_strdup(_("no destination"));
+                }
+                dbg(lvl_debug, "value destination town: '%s'", value);
+            }  // destination_town
+
+            // destination_street
+            if (oti->attr_typ == attr_destination_street) {
+                if (navit_get_attr(navit, attr_destination_street, &destination_street_attr, NULL)) {
+                    value = g_strdup(destination_street_attr.u.str);
+                } else {
+                    value = g_strdup(_("no destination"));
+                }
+                dbg(lvl_debug, "value destination street: '%s'", value);
+            }  // destination_street
+
+            // destination_house_number
+            if (oti->attr_typ == attr_destination_house_number) {
+                if (navit_get_attr(navit, attr_destination_house_number, &destination_house_number_attr, NULL)) {
+                    value = g_strdup(destination_house_number_attr.u.str);
+                } else {
+                    value = g_strdup(_("no destination"));
+                }
+                dbg(lvl_debug, "value destination house_number: '%s'", value);
+            }  // destination_house_number
         }
 
         next = g_strdup_printf("%s%s", str ? str : "", value ? value : " ");
@@ -4033,6 +4079,7 @@ static void osd_volume_click(struct osd_priv_common *opc, struct navit *nav, int
         osd_volume_draw(opc, nav, NULL);
     }
 }
+
 static void osd_volume_init(struct osd_priv_common *opc, struct navit *nav) {
     struct volume *this = (struct volume *)opc->data;
 
