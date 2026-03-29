@@ -26,8 +26,26 @@
 <!ATTLIST navit drag_bitmap CDATA #IMPLIED>
 <!ATTLIST navit default_layout CDATA #IMPLIED>
 <!ATTLIST navit tunnel_nightlayout CDATA #IMPLIED>
-<!ATTLIST navit nightlayout_auto CDATA #IMPLIED>
+<!ATTLIST navit layout_daynightauto CDATA #IMPLIED>
 <!ATTLIST navit sunrise_degrees CDATA #IMPLIED>
+<!ATTLIST navit autozoom CDATA #IMPLIED>
+<!ATTLIST navit autozoom_active CDATA #IMPLIED>
+<!ATTLIST navit flags CDATA #IMPLIED>
+<!ATTLIST navit flags_graphics CDATA #IMPLIED>
+<!ATTLIST navit follow CDATA #IMPLIED>
+<!ATTLIST navit follow_cursor CDATA #IMPLIED>
+<!ATTLIST navit imperial CDATA #IMPLIED>
+<!ATTLIST navit layout_name CDATA #IMPLIED>
+<!ATTLIST navit map_border CDATA #IMPLIED>
+<!ATTLIST navit message CDATA #IMPLIED>
+<!ATTLIST navit osd_configuration CDATA #IMPLIED>
+<!ATTLIST navit pitch CDATA #IMPLIED>
+<!ATTLIST navit radius CDATA #IMPLIED>
+<!ATTLIST navit timeout CDATA #IMPLIED>
+<!ATTLIST navit use_mousewheel CDATA #IMPLIED>
+<!ATTLIST navit waypoints_flag CDATA #IMPLIED>
+<!ATTLIST navit zoom_min CDATA #IMPLIED>
+<!ATTLIST navit zoom_max CDATA #IMPLIED>
 <!ELEMENT gui ANY>
 <!ATTLIST gui type CDATA #REQUIRED>
 <!ATTLIST gui menubar CDATA #IMPLIED>
@@ -74,9 +92,10 @@
 <!ATTLIST tracking cdf_histsize CDATA #IMPLIED>
 <!ELEMENT route EMPTY>
 <!ATTLIST route destination_distance CDATA #IMPLIED>
-<!ELEMENT roadprofile (announcement*)>
+<!ELEMENT roadprofile EMPTY>
 <!ATTLIST roadprofile item_types CDATA #REQUIRED>
 <!ATTLIST roadprofile speed CDATA #REQUIRED>
+<!ATTLIST roadprofile maxspeed CDATA #IMPLIED>
 <!ELEMENT speed EMPTY>
 <!ATTLIST speed type CDATA #REQUIRED>
 <!ATTLIST speed value CDATA #REQUIRED>
@@ -86,9 +105,6 @@
 <!ATTLIST announce level0 CDATA #IMPLIED>
 <!ATTLIST announce level1 CDATA #IMPLIED>
 <!ATTLIST announce level2 CDATA #IMPLIED>
-<!ATTLIST announce unit CDATA #REQUIRED>
-<!ELEMENT announcement EMPTY>
-<!ATTLIST announcement level CDATA #REQUIRED>
 <!ELEMENT speech EMPTY>
 <!ATTLIST speech active CDATA #REQUIRED>
 <!ATTLIST speech type CDATA #REQUIRED>
