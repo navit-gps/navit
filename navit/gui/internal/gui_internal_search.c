@@ -341,6 +341,9 @@ static void gui_internal_search_idle(struct gui_priv *this, char *wm_name, struc
     struct widget *search_input = NULL;
     struct widget *menu, *resultlist_row, *resultlist_entry;
 
+    gchar *town_label;
+    int town_label_level = 1;
+
     res = search_list_get_result(this->sl);
     if (!res) {
         gui_internal_search_idle_end(this);
@@ -364,8 +367,16 @@ static void gui_internal_search_idle(struct gui_priv *this, char *wm_name, struc
         result_sublabel = town_display_label(res, 2, 1);
     } else if (!strcmp(wm_name, "House number")) {
         item_name = res->house_number->house_number;
-        result_main_label = g_strdup_printf("%s, %s", item_name, res->street->name);
+
+        // label: order of address elements
+
+        dbg(lvl_debug, "town_label_level: '%i'", town_label_level);
+        town_label = town_display_label(res, town_label_level, 0);
+        dbg(lvl_debug, "town_label: '%s'", town_label);
+
+        result_main_label = g_strdup_printf("%s, %s %s", item_name, res->street->name, town_label);
         result_sublabel = town_display_label(res, 3, 0);
+
         widget_name = g_strdup(result_main_label);
     }
     if (!item_name) {
@@ -402,6 +413,7 @@ static void gui_internal_search_idle(struct gui_priv *this, char *wm_name, struc
 
     g_free(result_main_label);
     g_free(result_sublabel);
+    g_free(town_label);
 }
 
 static void gui_internal_search_idle_start(struct gui_priv *this, char *wm_name, struct widget *search_list,
