@@ -46,11 +46,11 @@
 # Anonymous <anonymous@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
-"PO-Revision-Date: 2026-11-24 19:57+0000\n"
-"Last-Translator: Anonymous <anonymous@users.noreply.hosted.weblate.org>\n"
+"POT-Creation-Date: 2026-12-01 21:40+0100\n"
+"PO-Revision-Date: 2026-02-09 18:25+0000\n"
+"Last-Translator: jkoan <jkoan@gmx.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/navit/navit-core/"
 "de/>\n"
 "Language: de\n"
@@ -433,6 +433,9 @@ msgstr "Autobahnknoten"
 
 msgid "Exit"
 msgstr "Ausfahrt"
+
+msgid "destination set to"
+msgstr ""
 
 #. Android resource: @strings/position_popup_title
 msgid "Position"
