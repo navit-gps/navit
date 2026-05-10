@@ -26,9 +26,9 @@
 # Adolfo Jayme Barrientos <fitojb@ubuntu.com>, 2025.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-01 21:40+0100\n"
 "PO-Revision-Date: 2025-06-28 13:05+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitojb@ubuntu.com>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -411,6 +411,9 @@ msgstr "Enlace"
 
 msgid "Exit"
 msgstr "Salida"
+
+msgid "destination set to"
+msgstr ""
 
 #. Android resource: @strings/position_popup_title
 msgid "Position"
