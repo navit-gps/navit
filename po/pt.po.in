@@ -20,11 +20,11 @@
 # Anonymous <anonymous@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
-"PO-Revision-Date: 2026-11-24 19:59+0000\n"
-"Last-Translator: Anonymous <anonymous@users.noreply.hosted.weblate.org>\n"
+"POT-Creation-Date: 2026-12-01 21:40+0100\n"
+"PO-Revision-Date: 2025-02-04 00:01+0000\n"
+"Last-Translator: Bruno Fragoso <darth_signa@hotmail.com>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/navit/navit-"
 "core/pt/>\n"
 "Language: pt\n"
@@ -406,6 +406,9 @@ msgstr "Trevo"
 
 msgid "Exit"
 msgstr "Saída"
+
+msgid "destination set to"
+msgstr ""
 
 #. Android resource: @strings/position_popup_title
 msgid "Position"
