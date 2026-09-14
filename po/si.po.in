@@ -5,9 +5,9 @@
 # සපුමල් බණ්ඩාර https://launchpad.net/~sapumalbandaraucsc
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:26+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Sinhala <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2000,6 +2000,14 @@ msgstr " දිගංශය "
 msgid "Show NMEA Data"
 msgstr "NMEA දත්ත පෙන්වන්න"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "දැන් පවත්නා පැතිකඩ: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "පැතිකඩ වෙනස් කරන්න : %s"
+
 msgid "car"
 msgstr "මෝටර් රථය"
 
@@ -2009,13 +2017,8 @@ msgstr "යතුරු පැදිය"
 msgid "pedestrian"
 msgstr "පදික"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "දැන් පවත්නා පැතිකඩ: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "පැතිකඩ වෙනස් කරන්න : %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "ක්‍රියාකාරී ලෙස සිටුවන්න"

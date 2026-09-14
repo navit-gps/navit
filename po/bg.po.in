@@ -10,9 +10,9 @@
 # Martin Voinov https://launchpad.net/~mvoinov
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:24+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/navit/navit-"
@@ -2006,6 +2006,14 @@ msgstr " Азимут "
 msgid "Show NMEA Data"
 msgstr "Покажи NMEA Данни"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Текущ профил: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Смени профил на: %s"
+
 msgid "car"
 msgstr "автомобил"
 
@@ -2015,13 +2023,8 @@ msgstr "колело"
 msgid "pedestrian"
 msgstr "пешеходец"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Текущ профил: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Смени профил на: %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Укажи като активен"

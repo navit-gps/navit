@@ -46,9 +46,9 @@
 # Anonymous <anonymous@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2026-11-24 19:57+0000\n"
 "Last-Translator: Anonymous <anonymous@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -1782,7 +1782,8 @@ msgid "_Keep orientation to the North"
 msgstr "_Nordorientierung"
 
 msgid "Switches map orientation to the north or the vehicle"
-msgstr "Die Kartenorientierung zwischen Norden und Fahrzeugausrichtung wechseln"
+msgstr ""
+"Die Kartenorientierung zwischen Norden und Fahrzeugausrichtung wechseln"
 
 msgid "_Roadbook"
 msgstr "_Wegbeschreibung"
@@ -2056,6 +2057,14 @@ msgstr "Längengrad"
 msgid "Show NMEA Data"
 msgstr "zeige NMEA Daten"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Aktuelles Profil: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Profil ändern nach: %s"
+
 msgid "car"
 msgstr "Auto"
 
@@ -2065,13 +2074,8 @@ msgstr "Fahrrad"
 msgid "pedestrian"
 msgstr "Fußgänger"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Aktuelles Profil: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Profil ändern nach: %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Als Aktiv setzen"

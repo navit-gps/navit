@@ -14,9 +14,9 @@
 # Allan Nordhøy <epost@anotheragency.no>, 2024.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:25+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/navit/"
@@ -2010,6 +2010,14 @@ msgstr " Azimuth "
 msgid "Show NMEA Data"
 msgstr "Vis NMEA-data"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Aktiv profil: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Bytt profil: %s"
+
 msgid "car"
 msgstr "bil"
 
@@ -2019,13 +2027,8 @@ msgstr "sykkel"
 msgid "pedestrian"
 msgstr "fotgjenger"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Aktiv profil: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Bytt profil: %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Sett som aktiv"
