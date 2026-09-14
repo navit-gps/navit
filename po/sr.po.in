@@ -10,9 +10,9 @@
 # Саша Петровић https://launchpad.net/~salepetronije
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:26+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2011,6 +2011,14 @@ msgstr " Азимут "
 msgid "Show NMEA Data"
 msgstr "Приказ NMEA података"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Тренутни профил: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Примени профил: %s"
+
 msgid "car"
 msgstr "кола"
 
@@ -2020,13 +2028,8 @@ msgstr "бицикл"
 msgid "pedestrian"
 msgstr "пешак"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Тренутни профил: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Примени профил: %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Примени као активан"

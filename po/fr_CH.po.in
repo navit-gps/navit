@@ -6,9 +6,9 @@
 # Michael von Glasow https://launchpad.net/~michael-vonglasow
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:25+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: French (Switzerland) <https://hosted.weblate.org/projects/"
@@ -2005,6 +2005,14 @@ msgstr " Azimuth "
 msgid "Show NMEA Data"
 msgstr "Afficher les données NMEA"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Profil actuel : %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Définir le profil à : %s"
+
 msgid "car"
 msgstr "voiture"
 
@@ -2014,13 +2022,8 @@ msgstr "vélo"
 msgid "pedestrian"
 msgstr "piéton"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Profil actuel : %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Définir le profil à : %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Activer"

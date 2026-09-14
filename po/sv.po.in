@@ -15,9 +15,9 @@
 # Patrick Höhn <hoehnp@gmx.de>, 2024.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:26+0000\n"
 "Last-Translator: Patrick Höhn <hoehnp@gmx.de>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2011,6 +2011,14 @@ msgstr " Riktning "
 msgid "Show NMEA Data"
 msgstr "Visa NMEA-data"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Aktuell profil: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Byt profil till: %s"
+
 msgid "car"
 msgstr "bil"
 
@@ -2020,13 +2028,8 @@ msgstr "cykel"
 msgid "pedestrian"
 msgstr "fotgängare"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Aktuell profil: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Byt profil till: %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Sätt som aktiv"

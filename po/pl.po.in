@@ -19,9 +19,9 @@
 # Mr Mati <mati7042@users.noreply.hosted.weblate.org>, 2025.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2025-07-23 08:05+0000\n"
 "Last-Translator: Mr Mati <mati7042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2020,6 +2020,14 @@ msgstr " Azymut "
 msgid "Show NMEA Data"
 msgstr "Pokaż dane NMEA"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Aktualny profil: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Zmień profil na: %s"
+
 msgid "car"
 msgstr "auto"
 
@@ -2029,13 +2037,8 @@ msgstr "motor"
 msgid "pedestrian"
 msgstr "pieszy"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Aktualny profil: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Zmień profil na: %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Ustaw jako aktywny"

@@ -6,9 +6,9 @@
 # mikel https://launchpad.net/~mikel85
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2025-10-02 08:02+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2003,6 +2003,14 @@ msgstr " Azimuth "
 msgid "Show NMEA Data"
 msgstr "NMEA datuak erakutsi"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Oraingo profila: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Profila aldatu: %s-ra"
+
 msgid "car"
 msgstr "berebila"
 
@@ -2012,13 +2020,8 @@ msgstr "bizikleta"
 msgid "pedestrian"
 msgstr "oinezkoa"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Oraingo profila: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Profila aldatu: %s-ra"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Lanean ezarri"
