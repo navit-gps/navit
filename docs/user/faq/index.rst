@@ -169,7 +169,7 @@ espeak on Linux
 
 To get Navit to speak with espeak you can add the following XML to your
 navit.xml file. See :doc:`Speech configuration
-</user/configuration/advanced/introduction>` for the general setup:
+</user/configuration/advanced/options>` for the general setup:
 
 .. code:: xml
 
@@ -178,7 +178,7 @@ navit.xml file. See :doc:`Speech configuration
 This tells espeak to output in the English language (-ven) using female
 voice #4 (+f4). Do not quote ``%s``: Navit passes the announcement as one
 argument and does not use a shell. See :doc:`Speech
-</user/configuration/Speech>` for wrapper-script examples.
+</user/configuration/advanced/options>` for wrapper-script examples.
 
 To use another language, two things need to change: the spoken text has
 to be translated, and the speech engine must pronounce it with the right

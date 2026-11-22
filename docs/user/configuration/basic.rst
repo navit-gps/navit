@@ -56,16 +56,25 @@ Navit will apply settings in the following order:
 
 
 
-***********
-Preparation
-***********
+*******************
+Basic Configuration
+*******************
+
+Currently Navit doesn't provide a graphical tool to change settings, so you have to do the changes manually using a texteditor.
 Get a supported map package
 ---------------------------
-Navit can use different :doc:`maps/index` formats, including free `OpenStreetMap` data. In order to use one of these maps, download a map of your desired area and store it into a local folder (such as navit/maps or /usr/share/navit/maps).
+
+Navit can use different :doc:`maps/index` formats, including free `OpenStreetMap` data. Download a map for your desired area and store it in a local folder (such as ``navit/maps`` or ``/usr/share/navit/maps``).
 
 Install TTS
 -----------
-To get speech support, you need to install a text-to-speech tool such as **espeak**, **mbrola**, **festival**, **pico2wave** or **piper-tts**. These tools can be invoked from the command line. Test your setup by invoking the tools manually, e.g.:
+
+To get speech support, you need to install a text-to-speech tool such as
+**espeak**, **mbrola**, **festival**, **pico2wave** or **piper-tts**.
+These tools can be invoked from the command line. Test your setup by
+invoking the tools manually, e.g.:
+
+For installation notes and configuration examples, see :ref:`speech_engines`.
 
 .. code-block:: bash
 
@@ -126,7 +135,7 @@ Just change the map entry corresponding to your local folders
 Advanced Configuration
 **********************
 
-After those first setup there is probably a lot more you night wanne tinker with.
+After those first setup there is probably a lot more you might want to tinker with.
 There are many more options, including debugging, specific plugins, speech announcements, trip logging, ...
 
 See :doc:`advanced`
