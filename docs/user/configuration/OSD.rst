@@ -1328,10 +1328,16 @@ and vice versa (from svn 5875).
 
    <osd enabled="yes" type="button" x="500" y="500" command='layout_name=layout.nightlayout?layout.nightlayout:layout.daylayout' src="zoom_in.png"/>
 
+For a routing-status indicator, use :ref:`osd_navigation_status` rather
+than driving a button from ``route.route_status``.
 
-   ==Show name of current street==
+.. _show_name_of_current_street:
 
-   <source lang="xml">
+Show name of current street
+---------------------------
+
+.. code:: xml
+
    <osd enabled="yes" type="text" label="${tracking.item.street_name_systematic} ${tracking.item.street_name}" font_size="200" x="0" y="-22" w="100%" h="22"/>
 
 .. _show_name_of_street_after_next_maneuver:
