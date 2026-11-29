@@ -220,6 +220,15 @@ jobs:
           for apk in build/outputs/apk/*/*.apk; do
             "$apksigner_bin" verify --verbose "$apk"
           done
+      - name: Verify APK config assets
+        run: |
+          for apk in build/outputs/apk/*/*.apk; do
+            apk_listing="$(unzip -l "$apk")"
+            grep -q 'assets/config/.*/navit.xml' <<< "$apk_listing" || {
+              echo "Missing config assets in $apk"
+              exit 1
+            }
+          done
       - name: Verify native debug symbols
         run: |
           rm -rf build/native-symbols
