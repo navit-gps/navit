@@ -126,7 +126,7 @@
 #endif
 
 /* special helpers to avoid gmessage.c dependency */
-static void mem_error (const char *format, ...) G_GNUC_PRINTF (1,2);
+static void mem_error (const char *format, ...) G_GNUC_PRINTF (1,2) G_GNUC_NORETURN;
 #define mem_assert(cond)    do { if (G_LIKELY (cond)) ; else mem_error ("assertion failed: %s", #cond); } while (0)
 
 /* --- structures --- */
@@ -339,12 +339,18 @@ g_slice_init_nomessage (void)
 #endif
   allocator->magazine_mutex = NULL;     /* _g_slice_thread_init_nomessage() */
   allocator->magazines = g_new0 (ChunkLink*, MAX_SLAB_INDEX (allocator));
+  if (!allocator->magazines)
+    mem_error ("failed to allocate %u magazine pointers", (guint) MAX_SLAB_INDEX (allocator));
   allocator->contention_counters = g_new0 (guint, MAX_SLAB_INDEX (allocator));
+  if (!allocator->contention_counters)
+    mem_error ("failed to allocate %u contention counters", (guint) MAX_SLAB_INDEX (allocator));
   allocator->mutex_counter = 0;
   allocator->stamp_counter = MAX_STAMP_COUNTER; /* force initial update */
   allocator->last_stamp = 0;
   allocator->slab_mutex = NULL;         /* _g_slice_thread_init_nomessage() */
   allocator->slab_stack = g_new0 (SlabInfo*, MAX_SLAB_INDEX (allocator));
+  if (!allocator->slab_stack)
+    mem_error ("failed to allocate %u slab pointers", (guint) MAX_SLAB_INDEX (allocator));
   allocator->color_accu = 0;
   magazine_cache_update_stamp();
   /* values cached for performance reasons */
@@ -393,10 +399,20 @@ _g_slice_thread_init_nomessage (void)
        */
     }
   private_thread_memory = g_private_new (private_thread_memory_cleanup);
+  if (!private_thread_memory)
+    mem_error ("failed to allocate thread private key");
   allocator->magazine_mutex = g_mutex_new();
+  if (!allocator->magazine_mutex)
+    mem_error ("failed to allocate magazine mutex");
   allocator->slab_mutex = g_mutex_new();
+  if (!allocator->slab_mutex)
+    mem_error ("failed to allocate slab mutex");
   if (allocator->config.debug_blocks)
-    smc_tree_mutex = g_mutex_new();
+    {
+      smc_tree_mutex = g_mutex_new();
+      if (!smc_tree_mutex)
+        mem_error ("failed to allocate debug mutex");
+    }
 }
 
 static inline void
@@ -451,12 +467,15 @@ thread_memory_from_self (void)
           g_mutex_unlock (allocator->slab_mutex);
         }
       if (!tmem)
-	{
+        {
           const guint n_magazines = MAX_SLAB_INDEX (allocator);
-	  tmem = g_malloc0 (sizeof (ThreadMemory) + sizeof (Magazine) * 2 * n_magazines);
-	  tmem->magazine1 = (Magazine*) (tmem + 1);
-	  tmem->magazine2 = &tmem->magazine1[n_magazines];
-	}
+          gsize size = sizeof (ThreadMemory) + sizeof (Magazine) * 2 * n_magazines;
+          tmem = g_malloc0 (size);
+          if (!tmem)
+            mem_error ("failed to allocate %" G_GSIZE_FORMAT " bytes for thread memory", size);
+          tmem->magazine1 = (Magazine*) (tmem + 1);
+          tmem->magazine2 = &tmem->magazine1[n_magazines];
+        }
       /* g_private_get/g_private_set works in the single-threaded xor the multi-
        * threaded case. but not *across* g_thread_init(), after multi-thread
        * initialization it returns NULL for previously set single-thread data.
