@@ -31,6 +31,127 @@ allowed
 ### patch
 `x.y.Z` (patch): only bug fixes or refactoring, no changes in functionality
 
+## [0.5.9] -- 2026-12-05
+
+### 🚀 Features
+
+- *(pedestrian)* Street types enabled for navigation
+
+### 🐛 Bug Fixes
+
+- *(android)* Memory Leak fixed
+- *(ci)* Renovate config adjusted to do semantic commits
+- *(build)* Preserve paths when filtering build-relevant files
+- *(osd)* Add destroy methods for all OSD types
+- *(osd/core)* Unregister navit callbacks and cancel timers on destroy
+- *(osd)* Centralize padding application to avoid init/resize mismatch
+- *(osd)* Destroy the reconfig callback of an OSD item on teardown
+- *(gtk)* Use accessors
+- *(command)* Release everything command_saved owns
+- *(geoclue)* Validate DBus object path and add error handling
+- *(maptool)* Reject malformed relation members
+- *(font)* Release fontconfig state on shutdown
+- *(gui)* Destroy callback list through owner
+- *(bookmarks)* Free bookmark tree list nodes
+- *(navigation)* Safely destroy callback list attributes
+- *(osd)* Free navigation status text
+- *(osd)* Destroy callback list through owner
+- *(clones)* Case collisions in filenames resolved
+- *(android)* Declare receiver export flags on Android 13+
+- *(core)* Round coordinates before splitting them into minutes and seconds
+
+### 📚 Documentation
+
+- Route status is replaced with navigation status
+- *(dbus)* Replace non-breaking spaces with ordinary spaces
+- *(dbus)* Rebuild the org.navit_project.navit.navit method reference
+- *(dbus)* Rebuild the remaining method references
+- *(dbus)* Convert method lists to tables for all interfaces
+- *(dbus)* Document all previously undocumented methods
+- *(dbus)* Replace interleaved Python steps with complete code sample
+- *(dbus)* Add remaining missing interfaces and methods
+- *(dbus)* Fix all sphinx warnings on dbus page
+- *(dbus)* Merge additional method tables into main tables
+- *(dbus)* Restore list-style method layout for small screens
+- *(core)* Document the event system API
+- *(traffic)* Give the Traffic in Navit reference an explicit target
+- *(traffic)* Convert the distortion parameter table to a list-table
+- *(traffic)* Convert the remaining tables to list-tables
+- *(cleanup)* Unsupported platform n810/scratchbox removed
+- *(changelog)* Resolve sphinx warning
+- *(osd)* Clean up OSD layout guidance
+- *(targets)* Strip whitespace artifacts from code literals
+- *(platforms)* Add the images referenced by the Android page
+- *(platforms)* Fix a heading level and a broken cross-reference
+- *(platforms)* Clean up the code literals on three platform pages
+- *(platforms)* Restore the Openmoko screenshot
+- *(platforms)* Align SailfishOS build docs with CI
+- *(platforms)* Fill in the apt build instructions
+- *(platforms)* Syntax fix the Sailfish vendor check result
+- *(platforms)* Restore the Windows screenshot
+- *(platforms)* Drop the dead Win32 SVN download link
+- *(platforms)* Fix the Windows development link
+- *(platforms)* Remove the stale Win32 GUI warning
+- *(platforms)* Restore the WinCE screenshot
+- *(platforms)* Restore XML examples dropped by wiki conversion
+- *(platforms)* Fix stale wiki links and raw markup
+- *(platforms)* Fix Maemo OSD code block layout
+- *(platforms)* Fix Openmoko SHR list layout
+- *(maps)* Clean up the code literals on the map format pages
+- *(maps)* Rewrite the Marco Polo contents list as a nested bullet list
+- *(maps)* Repair the place tag reference
+- *(maps)* Restore the mapset XML examples
+- *(changelog)* Fix GDK literal warning
+- *(misc)* Fix two heading levels and three stray escapes
+- *(index)* Drop the unreferenced project link target
+- *(basic)* Remove the leftover blank line
+- Translate the German content instead of allowlisting it
+- *(links)* Use Sphinx references for stale links
+- *(rst)* Normalize code directives and wiki leftovers
+- *(maps)* Fix country tag wording and stale issue link
+- *(osd)* Restore Mineque assets and wrap long gui example
+- *(team)* Convert malformed hall of fame table
+- *(speech)* Fix broken literals and links
+- *(basic)* Migrate content from orphan pages
+- *(speech)* Update Debian instructions to Trixie
+- *(platforms)* Remove obsolete Maemo page
+- *(Teams)* Reword Hall of fame description
+- *(faq)* Restore and update the espeak examples
+- *(speech)* Unquote %s in speech command examples
+- *(angstrom)* documentation removed
+- *(cegui)* documentation removed
+
+### 🌐 Translation
+
+- *(l10n)* Update German translation
+- *(l10n)* Update Portuguese translation
+- *(l10n)* Update Tamil translation
+- *(l10n)* Update Tamil translation
+- *(l10n)* Update French translation
+- *(l10n)* Update Dutch translation
+- *(l10n)* Update Russian translation
+- *(l10n)* Update German translation
+- *(l10n)* Update German translation
+- *(l10n)* Update Tamil translation
+- *(l10n)* Update Italian translation
+- *(l10n)* Update English (United Kingdom) translation
+- *(l10n)* Update Russian translation
+- *(l10n)* Update Spanish translation
+- *(l10n)* Update Spanish translation
+- *(l10n)* Update Odia translation
+- *(l10n)* Update Estonian translation
+- *(l10n)* Update Georgian translation
+- *(l10n)* Update translation files
+
+### ⚙️ Miscellaneous Tasks
+
+- *(renovate)* Utilize semantic commits
+- *(build)* Resolve correct merge base for build detection
+- *(sanity)* Validate only commits introduced by the branch
+- *(github-actions)* Pass explicit base and activate git-cliff
+- *(build)* Pin container images by digest
+- *(docs)* Fail on any sphinx warning
+
 ## [0.5.8] - 2026-11-21
 
 ### 🚀 Features
