@@ -48,15 +48,6 @@ CRITICAL_SECTION* g_mutex_new_navit(void)
 #endif
 
 
-#ifndef HAVE_API_WIN32_BASE
-static void _g_private_init(GPrivate *priv) {
-    if (pthread_key_create(&priv->key, priv->destructor) != 0) {
-        perror("pthread_key_create failed");
-        exit(EXIT_FAILURE);
-    }
-}
-#endif
-
 GPrivate* g_private_new(GDestroyNotify notify){
 #if HAVE_API_WIN32_BASE
     int dwTlsIndex;
@@ -69,22 +60,36 @@ GPrivate* g_private_new(GDestroyNotify notify){
 	return dwTlsIndex;
 #else
     GPrivate *ret = malloc(sizeof(GPrivate));
-    ret->once = PTHREAD_ONCE_INIT;
-    ret->destructor = NULL;
+    int err;
+    if (!ret) {
+        perror("malloc failed in g_private_new");
+        exit(EXIT_FAILURE);
+    }
+    ret->destructor = notify;
+    err = pthread_key_create(&ret->key, notify);
+    if (err) {
+        errno = err;
+        perror("pthread_key_create failed");
+        free(ret);
+        exit(EXIT_FAILURE);
+    }
     return ret;
 #endif
 }
 
 #ifndef HAVE_API_WIN32_BASE
 void* g_private_get(GPrivate *priv) {
-    pthread_once(&priv->once, (void (*)(void))_g_private_init); 
     return pthread_getspecific(priv->key);
 }
 
 
 void g_private_set(GPrivate *priv, void *value) {
-    pthread_once(&priv->once, (void (*)(void))_g_private_init);
-    pthread_setspecific(priv->key, value);
+    int err = pthread_setspecific(priv->key, value);
+    if (err) {
+        errno = err;
+        perror("pthread_setspecific failed");
+        abort();
+    }
 }
 #endif
 
