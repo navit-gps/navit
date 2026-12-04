@@ -808,12 +808,30 @@ void tracking_update(struct tracking *tr, struct vehicle *v, struct vehicleprofi
         tr->curr_out = tr->curr_in;
         tr->coord_geo_valid = 0;
         tr->street_direction = 0;
+        tr->direction_matched = direction;
+    }
+    if (tr->curr_line && tr->street_direction != 0) {
+        int road_heading = tr->direction_matched;
+        if (tr->street_direction == -1)
+            road_heading = (road_heading + 180) % 360;
+        tr->direction = road_heading;
     }
     if (tr->curr_line && (tr->curr_line->street->flags & AF_UNDERGROUND)) {
         if (tr->no_gps)
             tr->tunnel = 1;
     } else if (tr->tunnel) {
         tr->speed = 0;
+    }
+    if (tr->kf && pro == projection_mg) {
+        double vx, vy;
+        kalman_set_position(tr->kf, (double)tr->curr_out.x, (double)tr->curr_out.y);
+        /* On a matched street the extrapolated position (used between fixes)
+         * must follow the road heading, not the noisy GPS course: align the
+         * filter velocity with the matched direction to stop lateral drift. */
+        if (tr->curr_line && tr->street_direction != 0 && tr->speed > 0.0) {
+            tracking_kf_ground_velocity(&tr->curr_out, tr->speed, tr->direction, &vx, &vy);
+            kalman_set_velocity(tr->kf, vx, vy);
+        }
     }
     dbg(lvl_debug, "found 0x%x,0x%x", tr->curr_out.x, tr->curr_out.y);
     callback_list_call_attr_0(tr->callback_list, attr_position_coord_geo);
