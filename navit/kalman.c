@@ -22,7 +22,6 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/types.h>
 #include <sys/time.h>
 
 #define KF_N 4
@@ -63,7 +62,7 @@ void kalman_set_simulated_time(struct kalman_filter *kf, double now_s) {
         return;
     }
     kf->simulated_now.tv_sec = (time_t)now_s;
-    kf->simulated_now.tv_usec = (suseconds_t)((now_s - (time_t)now_s) * 1000000.0);
+    kf->simulated_now.tv_usec = (long)((now_s - (time_t)now_s) * 1000000.0);
     kf->use_simulated_now = 1;
 }
 
