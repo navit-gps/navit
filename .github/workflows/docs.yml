@@ -18,7 +18,7 @@ jobs:
   docs_build:
     runs-on: ubuntu-latest
     container:
-      image: python:3.12-slim
+      image: python:3.15-slim
     steps:
       - name: Install git for checkout
         run: apt-get update && apt-get install -y git
@@ -35,7 +35,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     container:
-      image: python:3.12-slim
+      image: python:3.15-slim
     steps:
       - name: Install git for checkout
         run: apt-get update && apt-get install -y git
