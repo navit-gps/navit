@@ -25,7 +25,6 @@
 # define g_mutex_trylock(lock) (((lock == NULL) ? 0 : pthread_mutex_trylock(lock)) == 0)
 typedef struct {
     pthread_key_t key;
-    pthread_once_t once;
     void (*destructor)(void*);
 } GPrivate;
 GPrivate* g_private_new(GDestroyNotify notify);
