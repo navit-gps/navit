@@ -24,6 +24,7 @@
 #include "coord.h"
 #include "debug.h"
 #include "item.h"
+#include "kalman.h"
 #include "map.h"
 #include "mapset.h"
 #include "plugin.h"
@@ -39,6 +40,9 @@
 #include <math.h>
 #include <string.h>
 #include <time.h>
+
+#define TRACKING_KMH_TO_MPS 3.6
+#define TRACKING_MAX_MERCATOR_SCALE 10.0
 
 struct object_func tracking_func;
 
@@ -115,6 +119,9 @@ struct tracking {
     int overspeed_pref;
     int overspeed_percent_pref;
     int tunnel_extrapolation;
+    struct kalman_filter *kf;
+    int kf_time;
+    int kf_time_valid;
 };
 
 static void tracking_init_cdf(struct cdf_data *cdf, int hist_size) {
@@ -598,6 +605,27 @@ static int tracking_value(struct tracking *tr, struct tracking_line *t, int offs
     return value;
 }
 
+static double tracking_kf_coord_scale(const struct coord *c) {
+    double scale = transform_scale(c->y);
+    if (scale > TRACKING_MAX_MERCATOR_SCALE)
+        scale = TRACKING_MAX_MERCATOR_SCALE;
+    return scale;
+}
+
+static void tracking_kf_ground_velocity(const struct coord *c, double speed_kmh, double heading_deg, double *vx,
+                                        double *vy) {
+    double scale = tracking_kf_coord_scale(c);
+    double speed = speed_kmh / TRACKING_KMH_TO_MPS;
+    double heading = heading_deg * G_PI / 180.0;
+
+    *vx = speed * sin(heading) * scale;
+    *vy = speed * cos(heading) * scale;
+}
+
+static double tracking_kf_ground_speed(const struct kalman_filter *kf, const struct coord *c) {
+    return kalman_get_speed(kf) / tracking_kf_coord_scale(c) * TRACKING_KMH_TO_MPS;
+}
+
 /**
  * @brief Processes a position update.
  *
@@ -614,8 +642,13 @@ void tracking_update(struct tracking *tr, struct vehicle *v, struct vehicleprofi
     struct coord cin;
     struct attr valid, speed_attr, direction_attr, coord_geo, lag, time_attr, static_speed, static_distance;
     double speed, direction;
-    if (v)
+    double kf_direction, kf_speed;
+    if (v && v != tr->vehicle) {
         tr->vehicle = v;
+        if (tr->kf)
+            kalman_reset(tr->kf);
+        tr->kf_time_valid = 0;
+    }
     if (vehicleprofile)
         tr->vehicleprofile = vehicleprofile;
 
@@ -625,6 +658,9 @@ void tracking_update(struct tracking *tr, struct vehicle *v, struct vehicleprofi
         valid.u.num = attr_position_valid_valid;
     if (valid.u.num == attr_position_valid_invalid) {
         tr->valid = valid.u.num;
+        if (tr->kf)
+            kalman_reset(tr->kf);
+        tr->kf_time_valid = 0;
         return;
     }
     if (!vehicle_get_attr(tr->vehicle, attr_position_speed, &speed_attr, NULL)
@@ -659,6 +695,28 @@ void tracking_update(struct tracking *tr, struct vehicle *v, struct vehicleprofi
     direction = *direction_attr.u.numd;
     tr->valid = attr_position_valid_valid;
     transform_from_geo(pro, coord_geo.u.coord_geo, &tr->curr_in);
+    time = iso8601_to_secs(time_attr.u.str);
+    if (tr->kf && pro == projection_mg) {
+        double vx, vy;
+        double dt = 0;
+        if (tr->kf_time_valid && time > tr->kf_time)
+            dt = time - tr->kf_time;
+        tracking_kf_ground_velocity(&tr->curr_in, speed, direction, &vx, &vy);
+        kalman_update(tr->kf, dt, (double)tr->curr_in.x, (double)tr->curr_in.y, vx, vy, 1);
+        tr->kf_time = time;
+        tr->kf_time_valid = 1;
+        kf_direction = kalman_get_heading(tr->kf);
+        kf_speed = tracking_kf_ground_speed(tr->kf, &tr->curr_in);
+        {
+            double kx, ky;
+            kalman_get_filtered_position(tr->kf, &kx, &ky);
+            tr->curr_in.x = (int)kx;
+            tr->curr_in.y = (int)ky;
+        }
+    } else {
+        kf_direction = direction;
+        kf_speed = speed;
+    }
     if ((speed < static_speed.u.num && transform_distance(pro, &tr->last_in, &tr->curr_in) < static_distance.u.num)) {
         dbg(lvl_debug, "static speed %f coord 0x%x,0x%x vs 0x%x,0x%x", speed, tr->last_in.x, tr->last_in.y,
             tr->curr_in.x, tr->curr_in.y);
@@ -696,8 +754,8 @@ void tracking_update(struct tracking *tr, struct vehicle *v, struct vehicleprofi
         dbg(lvl_debug, "new 0x%x,0x%x", tr->curr_in.x, tr->curr_in.y);
     }
     tr->pro = pro;
-    tr->curr_angle = tr->direction = direction;
-    tr->speed = speed;
+    tr->curr_angle = tr->direction = kf_direction;
+    tr->speed = kf_speed;
     tr->last_in = tr->curr_in;
     tr->last_out = tr->curr_out;
     tr->last[0] = tr->curr[0];
@@ -854,6 +912,7 @@ struct tracking *tracking_new(struct attr *parent, struct attr **attrs) {
     }
 
     tracking_init_cdf(&this->cdf, hist_size.u.num);
+    this->kf = kalman_new();
 
     return this;
 }
@@ -871,6 +930,7 @@ void tracking_destroy(struct tracking *tr) {
         attr_free(tr->attr);
     tracking_flush(tr);
     callback_list_destroy(tr->callback_list);
+    kalman_destroy(tr->kf);
     g_free(tr->cdf.pos_hist);
     g_free(tr->cdf.dir_hist);
     struct cdf_speed *sp = tr->cdf.speed_hist;
