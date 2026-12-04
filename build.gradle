@@ -21,7 +21,7 @@ allprojects {
 
 android {
     namespace = "org.navitproject.navit"
-    ndkVersion = "27.3.13750724"
+    ndkVersion = '29.0.14206865'
     signingConfigs {
         release {
             // We can leave these in environment variables
@@ -32,10 +32,10 @@ android {
         }
     }
     defaultConfig {
-        compileSdk = 36
+        compileSdk = 37
         applicationId "org.navitproject.navit"
         minSdk 21
-        targetSdk 36
+        targetSdk 37
         versionCode gitVersionCode
         versionName gitVersionName
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
@@ -44,7 +44,7 @@ android {
         }
         externalNativeBuild {
             cmake {
-                arguments '-DDISABLE_CXX=y', '-DUSE_PLUGINS=n', '-DBUILD_MAPTOOL=n', '-DXSL_PROCESSING=y', '-DSAMPLE_MAP=n', '-DGRADLE_BUILD_DIR='+layout.buildDirectory.file('generated/navit_generated').get().getAsFile(),"-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+                arguments '-DDISABLE_CXX=y', '-DUSE_PLUGINS=n', '-DBUILD_MAPTOOL=n', '-DXSL_PROCESSING=y', '-DSAMPLE_MAP=n', '-DASAN=y', '-DGRADLE_BUILD_DIR='+layout.buildDirectory.file('generated/navit_generated').get().getAsFile(),"-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
             }
         }
     }
@@ -65,6 +65,8 @@ android {
             manifest.srcFile "navit/android/AndroidManifest.xml"
             java.srcDirs = ["navit/android/src"]
             resources.srcDirs = ["navit/android/src"]
+            resources.srcDir layout.buildDirectory.dir('generated/asan/resources').get().asFile
+            jniLibs.srcDir layout.buildDirectory.dir('generated/asan/jniLibs').get().asFile
             renderscript.srcDirs = ["navit/android/src"]
             res.srcDirs = ["navit/android/res", layout.buildDirectory.file('generated/navit_generated/android/res').get().getAsFile()]
             assets.srcDirs =  ["navit/android/assets", layout.buildDirectory.file('generated/navit_generated/android/assets').get().getAsFile()]
@@ -79,6 +81,61 @@ android {
             buildStagingDirectory "./android-builddir"
             path 'CMakeLists.txt'
         }
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    def asanRuntimeNames = [
+            'armeabi-v7a': 'arm',
+            'arm64-v8a'   : 'aarch64',
+            'x86'         : 'i686',
+            'x86_64'      : 'x86_64'
+    ]
+    def asanOutputDir = layout.buildDirectory.dir('generated/asan')
+    def prepareAsanRuntime = tasks.register('prepareAsanRuntime') {
+        inputs.property('ndkVersion', android.ndkVersion)
+        outputs.dir(asanOutputDir)
+        doLast {
+            def ndkDir = androidComponents.sdkComponents.ndkDirectory.get().asFile
+            def ndkPrebuilts = new File(ndkDir, 'toolchains/llvm/prebuilt')
+            asanRuntimeNames.each { abi, runtimeName ->
+                def runtimeFiles = fileTree(ndkPrebuilts) {
+                    include "**/lib/clang/*/lib/linux/libclang_rt.asan-${runtimeName}-android.so"
+                }.files.sort { it.absolutePath }
+                if (runtimeFiles.empty) {
+                    throw new GradleException("AddressSanitizer runtime for ${abi} was not found in NDK ${android.ndkVersion}")
+                }
+
+                def jniLibDir = new File(asanOutputDir.get().asFile, "jniLibs/${abi}")
+                jniLibDir.mkdirs()
+                java.nio.file.Files.copy(
+                        runtimeFiles.first().toPath(),
+                        new File(jniLibDir, runtimeFiles.first().name).toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+
+                def wrapper = new File(asanOutputDir.get().asFile, "resources/lib/${abi}/wrap.sh")
+                wrapper.parentFile.mkdirs()
+                wrapper.text = '''#!/system/bin/sh
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export ASAN_OPTIONS=log_to_syslog=false,allow_user_segv_handler=1
+ASAN_LIB=$(ls "$HERE"/libclang_rt.asan-*-android.so)
+if [ -f "$HERE/libc++_shared.so" ]; then
+    export LD_PRELOAD="$ASAN_LIB $HERE/libc++_shared.so"
+else
+    export LD_PRELOAD="$ASAN_LIB"
+fi
+exec "$@"
+'''
+                wrapper.setExecutable(true, false)
+            }
+        }
+    }
+
+    tasks.matching { it.name == 'preDebugBuild' || it.name == 'preReleaseBuild' }.configureEach {
+        dependsOn prepareAsanRuntime
     }
 
     tasks.register('checkstyleMain', Checkstyle) {
