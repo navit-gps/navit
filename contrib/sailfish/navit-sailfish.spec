@@ -9,7 +9,7 @@
 Name: harbour-navit
 Summary: Open Source car navigation system
 #Version: %{navit_version}_%{git_version}
-Version: 0.5.8
+Version: 0.5.9
 Release: 1
 License: GPL
 Group: Applications/Productivity
@@ -166,6 +166,9 @@ mkdir -p %{buildroot}%{_datadir}/harbour-navit/locale
 
 
 %changelog
+*Sat Dec 05 2026 jkoan 0.5.9-1
+- Release 0.5.9
+
 *Sat Nov 21 2026 jkoan 0.5.8-1
 - Release 0.5.8
 
