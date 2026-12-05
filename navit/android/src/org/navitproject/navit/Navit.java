@@ -46,9 +46,6 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Message;
 import android.os.PowerManager;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.app.NotificationCompat;
-import android.support.v4.content.ContextCompat;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Display;
@@ -59,6 +56,10 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
+
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -71,9 +72,11 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 
-public class Navit extends Activity {
+public class Navit extends Activity implements NavitHost {
 
-
+    private static volatile Navit sCurrentInstance;
+    private static volatile boolean sEngineStarted;
+    private static volatile String sCarDestination;
     public static boolean              sShowSoftKeyboardShowing;
     private static final int           MY_PERMISSIONS_REQ_FINE_LOC     = 103;
     private static final int           NavitDownloaderSelectMap_id     = 967;
@@ -112,6 +115,10 @@ public class Navit extends Activity {
      *         true if the file exist but the apk archive is more recent (probably package was upgraded)
      */
     private boolean resourceFileNeedsUpdate(String filename) {
+        return resourceFileNeedsUpdate(this, filename);
+    }
+
+    private static boolean resourceFileNeedsUpdate(Context context, String filename) {
         File resultfile = new File(filename);
 
         if (!resultfile.exists()) {
@@ -122,11 +129,11 @@ public class Navit extends Activity {
             }
             return true;
         } else {
-            PackageManager pm = getPackageManager();
+            PackageManager pm = context.getPackageManager();
             ApplicationInfo appInfo;
             long apkUpdateTime = 0;
             try {
-                appInfo = pm.getApplicationInfo(this.getPackageName(), 0);
+                appInfo = pm.getApplicationInfo(context.getPackageName(), 0);
                 apkUpdateTime = new File(appInfo.sourceDir).lastModified();
             } catch (NameNotFoundException e) {
                 Log.e(TAG, "Could not read package infos");
@@ -144,14 +151,18 @@ public class Navit extends Activity {
      * @return true if the local file is extracted in @p result
      */
     private boolean extractRes(String resname, String result) {
+        return extractRes(this, resname, result);
+    }
+
+    private static boolean extractRes(Context context, String resname, String result) {
         Log.d(TAG, "Res Name " + resname + ", result " + result);
-        int id = NavitAppConfig.sResources.getIdentifier(resname, "raw", this.getPackageName());
+        int id = NavitAppConfig.sResources.getIdentifier(resname, "raw", context.getPackageName());
         Log.d(TAG, "Res ID " + id);
         if (id == 0) {
             return false;
         }
 
-        if (resourceFileNeedsUpdate(result)) {
+        if (resourceFileNeedsUpdate(context, result)) {
             Log.d(TAG, "Extracting resource");
 
             try {
@@ -179,7 +190,11 @@ public class Navit extends Activity {
      * @return true if the local file is extracted in @p output
      */
     private boolean extractAsset(String assetFileName, String output) {
-        AssetManager assetMgr = NavitAppConfig.sResources.getAssets();
+        return extractAsset(this, assetFileName, output);
+    }
+
+    private static boolean extractAsset(Context context, String assetFileName, String output) {
+        AssetManager assetMgr = context.getAssets();
         InputStream assetstream;
         Log.d(TAG, "Asset Name " + assetFileName + ", output " + output);
         try {
@@ -189,7 +204,7 @@ public class Navit extends Activity {
             return false;
         }
 
-        if (resourceFileNeedsUpdate(output)) {
+        if (resourceFileNeedsUpdate(context, output)) {
             Log.d(TAG, "Extracting asset '" + assetFileName + "'");
 
             try {
@@ -205,6 +220,65 @@ public class Navit extends Activity {
                 return false;
             }
         }
+        return true;
+    }
+
+    static synchronized boolean initializeCarEngine(Context context, NavitCarAppService host) {
+        if (sEngineStarted) {
+            return true;
+        }
+
+        String dataDirectory = context.getFilesDir().getPath();
+        File externalDirectory = context.getExternalFilesDir(null);
+        String candidateMapPath = externalDirectory == null
+                ? dataDirectory + "/navit/"
+                : externalDirectory.getPath() + '/';
+        SharedPreferences prefs = context.getSharedPreferences(NavitAppConfig.NAVIT_PREFS, MODE_PRIVATE);
+        sMapFilenamePath = prefs.getString("filenamePath", candidateMapPath);
+
+        File mapDirectory = new File(sMapFilenamePath);
+        File shareDirectory = new File(dataDirectory + "/share");
+        if ((!mapDirectory.exists() && !mapDirectory.mkdirs())
+                || (!shareDirectory.exists() && !shareDirectory.mkdirs())) {
+            Log.e(TAG, "Unable to create Navit data directories for Android Auto");
+            return false;
+        }
+
+        Locale locale = Locale.getDefault();
+        String language = locale.getLanguage();
+        String country = locale.getCountry();
+        String languageCode = language + (country.isEmpty() ? "" : "_" + country.toUpperCase(locale));
+        if (!extractRes(context, language, dataDirectory + "/locale/" + language + "/LC_MESSAGES/navit.mo")) {
+            Log.w(TAG, "No translation resource available for " + language);
+        }
+
+        int densityDpi = context.getResources().getDisplayMetrics().densityDpi;
+        String density = densityDpi <= 120 ? "ldpi"
+                : densityDpi <= 160 ? "mdpi"
+                : densityDpi < 240 ? "hdpi"
+                : densityDpi < 320 ? "xhdpi"
+                : densityDpi < 480 ? "xxhdpi"
+                : "xxxhdpi";
+        try {
+            String[] assets = context.getAssets().list("config/" + density);
+            if (assets == null) {
+                Log.e(TAG, "Missing Android Auto configuration assets for " + density);
+                return false;
+            }
+            for (String asset : assets) {
+                if (!extractAsset(context, "config/" + density + "/" + asset,
+                        shareDirectory.getPath() + "/" + asset)) {
+                    Log.e(TAG, "Failed to extract Android Auto configuration asset " + asset);
+                    return false;
+                }
+            }
+        } catch (IOException e) {
+            Log.e(TAG, "Unable to read Android Auto configuration assets", e);
+            return false;
+        }
+
+        host.startNativeEngine(languageCode, dataDirectory + "/bin/navit", sMapFilenamePath);
+        sEngineStarted = true;
         return true;
     }
 
@@ -264,6 +338,7 @@ public class Navit extends Activity {
 
         Log.d(TAG, "onCreate");
         super.onCreate(savedInstanceState);
+        sCurrentInstance = this;
 
         windowSetup();
         mDialogs = new NavitDialogs(this);
@@ -355,7 +430,13 @@ public class Navit extends Activity {
             Log.e(TAG, "Failed to access assets using AssetManager");
         }
         Log.d(TAG, "android.os.Build.VERSION.SDK_INT=" + Integer.valueOf(Build.VERSION.SDK));
-        navitMain(navitLanguage, navitDataDir + "/bin/navit", sMapFilenamePath);
+        if (sEngineStarted) {
+            navitSetHost(this);
+            NavitGraphics.attachActivity(this);
+        } else {
+            navitMain(navitLanguage, navitDataDir + "/bin/navit", sMapFilenamePath);
+            sEngineStarted = true;
+        }
         showInfos();
 
         Intent startupIntent = new Intent(this.getIntent());
@@ -445,6 +526,79 @@ public class Navit extends Activity {
         handleIntent(intent);
     }
 
+    static boolean isEngineStarted() {
+        return sEngineStarted;
+    }
+
+    static String getCarDestination() {
+        return sCarDestination;
+    }
+
+    static void setCarDestination(String destination) {
+        sCarDestination = destination;
+    }
+
+    static boolean handleCarNavigationIntent(Intent intent) {
+        if (!sEngineStarted || intent == null || intent.getData() == null) {
+            return false;
+        }
+
+        Uri data = intent.getData();
+        String scheme = data.getScheme();
+        String coordinates = null;
+        String label = null;
+        if ("google.navigation".equals(scheme)) {
+            Map<String, String> params = new HashMap<>();
+            String[] parts = data.getSchemeSpecificPart().split("&");
+            for (String part : parts) {
+                int separator = part.indexOf('=');
+                if (separator > 0) {
+                    params.put(Uri.decode(part.substring(0, separator)),
+                            Uri.decode(part.substring(separator + 1)));
+                }
+            }
+            coordinates = params.get("ll");
+            label = params.get("q");
+            if (coordinates == null && isCoordinate(params.get("q"))) {
+                coordinates = params.get("q");
+                label = null;
+            }
+        } else if ("geo".equals(scheme)) {
+            String query = data.getQueryParameter("q");
+            String geoCoordinates = data.getSchemeSpecificPart().split("\\?", 2)[0];
+            if (isCoordinate(query)) {
+                coordinates = query;
+            } else if (isCoordinate(geoCoordinates) && !"0,0".equals(geoCoordinates)) {
+                coordinates = geoCoordinates;
+                label = query;
+            }
+        }
+
+        if (!isCoordinate(coordinates)) {
+            return false;
+        }
+
+        String[] coordinateParts = coordinates.split(",");
+        try {
+            double latitude = Double.parseDouble(coordinateParts[0]);
+            double longitude = Double.parseDouble(coordinateParts[1]);
+            if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            return false;
+        }
+
+        String destinationLabel = label == null || label.trim().isEmpty() ? coordinates : label.trim();
+        invokeCallbackOnGeo(coordinates, NavitCallbackHandler.MsgType.CLB_SET_DESTINATION, destinationLabel);
+        sCarDestination = destinationLabel;
+        return true;
+    }
+
+    private static boolean isCoordinate(String value) {
+        return value != null && value.matches("^[+-]?\\d+(?:\\.\\d+)?,[+-]?\\d+(?:\\.\\d+)?$");
+    }
+
     @Override
     public void onResume() {
         super.onResume();
@@ -455,7 +609,9 @@ public class Navit extends Activity {
     @Override
     public void onPause() {
         super.onPause();
-        NavitCallbackHandler.sendCommand(NavitCallbackHandler.CmdType.CMD_BLOCK);
+        if (!NavitCarAppService.isCarSessionActive()) {
+            NavitCallbackHandler.sendCommand(NavitCallbackHandler.CmdType.CMD_BLOCK);
+        }
         Log.d(TAG, "onPause");
     }
 
@@ -487,7 +643,7 @@ public class Navit extends Activity {
      * @param msgType The type of message to send
      * @param name The name/label to associate to the geographical position
     **/
-    private void invokeCallbackOnGeo(String geoString, NavitCallbackHandler.MsgType msgType, String name) {
+    private static void invokeCallbackOnGeo(String geoString, NavitCallbackHandler.MsgType msgType, String name) {
         String[] geo = geoString.split(",");
         if (geo.length == 2) {
             try {
@@ -593,7 +749,7 @@ public class Navit extends Activity {
         return true;
     }
 
-    private void runOptionsItem(int id) {
+    public void runOptionsItem(int id) {
         switch (id) {
             case 1 :
                 // zoom in
@@ -666,7 +822,7 @@ public class Navit extends Activity {
      * the overflow button in the Action bar.</p>
      */
     @SuppressWarnings("unused")
-    void showMenu() {
+    public void showMenu() {
         openOptionsMenu();
     }
 
@@ -677,7 +833,7 @@ public class Navit extends Activity {
      * @return 1 if keyboard is software, 0 if hardware
      */
     @SuppressWarnings("unused")
-    int showNativeKeyboard() {
+    public int showNativeKeyboard() {
         Log.d(TAG, "showNativeKeyboard");
         Configuration config = getResources().getConfiguration();
         if ((config.keyboard == Configuration.KEYBOARD_QWERTY)
@@ -699,7 +855,7 @@ public class Navit extends Activity {
      * Hides the native keyboard or other input method.
      */
     @SuppressWarnings("unused")
-    void hideNativeKeyboard() {
+    public void hideNativeKeyboard() {
         ((InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE))
         .hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0);
         sShowSoftKeyboardShowing = false;
@@ -790,10 +946,22 @@ public class Navit extends Activity {
     public void onDestroy() {
         super.onDestroy();
         Log.d(TAG, "onDestroy");
-        NotificationManager notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        notificationManager.cancelAll();
-        NavitVehicle.removeListeners(this);
-        navitDestroy();
+        if (sCurrentInstance == this) {
+            sCurrentInstance = null;
+        }
+        if (NavitCarAppService.isCarSessionActive()) {
+            NavitCarAppService carService = NavitCarAppService.getInstance();
+            if (carService != null) {
+                navitSetHost(carService);
+                NavitGraphics.detachActivity(this);
+            }
+        } else {
+            NotificationManager notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            notificationManager.cancelAll();
+            NavitVehicle.removeListeners(this);
+            sEngineStarted = false;
+            navitDestroy();
+        }
     }
 
 
@@ -804,7 +972,7 @@ public class Navit extends Activity {
 
 
     @SuppressWarnings("unused")
-    void fullscreen(int fullscreen) {
+    public void fullscreen(int fullscreen) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
             return;
         }
@@ -819,12 +987,19 @@ public class Navit extends Activity {
 
 
     @SuppressWarnings("unused")
-    void disableSuspend() {
+    public void disableSuspend() {
         mWakeLock.acquire();
         mWakeLock.release();
     }
 
+    @Override
+    public void exitNavit() {
+        navitDestroy();
+    }
+
     private native void navitMain(String lang, String path, String path2);
+
+    private native void navitSetHost(NavitHost host);
 
     public native void navitDestroy();
 

@@ -21,7 +21,6 @@ package org.navitproject.navit;
 
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
@@ -29,6 +28,7 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -37,14 +37,13 @@ import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Message;
-import android.support.annotation.RequiresApi;
-import android.support.v4.view.ViewConfigurationCompat;
 import android.util.Log;
 import android.view.ContextMenu;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.MotionEvent;
+import android.view.Surface;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup.LayoutParams;
@@ -54,6 +53,9 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.FrameLayout;
 import android.widget.RelativeLayout;
 
+import androidx.annotation.RequiresApi;
+import androidx.core.view.ViewConfigurationCompat;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -62,6 +64,8 @@ class NavitGraphics {
     private static final String            TAG = "NavitGraphics";
     private static final long              TIME_FOR_LONG_PRESS = 300L;
     private static boolean                 sInMap;
+    private static volatile NavitGraphics  sMainGraphics;
+    private static Surface                 sCarSurface;
     private final NavitGraphics            mParentGraphics;
     private final ArrayList<NavitGraphics> mOverlays;
     private int                            mBitmapWidth;
@@ -102,6 +106,18 @@ class NavitGraphics {
         if (mBottomTintView != null) {
             mBottomTintView.setBackgroundColor(bgcolor);
         }
+    }
+
+    private void resizeForCarSurface(int width, int height) {
+        if (width <= 0 || height <= 0 || (width == mBitmapWidth && height == mBitmapHeight)) {
+            return;
+        }
+        mDrawBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        mDrawCanvas.setBitmap(mDrawBitmap);
+        mBitmapWidth = width;
+        mBitmapHeight = height;
+        handleResize(width, height);
+        sizeChangedCallback(mSizeChangedCallbackID, width, height);
     }
 
     private void setCamera(int useCamera) {
@@ -580,14 +596,21 @@ class NavitGraphics {
     }
 
     @SuppressWarnings("unused")
-    NavitGraphics(final Activity navit, NavitGraphics parent, int x, int y, int w, int h,
+    NavitGraphics(final Context navit, NavitGraphics parent, int x, int y, int w, int h,
                   int wraparound, int useCamera) {
         if (parent == null) {
             mOverlays = new ArrayList<>();
-            if (useCamera != 0) {
-                setCamera(useCamera);
+            if (navit instanceof Navit) {
+                if (useCamera != 0) {
+                    setCamera(useCamera);
+                }
+                setmActivity((Navit) navit);
+            } else {
+                mDrawBitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+                mDrawCanvas = new Canvas(mDrawBitmap);
+                mBitmapWidth = 1;
+                mBitmapHeight = 1;
             }
-            setmActivity((Navit)navit);
         } else {
             mOverlays = null;
             mDrawBitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
@@ -600,6 +623,101 @@ class NavitGraphics {
             parent.mOverlays.add(this);
         }
         mParentGraphics = parent;
+        if (parent == null) {
+            sMainGraphics = this;
+        }
+    }
+
+    static synchronized void attachCarSurface(Surface surface, int width, int height) {
+        if (sCarSurface != null && sCarSurface != surface) {
+            sCarSurface.release();
+        }
+        sCarSurface = surface;
+        NavitGraphics graphics = sMainGraphics;
+        if (graphics != null && graphics.mActivity == null && surface.isValid()) {
+            graphics.resizeForCarSurface(width, height);
+        }
+        renderCarSurface();
+    }
+
+    static synchronized void detachCarSurface(Surface surface) {
+        if (sCarSurface != null && (surface == null || sCarSurface == surface)) {
+            sCarSurface.release();
+            sCarSurface = null;
+        }
+    }
+
+    static void attachActivity(Navit activity) {
+        NavitGraphics graphics = sMainGraphics;
+        if (graphics != null && graphics.mActivity == null) {
+            graphics.setmActivity(activity);
+        }
+    }
+
+    static void detachActivity(Navit activity) {
+        NavitGraphics graphics = sMainGraphics;
+        if (graphics != null && graphics.mActivity == activity) {
+            graphics.mActivity = null;
+            graphics.mView = null;
+            graphics.mFrameLayout = null;
+            graphics.mRelativeLayout = null;
+            graphics.mCamera = null;
+            graphics.mLeftTintView = null;
+            graphics.mRightTintView = null;
+            graphics.mTopTintView = null;
+            graphics.mBottomTintView = null;
+            graphics.mTinting = false;
+        }
+    }
+
+    private static synchronized void renderCarSurface() {
+        Surface surface = sCarSurface;
+        if (surface == null || !surface.isValid()) {
+            return;
+        }
+
+        Canvas canvas = null;
+        try {
+            canvas = surface.lockCanvas(null);
+            if (canvas == null) {
+                return;
+            }
+            NavitGraphics graphics = sMainGraphics;
+            if (graphics != null && graphics.mDrawBitmap != null) {
+                graphics.drawCarMap(canvas);
+            } else {
+                canvas.drawColor(Color.BLACK);
+                Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                paint.setColor(Color.WHITE);
+                paint.setTextSize(32);
+                canvas.drawText("Open Navit on your phone to load a map", 24, 48, paint);
+            }
+        } catch (IllegalArgumentException e) {
+            Log.e(TAG, "Unable to draw to the Android Auto surface", e);
+        } finally {
+            if (canvas != null) {
+                surface.unlockCanvasAndPost(canvas);
+            }
+        }
+    }
+
+    private void drawCarMap(Canvas canvas) {
+        Rect bounds = new Rect(0, 0, canvas.getWidth(), canvas.getHeight());
+        canvas.drawColor(Color.BLACK);
+        canvas.drawBitmap(mDrawBitmap, null, bounds, null);
+        if (mOverlayDisabled == 0) {
+            for (NavitGraphics overlay : mOverlays) {
+                if (overlay.mOverlayDisabled == 0) {
+                    Rect position = overlay.get_rect();
+                    Rect destination = new Rect(
+                            position.left * bounds.width() / Math.max(1, mBitmapWidth),
+                            position.top * bounds.height() / Math.max(1, mBitmapHeight),
+                            position.right * bounds.width() / Math.max(1, mBitmapWidth),
+                            position.bottom * bounds.height() / Math.max(1, mBitmapHeight));
+                    canvas.drawBitmap(overlay.mDrawBitmap, null, destination, null);
+                }
+            }
+        }
     }
 
     /**
@@ -795,6 +913,9 @@ class NavitGraphics {
      */
     @SuppressWarnings("unused")
     boolean hasMenuButton() {
+        if (mActivity == null) {
+            return false;
+        }
         if (Build.VERSION.SDK_INT <= 10) {
             return true;
         } else {
@@ -947,7 +1068,7 @@ class NavitGraphics {
         int oldcolor = paint.getColor();
         Path path = null;
 
-        paint.setTextSize(size / 15);
+        paint.setTextSize((float) (size / 15.0));
         paint.setStyle(Paint.Style.FILL);
 
         if (dx != 0x10000 || dy != 0) {
@@ -1028,9 +1149,14 @@ class NavitGraphics {
     protected void draw_mode(int mode) {
         if (mode == DRAW_MODE_END) {
             if (mParentGraphics == null) {
-                mView.invalidate();
+                if (mView != null) {
+                    mView.invalidate();
+                }
+                renderCarSurface();
             } else {
-                mParentGraphics.mView.invalidate(get_rect());
+                if (mParentGraphics.mView != null) {
+                    mParentGraphics.mView.invalidate(get_rect());
+                }
             }
         }
         if (mode == DRAW_MODE_BEGIN_CLEAR || (mode == DRAW_MODE_BEGIN && mParentGraphics != null)) {
@@ -1054,7 +1180,7 @@ class NavitGraphics {
         }
         if (mOverlayDisabled != disable) {
             mOverlayDisabled = disable;
-            if (mParentGraphics != null) {
+            if (mParentGraphics != null && mParentGraphics.mView != null) {
                 mParentGraphics.mView.invalidate(get_rect());
             }
         }

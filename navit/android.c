@@ -84,16 +84,18 @@ int android_find_static_method(jclass class, char *name, char *args, jmethodID *
  * @param path relates to NAVIT_DATA_DIR on linux
  * @param map_path where the binfiles are stored
  */
-JNIEXPORT void JNICALL Java_org_navitproject_navit_Navit_navitMain(JNIEnv *env, jobject thiz, jstring lang,
-                                                                   jstring path, jstring map_path) {
+static void navit_main(JNIEnv *env, jobject host, jstring lang, jstring path, jstring map_path) {
     const char *langstr;
     const char *map_file_path;
     jnienv = env;
 
-    android_activity = (*jnienv)->NewGlobalRef(jnienv, thiz);
+    if (android_activity) {
+        (*jnienv)->DeleteGlobalRef(jnienv, android_activity);
+    }
+    android_activity = (*jnienv)->NewGlobalRef(jnienv, host);
 
     langstr = (*env)->GetStringUTFChars(env, lang, NULL);
-    dbg(lvl_debug, "enter env=%p thiz=%p activity=%p lang=%s", env, thiz, android_activity, langstr);
+    dbg(lvl_debug, "enter env=%p host=%p context=%p lang=%s", env, host, android_activity, langstr);
     setenv("LANG", langstr, 1);
     (*env)->ReleaseStringUTFChars(env, lang, langstr);
 
@@ -104,6 +106,25 @@ JNIEXPORT void JNICALL Java_org_navitproject_navit_Navit_navitMain(JNIEnv *env, 
     const char *strings = (*env)->GetStringUTFChars(env, path, NULL);
     main_real(1, &strings);
     (*env)->ReleaseStringUTFChars(env, path, strings);
+}
+
+JNIEXPORT void JNICALL Java_org_navitproject_navit_Navit_navitMain(JNIEnv *env, jobject thiz, jstring lang,
+                                                                   jstring path, jstring map_path) {
+    navit_main(env, thiz, lang, path, map_path);
+}
+
+JNIEXPORT void JNICALL Java_org_navitproject_navit_NavitCarAppService_startNativeEngine(JNIEnv *env, jobject thiz,
+                                                                                         jstring lang, jstring path,
+                                                                                         jstring map_path) {
+    navit_main(env, thiz, lang, path, map_path);
+}
+
+JNIEXPORT void JNICALL Java_org_navitproject_navit_Navit_navitSetHost(JNIEnv *env, jobject thiz, jobject host) {
+    jnienv = env;
+    if (android_activity) {
+        (*env)->DeleteGlobalRef(env, android_activity);
+    }
+    android_activity = (*env)->NewGlobalRef(env, host);
 }
 
 JNIEXPORT void JNICALL Java_org_navitproject_navit_Navit_navitDestroy(JNIEnv *env, jobject thiz) {

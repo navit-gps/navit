@@ -101,6 +101,22 @@ When you click on a place in Google Maps, you can choose to navigate to
 it with Navit (assuming that there isn't already a default navigation
 app set).
 
+Android Auto
+~~~~~~~~~~~~
+
+Navit can run as a navigation app on compatible Android Auto and Android
+Automotive hosts. The car interface displays Navit's map and provides
+zoom and stop-navigation actions. It requests location permission when
+needed; without it, the map can still be displayed but live positioning
+is unavailable. Spoken Navit instructions are also shown as navigation
+messages.
+
+The car interface currently accepts coordinate destinations from
+``google.navigation:`` and ``geo:`` intents. Text-address search,
+structured next-turn and lane guidance, and trip/ETA updates are not
+available in the car interface yet. Maps must already be installed on
+the phone for offline routing.
+
 .. _bookmarks_file:
 
 Bookmarks file

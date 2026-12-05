@@ -31,14 +31,13 @@ import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Build;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.annotation.RequiresApi;
-import android.support.v4.content.ContextCompat;
 import android.util.Log;
+
+import androidx.annotation.RequiresApi;
+import androidx.core.content.ContextCompat;
 
 import java.util.HashSet;
 import java.util.List;
-
 
 
 public class NavitVehicle {
@@ -140,8 +139,8 @@ public class NavitVehicle {
             // Permission is not granted
             return;
         }
-        this.mContext = context;
-        sLocationManager = (LocationManager)context.getSystemService(Context.LOCATION_SERVICE);
+        this.mContext = context.getApplicationContext();
+        sLocationManager = (LocationManager)mContext.getSystemService(Context.LOCATION_SERVICE);
         sPreciseLocationListener = new NavitLocationListener();
         sPreciseLocationListener.mPrecise = true;
         sFastLocationListener = new NavitLocationListener();

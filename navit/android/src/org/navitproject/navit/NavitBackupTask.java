@@ -84,8 +84,6 @@ public class NavitBackupTask extends AsyncTask<Void, Void, String> {
                     backupDir.getPath() + "/bookmark.txt");
             NavitUtils.copyFileIfExists(Navit.sMapFilenamePath + "/home/destination.txt",
                     backupDir.getPath() + "/destination.txt");
-            NavitUtils.copyFileIfExists(Navit.sMapFilenamePath + "/home/gui_internal.txt",
-                    backupDir.getPath() + "/gui_internal.txt");
 
             /* Backup Shared Preferences */
             preferencesOOs = new ObjectOutputStream(

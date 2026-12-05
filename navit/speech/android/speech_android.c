@@ -72,7 +72,7 @@ static int speech_android_init(struct speech_priv *ret) {
         return 0;
     }
     dbg(lvl_debug, "at 3");
-    cid = (*jnienv)->GetMethodID(jnienv, ret->NavitSpeechClass, "<init>", "(Lorg/navitproject/navit/Navit;)V");
+    cid = (*jnienv)->GetMethodID(jnienv, ret->NavitSpeechClass, "<init>", "(Landroid/content/Context;)V");
     if (cid == NULL) {
         dbg(lvl_error, "no method found");
         return 0; /* exception thrown */

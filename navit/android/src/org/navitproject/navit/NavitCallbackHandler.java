@@ -19,6 +19,9 @@ class NavitCallbackHandler {
     enum CmdType { CMD_ZOOM_IN, CMD_ZOOM_OUT, CMD_BLOCK, CMD_UNBLOCK, CMD_CANCEL_ROUTE }
 
     static void sendCommand(CmdType command) {
+        if (!Navit.isEngineStarted()) {
+            return;
+        }
         switch (command) {
             case CMD_ZOOM_IN:
                 callbackCmdChannel(1);

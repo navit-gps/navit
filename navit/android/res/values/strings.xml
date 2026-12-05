@@ -9,6 +9,15 @@
     <string name="channel_name">Navit</string>
     <string name="notification_ticker">Navit started</string>
     <string name="notification_event_default">Navit running</string>
+    <!-- ANDROID AUTO -->
+    <string name="car_zoom_in">Zoom in</string>
+    <string name="car_zoom_out">Zoom out</string>
+    <string name="car_stop_navigation">Stop</string>
+    <string name="car_route_requested">Route requested to %1$s</string>
+    <string name="car_open_navit_to_start">Open Navit on your phone before starting car navigation</string>
+    <string name="car_destination_not_supported">This destination format is not supported</string>
+    <string name="car_engine_unavailable">Navit could not initialize its offline navigation engine</string>
+    <string name="car_location_permission_denied">Location permission was denied. The map is available, but live positioning is not.</string>
     <!-- INITIAL INFOBOX -->
     <string name="initial_info_box_title">Welcome to Navit</string>
     <string name="initial_info_box_message">Thank you for installing Navit!\n\nTo start, select \"Download maps\" from the menu to download a map. Note: The map filesize may be large (&gt;50MB) - a wifi connection is recommended.\n\nMapdata: (c) OpenStreetMap contributors\n\nEnjoy Navit!</string>

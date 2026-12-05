@@ -718,7 +718,7 @@ static int graphics_android_init(struct graphics_priv *ret, struct graphics_priv
         return 0;
     dbg(lvl_debug, "at 3");
     cid = (*jnienv)->GetMethodID(jnienv, ret->NavitGraphicsClass, "<init>",
-                                 "(Landroid/app/Activity;Lorg/navitproject/navit/NavitGraphics;IIIIII)V");
+                                 "(Landroid/content/Context;Lorg/navitproject/navit/NavitGraphics;IIIIII)V");
     if (cid == NULL) {
         dbg(lvl_error, "no method found");
         return 0; /* exception thrown */
@@ -821,7 +821,7 @@ static int graphics_android_init(struct graphics_priv *ret, struct graphics_priv
     return 1;
 }
 
-static jclass NavitClass;
+static jclass NavitHostClass;
 static jmethodID Navit_disableSuspend, Navit_exit, Navit_fullscreen, Navit_runOptionsItem, Navit_showMenu,
     Navit_showNativeKeyboard, Navit_hideNativeKeyboard;
 
@@ -1163,25 +1163,25 @@ static struct event_priv *event_android_new(struct event_methods *meth) {
     if (NavitWatch_remove == NULL)
         return NULL;
 
-    if (!find_class_global("org/navitproject/navit/Navit", &NavitClass))
+    if (!find_class_global("org/navitproject/navit/NavitHost", &NavitHostClass))
         return NULL;
-    Navit_disableSuspend = (*jnienv)->GetMethodID(jnienv, NavitClass, "disableSuspend", "()V");
+    Navit_disableSuspend = (*jnienv)->GetMethodID(jnienv, NavitHostClass, "disableSuspend", "()V");
     if (Navit_disableSuspend == NULL)
         return NULL;
-    Navit_exit = (*jnienv)->GetMethodID(jnienv, NavitClass, "onDestroy", "()V");
+    Navit_exit = (*jnienv)->GetMethodID(jnienv, NavitHostClass, "exitNavit", "()V");
     if (Navit_exit == NULL)
         return NULL;
-    Navit_fullscreen = (*jnienv)->GetMethodID(jnienv, NavitClass, "fullscreen", "(I)V");
+    Navit_fullscreen = (*jnienv)->GetMethodID(jnienv, NavitHostClass, "fullscreen", "(I)V");
     if (Navit_fullscreen == NULL)
         return NULL;
-    Navit_runOptionsItem = (*jnienv)->GetMethodID(jnienv, NavitClass, "runOptionsItem", "(I)V");
+    Navit_runOptionsItem = (*jnienv)->GetMethodID(jnienv, NavitHostClass, "runOptionsItem", "(I)V");
     if (Navit_runOptionsItem == NULL)
         return NULL;
-    Navit_showMenu = (*jnienv)->GetMethodID(jnienv, NavitClass, "showMenu", "()V");
+    Navit_showMenu = (*jnienv)->GetMethodID(jnienv, NavitHostClass, "showMenu", "()V");
     if (Navit_showMenu == NULL)
         return NULL;
-    Navit_showNativeKeyboard = (*jnienv)->GetMethodID(jnienv, NavitClass, "showNativeKeyboard", "()I");
-    Navit_hideNativeKeyboard = (*jnienv)->GetMethodID(jnienv, NavitClass, "hideNativeKeyboard", "()V");
+    Navit_showNativeKeyboard = (*jnienv)->GetMethodID(jnienv, NavitHostClass, "showNativeKeyboard", "()I");
+    Navit_hideNativeKeyboard = (*jnienv)->GetMethodID(jnienv, NavitHostClass, "hideNativeKeyboard", "()V");
 
     dbg(lvl_debug, "ok");
     *meth = event_android_methods;
