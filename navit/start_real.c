@@ -32,6 +32,7 @@
 #include "linguistics.h"
 #include "main.h"
 #include "navigation.h"
+#include "navit.h"
 #include "navit_nls.h"
 #include "route.h"
 #include "search.h"
@@ -41,6 +42,10 @@
 #include <glib.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#ifdef HAVE_DBUS
+#    include <dbus/dbus.h>
+#endif
 #ifdef HAVE_GETOPT_H
 #    include <getopt.h>
 #else
@@ -58,13 +63,88 @@ char *const *main_argv;
 
 static void print_usage(void) {
     printf("%s", _("navit usage:\n"
-                   "navit [options] [configfile]\n"
+                   "navit [options] [configfile] [geo:lat,lon]\n"
                    "\t-c <file>: use <file> as config file, instead of using the default file.\n"
+                   "\tA geo URI is forwarded to a running Navit instance when available.\n"
                    "\t-d <n>: set the global debug output level to <n> (0=error, 1=warning, 2=info, 3=debug).\n"
                    "\tSettings from config file will still take effect where they set a higher level.\n"
                    "\t-h: print this usage info and exit.\n"
                    "\t-v: print the version and exit.\n"));
 }
+
+#ifdef HAVE_DBUS
+static int forward_position_to_running_navit(const char *position_string, const struct pcoord *position) {
+    DBusConnection *connection;
+    DBusError error;
+    DBusMessage *message, *reply;
+    DBusMessageIter args, point;
+    const char *description = position_string;
+    int owner;
+
+    dbus_error_init(&error);
+#ifdef DBUS_USE_SYSTEM_BUS
+    connection = dbus_bus_get(DBUS_BUS_SYSTEM, &error);
+#else
+    connection = dbus_bus_get(DBUS_BUS_SESSION, &error);
+#endif
+    if (!connection) {
+        dbg(lvl_warning, "Could not connect to D-Bus: %s", error.message);
+        dbus_error_free(&error);
+        return 0;
+    }
+
+    owner = dbus_bus_name_has_owner(connection, "org.navit_project.navit", &error);
+    if (dbus_error_is_set(&error)) {
+        dbg(lvl_warning, "Could not check for a running Navit instance: %s", error.message);
+        dbus_error_free(&error);
+        dbus_connection_unref(connection);
+        return 0;
+    }
+    if (!owner) {
+        dbus_connection_unref(connection);
+        return 0;
+    }
+
+    message = dbus_message_new_method_call("org.navit_project.navit", "/org/navit_project/navit/default_navit",
+                                           "org.navit_project.navit.navit", "set_destination");
+    dbus_message_iter_init_append(message, &args);
+    dbus_message_iter_open_container(&args, DBUS_TYPE_STRUCT, NULL, &point);
+    dbus_message_iter_append_basic(&point, DBUS_TYPE_INT32, &position->pro);
+    dbus_message_iter_append_basic(&point, DBUS_TYPE_INT32, &position->x);
+    dbus_message_iter_append_basic(&point, DBUS_TYPE_INT32, &position->y);
+    dbus_message_iter_close_container(&args, &point);
+    dbus_message_iter_append_basic(&args, DBUS_TYPE_STRING, &description);
+    reply = dbus_connection_send_with_reply_and_block(connection, message, DBUS_TIMEOUT_USE_DEFAULT, &error);
+    dbus_message_unref(message);
+    if (!reply) {
+        dbg(lvl_error, "Could not forward position to the running Navit instance: %s", error.message);
+        dbus_error_free(&error);
+        dbus_connection_unref(connection);
+        return -1;
+    }
+    dbus_message_unref(reply);
+
+    message = dbus_message_new_method_call("org.navit_project.navit", "/org/navit_project/navit/default_navit",
+                                           "org.navit_project.navit.navit", "set_center");
+    dbus_message_iter_init_append(message, &args);
+    dbus_message_iter_open_container(&args, DBUS_TYPE_STRUCT, NULL, &point);
+    dbus_message_iter_append_basic(&point, DBUS_TYPE_INT32, &position->pro);
+    dbus_message_iter_append_basic(&point, DBUS_TYPE_INT32, &position->x);
+    dbus_message_iter_append_basic(&point, DBUS_TYPE_INT32, &position->y);
+    dbus_message_iter_close_container(&args, &point);
+    reply = dbus_connection_send_with_reply_and_block(connection, message, DBUS_TIMEOUT_USE_DEFAULT, &error);
+    dbus_message_unref(message);
+    if (!reply) {
+        dbg(lvl_error, "Could not center the running Navit instance: %s", error.message);
+        dbus_error_free(&error);
+        dbus_connection_unref(connection);
+        return -1;
+    }
+    dbus_message_unref(reply);
+    dbus_connection_unref(connection);
+    return 1;
+}
+#endif
 
 #ifndef USE_PLUGINS
 extern void builtin_init(void);
@@ -73,7 +153,11 @@ extern void builtin_init(void);
 int main_real(int argc, char *const *argv) {
     xmlerror *error = NULL;
     char *config_file = NULL, *command = NULL, *startup_file = NULL;
-    int opt;
+    const char *position_string = NULL;
+    char **cli_argv;
+    int cli_argc;
+    struct pcoord position;
+    int opt, i;
     char *cp;
     struct attr navit, conf;
 
@@ -118,9 +202,59 @@ int main_real(int argc, char *const *argv) {
     /* ingore iphone command line argument */
     if (argc == 2 && !strcmp(argv[1], "-RegisterForSystemEvents"))
         argc = 1;
-    if (argc > 1) {
+    cli_argv = g_new(char *, argc + 1);
+    cli_argc = 1;
+    cli_argv[0] = (char *)argv[0];
+    for (i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--")) {
+            for (; i < argc; i++) {
+                cli_argv[cli_argc++] = (char *)argv[i];
+            }
+            break;
+        }
+        if (g_str_has_prefix(argv[i], "geo:")) {
+            position_string = argv[i];
+        } else {
+            cli_argv[cli_argc++] = (char *)argv[i];
+        }
+    }
+    cli_argv[cli_argc] = NULL;
+
+    char *normalized_position = NULL;
+    if (position_string && g_str_has_prefix(position_string, "geo://")) {
+        char *coordinates = g_strdup(position_string + strlen("geo://"));
+        char *separator = strchr(coordinates, '/');
+        if (separator)
+            *separator = ',';
+        normalized_position = g_strconcat("geo:", coordinates, NULL);
+        g_free(coordinates);
+        position_string = normalized_position;
+    }
+
+    if (position_string &&
+        (!position_string[0] ||
+         pcoord_parse(position_string, projection_mg, &position) != (int)strlen(position_string))) {
+        fprintf(stderr, "navit: Error - Invalid position `%s'\n", position_string);
+        print_usage();
+        g_free(normalized_position);
+        g_free(cli_argv);
+        return 2;
+    }
+#ifdef HAVE_DBUS
+    if (position_string) {
+        int forwarded = forward_position_to_running_navit(position_string, &position);
+        if (forwarded != 0) {
+            g_free(normalized_position);
+            g_free(cli_argv);
+            return forwarded > 0 ? 0 : 1;
+        }
+    }
+#endif
+    g_free(normalized_position);
+
+    if (cli_argc > 1) {
         /* Don't forget to update the manpage if you modify theses options */
-        while ((opt = getopt(argc, argv, ":hvc:d:e:s:")) != -1) {
+        while ((opt = getopt(cli_argc, cli_argv, ":hvc:d:e:s:")) != -1) {
             switch (opt) {
             case 'h':
                 print_usage();
@@ -157,9 +291,10 @@ int main_real(int argc, char *const *argv) {
             }
         }
         // use 1st cmd line option that is left for the config file
-        if (optind < argc)
-            config_file = argv[optind];
+        if (optind < cli_argc)
+            config_file = cli_argv[optind];
     }
+    g_free(cli_argv);
 
     // if config file is explicitely given only look for it, otherwise try std paths
     if (config_file) {
@@ -229,6 +364,10 @@ int main_real(int argc, char *const *argv) {
     }
     if (command) {
         command_evaluate(&conf, command);
+    }
+    if (position_string) {
+        navit_set_destination(navit.u.navit, &position, NULL, 1);
+        navit_set_center(navit.u.navit, &position, 1);
     }
     event_main_loop_run();
 

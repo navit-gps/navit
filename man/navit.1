@@ -3,7 +3,7 @@
 navit \- The modular touchscreen-friendly vector based navigation software.
 .SH SYNOPSIS
 .B navit
-[\-h] [\-v] [\-d <debuglevel> ] [\-c <config file>]
+[\-h] [\-v] [\-d <debuglevel> ] [\-c <config file>] [geo:lat,lon]
 .SH DESCRIPTION
 Navit is a open source (GPL) car navigation system with routing engine.
 
@@ -42,6 +42,13 @@ will print more debugging output.
 \-c <config file>
 Specify the config file (navit.xml) to use. If not specified, Navit will
 use a default config file.
+.TP
+\-\-position <geo:lat,lon>
+Set the destination and center the map at the given geographic position.
+This option accepts standard geo URIs such as geo:52.147989,11.787436.
+The URI may also be passed directly as a positional argument. If a Navit
+instance is already running, the position is forwarded to it; otherwise a
+new instance starts at that position. Starting Navit without a URI is unchanged.
 .SH BUGS
 Should you find one, please report it :
  http://trac.navit-project.org
