@@ -10,9 +10,9 @@
 # metehyi https://launchpad.net/~metehyi
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:24+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2023,6 +2023,14 @@ msgstr " السمت "
 msgid "Show NMEA Data"
 msgstr "أعرض المعطيات NMEA"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "التعريف الحالي: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "غيّر التعريف إلى: %s"
+
 msgid "car"
 msgstr "سيارة"
 
@@ -2032,13 +2040,8 @@ msgstr "دراجة"
 msgid "pedestrian"
 msgstr "مشاة"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "التعريف الحالي: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "غيّر التعريف إلى: %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "عيّن كــفعلي"

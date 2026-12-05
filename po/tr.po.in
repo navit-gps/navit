@@ -16,9 +16,9 @@
 # Şahin Alp Taşkaya https://launchpad.net/~sahin
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:26+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2022,6 +2022,14 @@ msgstr " Azimut "
 msgid "Show NMEA Data"
 msgstr "NMEA verisi göster"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Geçerli profil: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Yeni profil: %s"
+
 msgid "car"
 msgstr "araba"
 
@@ -2031,13 +2039,8 @@ msgstr "bisiklet"
 msgid "pedestrian"
 msgstr "yaya"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Geçerli profil: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Yeni profil: %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Etkin olarak ata"

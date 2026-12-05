@@ -23,9 +23,9 @@
 # adevoss <arnobugs@hotmail.com>, 2025, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2026-04-28 08:10+0000\n"
 "Last-Translator: adevoss <arnobugs@hotmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2033,6 +2033,14 @@ msgstr "Azimut"
 msgid "Show NMEA Data"
 msgstr "NMEA-gegevens weergeven"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Huidig profiel: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Profiel veranderen naar: % s"
+
 msgid "car"
 msgstr "auto"
 
@@ -2042,13 +2050,8 @@ msgstr "fiets"
 msgid "pedestrian"
 msgstr "voetganger"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Huidig profiel: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Profiel veranderen naar: % s"
+msgid "Voice"
+msgstr "Stem"
 
 msgid "Set as active"
 msgstr "Activeren"

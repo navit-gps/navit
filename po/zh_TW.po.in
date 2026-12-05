@@ -5,9 +5,9 @@
 # icefirewu https://launchpad.net/~icefirewu
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:26+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Chinese (Traditional) <https://hosted.weblate.org/projects/"
@@ -2003,6 +2003,14 @@ msgstr " 仰角 "
 msgid "Show NMEA Data"
 msgstr "顯示GPS協定資料"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "現用設定檔：%s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "改用設定檔：%s"
+
 msgid "car"
 msgstr "汽車"
 
@@ -2012,13 +2020,8 @@ msgstr "機踏車"
 msgid "pedestrian"
 msgstr "步行"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "現用設定檔：%s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "改用設定檔：%s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "設為啟用"

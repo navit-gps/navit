@@ -11,9 +11,9 @@
 # kelvin https://launchpad.net/~kelvinz
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:26+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
@@ -2003,6 +2003,14 @@ msgstr " 地平经度 "
 msgid "Show NMEA Data"
 msgstr "显示NMEA数据"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "当前设定：%s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "更改设定到： %s"
+
 msgid "car"
 msgstr "汽车"
 
@@ -2012,13 +2020,8 @@ msgstr "自行车"
 msgid "pedestrian"
 msgstr "步行"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "当前设定：%s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "更改设定到： %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "保存生效"

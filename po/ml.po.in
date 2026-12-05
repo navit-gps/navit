@@ -7,9 +7,9 @@
 # Sunil K https://launchpad.net/~sunilk
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:25+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Malayalam <https://hosted.weblate.org/projects/navit/navit-"
@@ -2002,6 +2002,14 @@ msgstr " ഉയരം "
 msgid "Show NMEA Data"
 msgstr "NMEA വിവരം കാണുക"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "നിലവിലെ പ്രോഫൈല്‍ : %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "%s ലേക്ക് പ്രൊഫൈല്‍ മാറ്റുക"
+
 msgid "car"
 msgstr "കാര്‍"
 
@@ -2011,13 +2019,8 @@ msgstr "ബൈക്ക്"
 msgid "pedestrian"
 msgstr "കാല്‍നടയാത്രക്കാരന്‍"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "നിലവിലെ പ്രോഫൈല്‍ : %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "%s ലേക്ക് പ്രൊഫൈല്‍ മാറ്റുക"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "സജീവമാക്കുക"
