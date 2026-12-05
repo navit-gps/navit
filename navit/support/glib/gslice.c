@@ -24,6 +24,10 @@
 #  define HAVE_COMPLIANT_POSIX_MEMALIGN 1
 #endif
 
+#if     defined(__ANDROID__)
+#  define NAVIT_GLIB_ANDROID_PAGE_ARENA 1
+#endif
+
 #ifdef HAVE_COMPLIANT_POSIX_MEMALIGN
 #define _XOPEN_SOURCE 600       /* posix_memalign() */
 #endif
@@ -115,6 +119,15 @@
 #define SLAB_INDEX(al, asize)   ((asize) / P2ALIGNMENT - 1)                     /* asize must be P2ALIGNMENT aligned */
 #define SLAB_CHUNK_SIZE(al, ix) (((ix) + 1) * P2ALIGNMENT)
 #define SLAB_BPAGE_SIZE(al,csz) (8 * (csz) + SLAB_INFO_SIZE)
+#define COMPAT_VALLOC_PAGES     (16)
+#ifdef NAVIT_GLIB_ANDROID_PAGE_ARENA
+#define ARENA_OS_PAGES          (256)
+#define ARENA_MIN_SLAB_SIZE     (128)
+#define ARENA_MAX_SLAB_SIZE     (8192)
+#define ARENA_SLAB_CLASS(size)  (g_bit_storage ((size) - 1))
+#define ARENA_MAX_SLAB_CLASS    (13)
+#define ARENA_N_SLAB_CLASSES    (ARENA_MAX_SLAB_CLASS + 1)
+#endif
 
 /* optimized version of ALIGN (size, P2ALIGNMENT) */
 #if     GLIB_SIZEOF_SIZE_T * 2 == 8  /* P2ALIGNMENT */
@@ -126,11 +139,14 @@
 #endif
 
 /* special helpers to avoid gmessage.c dependency */
-static void mem_error (const char *format, ...) G_GNUC_PRINTF (1,2);
+static void mem_error (const char *format, ...) G_GNUC_PRINTF (1,2) G_GNUC_NORETURN;
 #define mem_assert(cond)    do { if (G_LIKELY (cond)) ; else mem_error ("assertion failed: %s", #cond); } while (0)
 
 /* --- structures --- */
 typedef struct _ChunkLink      ChunkLink;
+#ifdef NAVIT_GLIB_ANDROID_PAGE_ARENA
+typedef struct _SlabArena      SlabArena;
+#endif
 typedef struct _SlabInfo       SlabInfo;
 typedef struct _CachedMagazine CachedMagazine;
 struct _ChunkLink {
@@ -141,7 +157,16 @@ struct _SlabInfo {
   ChunkLink *chunks;
   guint n_allocated;
   SlabInfo *next, *prev;
+#ifdef NAVIT_GLIB_ANDROID_PAGE_ARENA
+  SlabArena *arena;
+#endif
 };
+#ifdef NAVIT_GLIB_ANDROID_PAGE_ARENA
+struct _SlabArena {
+  guint8 *raw;
+  gsize   live_slabs;
+};
+#endif
 typedef struct {
   ChunkLink *chunks;
   gsize      count;                     /* approximative chunks list length */
@@ -320,6 +345,12 @@ g_slice_init_nomessage (void)
   mem_assert (sys_page_size >= 2 * LARGEALIGNMENT);
   mem_assert ((sys_page_size & (sys_page_size - 1)) == 0);
   slice_config_init (&allocator->config);
+#ifdef NAVIT_GLIB_ANDROID_PAGE_ARENA
+  mem_assert (SLAB_INFO_SIZE <= ARENA_MIN_SLAB_SIZE);
+  mem_assert (ARENA_SLAB_CLASS (ARENA_MAX_SLAB_SIZE) == ARENA_MAX_SLAB_CLASS);
+  allocator->min_page_size = ARENA_MIN_SLAB_SIZE;
+  allocator->max_page_size = MIN (sys_page_size, ARENA_MAX_SLAB_SIZE);
+#else
   allocator->min_page_size = sys_page_size;
 #if HAVE_COMPLIANT_POSIX_MEMALIGN || HAVE_MEMALIGN
   /* allow allocation of pages up to 8KB (with 8KB alignment).
@@ -337,14 +368,21 @@ g_slice_init_nomessage (void)
   /* we can only align to system page size */
   allocator->max_page_size = sys_page_size;
 #endif
+#endif
   allocator->magazine_mutex = NULL;     /* _g_slice_thread_init_nomessage() */
   allocator->magazines = g_new0 (ChunkLink*, MAX_SLAB_INDEX (allocator));
+  if (!allocator->magazines)
+    mem_error ("failed to allocate %u magazine pointers", (guint) MAX_SLAB_INDEX (allocator));
   allocator->contention_counters = g_new0 (guint, MAX_SLAB_INDEX (allocator));
+  if (!allocator->contention_counters)
+    mem_error ("failed to allocate %u contention counters", (guint) MAX_SLAB_INDEX (allocator));
   allocator->mutex_counter = 0;
   allocator->stamp_counter = MAX_STAMP_COUNTER; /* force initial update */
   allocator->last_stamp = 0;
   allocator->slab_mutex = NULL;         /* _g_slice_thread_init_nomessage() */
   allocator->slab_stack = g_new0 (SlabInfo*, MAX_SLAB_INDEX (allocator));
+  if (!allocator->slab_stack)
+    mem_error ("failed to allocate %u slab pointers", (guint) MAX_SLAB_INDEX (allocator));
   allocator->color_accu = 0;
   magazine_cache_update_stamp();
   /* values cached for performance reasons */
@@ -393,10 +431,20 @@ _g_slice_thread_init_nomessage (void)
        */
     }
   private_thread_memory = g_private_new (private_thread_memory_cleanup);
+  if (!private_thread_memory)
+    mem_error ("failed to allocate thread private key");
   allocator->magazine_mutex = g_mutex_new();
+  if (!allocator->magazine_mutex)
+    mem_error ("failed to allocate magazine mutex");
   allocator->slab_mutex = g_mutex_new();
+  if (!allocator->slab_mutex)
+    mem_error ("failed to allocate slab mutex");
   if (allocator->config.debug_blocks)
-    smc_tree_mutex = g_mutex_new();
+    {
+      smc_tree_mutex = g_mutex_new();
+      if (!smc_tree_mutex)
+        mem_error ("failed to allocate debug mutex");
+    }
 }
 
 static inline void
@@ -451,12 +499,15 @@ thread_memory_from_self (void)
           g_mutex_unlock (allocator->slab_mutex);
         }
       if (!tmem)
-	{
+        {
           const guint n_magazines = MAX_SLAB_INDEX (allocator);
-	  tmem = g_malloc0 (sizeof (ThreadMemory) + sizeof (Magazine) * 2 * n_magazines);
-	  tmem->magazine1 = (Magazine*) (tmem + 1);
-	  tmem->magazine2 = &tmem->magazine1[n_magazines];
-	}
+          gsize size = sizeof (ThreadMemory) + sizeof (Magazine) * 2 * n_magazines;
+          tmem = g_malloc0 (size);
+          if (!tmem)
+            mem_error ("failed to allocate %" G_GSIZE_FORMAT " bytes for thread memory", size);
+          tmem->magazine1 = (Magazine*) (tmem + 1);
+          tmem->magazine2 = &tmem->magazine1[n_magazines];
+        }
       /* g_private_get/g_private_set works in the single-threaded xor the multi-
        * threaded case. but not *across* g_thread_init(), after multi-thread
        * initialization it returns NULL for previously set single-thread data.
@@ -1003,7 +1054,7 @@ allocator_aligned_page_size (Allocator *allocator,
 {
   gsize val = 1 << g_bit_storage (n_bytes - 1);
   val = MAX (val, allocator->min_page_size);
-  return val;
+  return MIN (val, allocator->max_page_size);
 }
 
 static void
@@ -1134,8 +1185,29 @@ slab_allocator_free_chunk (gsize    chunk_size,
  * if none is provided, we implement malloc(3)-based alloc-only page alignment
  */
 
+#ifdef NAVIT_GLIB_ANDROID_PAGE_ARENA
+/* Protected by allocator->slab_mutex. */
+static GTrashStack *arena_slab_trash[ARENA_N_SLAB_CLASSES] = { NULL, };
+
+static inline SlabInfo*
+arena_slab_info (gpointer slab,
+                 gsize    slab_size)
+{
+  return (SlabInfo*) ((guint8*) slab + slab_size - SLAB_INFO_SIZE);
+}
+
+static inline guint
+arena_slab_class (gsize slab_size)
+{
+  guint class = ARENA_SLAB_CLASS (slab_size);
+
+  mem_assert (class < ARENA_N_SLAB_CLASSES);
+  return class;
+}
+#else
 #if !(HAVE_COMPLIANT_POSIX_MEMALIGN || HAVE_MEMALIGN || HAVE_VALLOC)
 static GTrashStack *compat_valloc_trash = NULL;
+#endif
 #endif
 
 static gpointer
@@ -1144,6 +1216,49 @@ allocator_memalign (gsize alignment,
 {
   gpointer aligned_memory = NULL;
   gint err = ENOMEM;
+#ifdef NAVIT_GLIB_ANDROID_PAGE_ARENA
+  guint class;
+
+  mem_assert (memsize <= alignment);
+  mem_assert (alignment <= sys_page_size);
+  mem_assert ((sys_page_size % alignment) == 0);
+  class = arena_slab_class (alignment);
+  aligned_memory = g_trash_stack_pop (&arena_slab_trash[class]);
+  if (!aligned_memory)
+    {
+      /* The extra page guarantees a full set of aligned pages when malloc() is misaligned. */
+      const gsize arena_size = (ARENA_OS_PAGES + 1) * sys_page_size;
+      guint8 *raw = malloc (arena_size);
+
+      err = errno;
+      if (raw)
+        {
+          SlabArena *arena = g_malloc0 (sizeof (SlabArena));
+          guint8 *pages = (guint8*) ALIGN ((gsize) raw, sys_page_size);
+          guint i;
+
+          if (!arena)
+            mem_error ("failed to allocate %u bytes for slab arena", (guint) sizeof (SlabArena));
+          arena->raw = raw;
+          for (i = 0; i < ARENA_OS_PAGES; i++)
+            {
+              guint8 *page = pages + i * sys_page_size;
+              guint j, n_slabs = sys_page_size / alignment;
+
+              for (j = 0; j < n_slabs; j++)
+                {
+                  guint8 *slab = page + j * alignment;
+
+                  arena_slab_info (slab, alignment)->arena = arena;
+                  g_trash_stack_push (&arena_slab_trash[class], slab);
+                }
+            }
+          aligned_memory = g_trash_stack_pop (&arena_slab_trash[class]);
+        }
+    }
+  if (aligned_memory)
+    arena_slab_info (aligned_memory, alignment)->arena->live_slabs++;
+#else
 #if     HAVE_COMPLIANT_POSIX_MEMALIGN
   err = posix_memalign (&aligned_memory, alignment, memsize);
 #elif   HAVE_MEMALIGN
@@ -1168,21 +1283,22 @@ allocator_memalign (gsize alignment,
 #else
     {
 
-      const guint n_pages = 16;
-      guint8 *mem = malloc (n_pages * sys_page_size);
+      const guint n_pages = COMPAT_VALLOC_PAGES;
+      guint8 *mem = malloc ((n_pages + 1) * sys_page_size);
+
       err = errno;
       if (mem)
         {
-          gint i = n_pages;
           guint8 *amem = (guint8*) ALIGN ((gsize) mem, sys_page_size);
-          if (amem != mem)
-            i--;        /* mem wasn't page aligned */
+          gint i = (mem + (n_pages + 1) * sys_page_size - amem) / sys_page_size;
+
           while (--i >= 0)
             g_trash_stack_push (&compat_valloc_trash, amem + i * sys_page_size);
         }
     }
 #endif
-		aligned_memory = g_trash_stack_pop (&compat_valloc_trash);
+  aligned_memory = g_trash_stack_pop (&compat_valloc_trash);
+#endif
 #endif
   if (!aligned_memory)
     errno = err;
@@ -1193,11 +1309,48 @@ static void
 allocator_memfree (gsize    memsize,
                    gpointer mem)
 {
+#ifdef NAVIT_GLIB_ANDROID_PAGE_ARENA
+  GTrashStack **stack;
+  GTrashStack *current, *prev = NULL;
+  SlabArena *arena;
+  guint class;
+
+  mem_assert (memsize <= sys_page_size);
+  mem_assert ((sys_page_size % memsize) == 0);
+  class = arena_slab_class (memsize);
+  arena = arena_slab_info (mem, memsize)->arena;
+  mem_assert (arena != NULL);
+  mem_assert (arena->live_slabs > 0);
+  g_trash_stack_push (&arena_slab_trash[class], mem);
+  arena->live_slabs--;
+  if (arena->live_slabs)
+    return;
+  stack = &arena_slab_trash[class];
+  current = *stack;
+  while (current)
+    {
+      GTrashStack *next = current->next;
+
+      if (arena_slab_info (current, memsize)->arena == arena)
+        {
+          if (prev)
+            prev->next = next;
+          else
+            *stack = next;
+        }
+      else
+        prev = current;
+      current = next;
+    }
+  free (arena->raw);
+  g_free (arena);
+#else
 #if     HAVE_COMPLIANT_POSIX_MEMALIGN || HAVE_MEMALIGN || HAVE_VALLOC
   free (mem);
 #else
   mem_assert (memsize <= sys_page_size);
   g_trash_stack_push (&compat_valloc_trash, mem);
+#endif
 #endif
 }
 

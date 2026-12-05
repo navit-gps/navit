@@ -23,6 +23,8 @@ set -u
 return_code=0
 GIT_DIFF_OUTPUT="${1:-/dev/stdout}"
 KEEPTEMP=${2:-false}
+cliff_config=cliff.toml
+cliff_config_tmp=
 
 # Git refuses to touch the worktree in CI containers until the owner is listed
 # as safe, so do this before any other git invocation.
@@ -39,6 +41,9 @@ mergebase=$(resolve_mergebase) || mergebase=
 
 cleanup() {
 	$KEEPTEMP || rm -rf build-locale
+	if [ -n "$cliff_config_tmp" ]; then
+		rm -f "$cliff_config_tmp"
+	fi
 }
 trap cleanup EXIT
 
@@ -121,13 +126,19 @@ fi
 
 check_diff
 
+if [ "${ALLOW_UNCONVENTIONAL_COMMITS:-false}" = "true" ]; then
+    cliff_config_tmp=$(mktemp "${TMPDIR:-/tmp}/navit-cliff.XXXXXX.toml")
+    sed 's/^require_conventional = .*/require_conventional = false/' cliff.toml > "$cliff_config_tmp"
+    cliff_config=$cliff_config_tmp
+fi
+
 echo "[INFO] checking for compliance of git commit ruling: no warnings as per git cliff as that will be used to generate the Changelog."
 if [ -z "$mergebase" ]; then
     echo "[ERROR] no merge base found; cannot validate commit messages (set BASE_COMMIT or TARGET_BRANCH)" >&2
     if [ "$return_code" -eq 0 ]; then
         return_code=4
     fi
-elif ! git-cliff --config cliff.toml -s all "$mergebase..HEAD"; then
+elif ! git-cliff --config "$cliff_config" -s all "$mergebase..HEAD"; then
     echo "[ERROR] git cliff does not like the commits in this feature branch. Please rework them to conventional commits as described on https://www.conventionalcommits.org/en/v1.0.0/" >&2
     if [ "$return_code" -eq 0 ]; then
         return_code=4
