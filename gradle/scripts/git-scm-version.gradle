@@ -8,7 +8,7 @@ ext {
     // git describe
     def stdoutName = new ByteArrayOutputStream()
     execOps.exec {
-        it.commandLine 'git', 'describe', '--tags', '--match', 'v[0-9]*', '--dirty'
+        it.commandLine 'git', 'describe', '--tags', '--match', 'v[0-9]*'
         it.standardOutput = stdoutName
         it.ignoreExitValue = true
     }
