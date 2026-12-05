@@ -43,6 +43,7 @@
 #include "projection.h"
 #include "route.h"
 #include "speech.h"
+#include "settings.h"
 #include "track.h"
 #include "vehicle.h"
 #include "vehicleprofile.h"
@@ -1167,6 +1168,7 @@ static gboolean parse_file(struct xmldocument *document, xmlerror **error) {
         g_markup_parse_context_free(context);
         return FALSE;
     }
+    config_checksum_add_file(document->href, contents, len);
     xmldir = getenv("XMLDIR");
     xmlfile = getenv("XMLFILE");
     newxmlfile = g_strdup(document->href);
@@ -1221,7 +1223,13 @@ static void parse_node(struct xmldocument *document, ezxml_t node) {
 static gboolean parse_file(struct xmldocument *document, xmlerror **error) {
     FILE *f;
     ezxml_t root;
+    gchar *contents;
+    gsize len;
 
+    if (!g_file_get_contents(document->href, &contents, &len, error))
+        return FALSE;
+    config_checksum_add_file(document->href, contents, len);
+    g_free(contents);
     f = fopen(document->href, "rb");
     if (!f)
         return FALSE;
@@ -1252,6 +1260,7 @@ gboolean config_load(const char *filename, xmlerror **error) {
     struct xmlstate *curr = NULL;
     gboolean result;
 
+    config_checksum_begin();
     attr_create_hash();
     item_create_hash();
     initStatic();
@@ -1265,6 +1274,7 @@ gboolean config_load(const char *filename, xmlerror **error) {
         g_set_error(error, G_MARKUP_ERROR, G_MARKUP_ERROR_PARSE, "element '%s' not closed", curr->element);
         result = FALSE;
     }
+    config_checksum_finish(result);
     attr_destroy_hash();
     item_destroy_hash();
     dbg(lvl_debug, "return %d", result);

@@ -25,8 +25,10 @@
 #include "item.h"
 #include "map.h"
 #include "mapset.h"
+#include "navit.h"
 #include "plugin.h"
 #include "projection.h"
+#include "settings.h"
 #include "xmlconfig.h"
 #include <fcntl.h>
 #include <glib.h>
@@ -266,6 +268,8 @@ static PyObject *config_load_py(PyObject *self, PyObject *args) {
     if (!PyArg_ParseTuple(args, "s", &file))
         return NULL;
     ret = config_load(file, &error);
+    if (ret)
+        navit_load_settings(config_get_fingerprint());
     return Py_BuildValue("i", ret);
 }
 

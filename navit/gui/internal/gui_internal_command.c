@@ -926,11 +926,8 @@ static int gui_internal_cmd2_set(struct gui_priv *this, char *function, struct a
     if (in[1]) {
         command = gui_internal_cmd_match_expand(pattern, in + 1);
         dbg(lvl_debug, "expand %s", command);
-        gui_internal_set(pattern, command);
         command_evaluate(&this->self, command);
         g_free(command);
-    } else {
-        gui_internal_set(pattern, NULL);
     }
     return 0;
 }

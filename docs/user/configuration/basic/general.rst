@@ -20,6 +20,11 @@ If none exist, Navit exits with an error.
 
 In a default installation, Navit ships a preconfigured ``navit.xml`` under ``$NAVIT_SHAREDIR``. To customise your setup, copy it to ``~/.navit/navit.xml`` and edit from there.
 
+Navit saves selected user settings, including the active layout, vehicle profile, and map view options, in
+``navit-settings.ini`` in its user data directory. These saved values take precedence over the corresponding defaults
+in the XML configuration. If any byte in the main configuration or an included XML file changes (including comments
+or formatting), Navit discards the saved settings and uses the updated configuration.
+
 Settings which affect Navit's general behaviour are located within the ``<navit .. >`` tag. In a default installation, the ``navit`` tag looks like this:
 
 .. code-block:: xml

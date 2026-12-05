@@ -1610,60 +1610,6 @@ char *gui_internal_cmd_match_expand(char *pattern, struct attr **in) {
     return ret;
 }
 
-static int gui_internal_match(const char *pattern, const char *string) {
-    char p, s;
-    while ((p = *pattern++)) {
-        switch (p) {
-        case '*':
-            while ((s = *string)) {
-                if (gui_internal_match(pattern, string))
-                    return 1;
-                string++;
-            }
-            break;
-        case '\\':
-            p = *pattern++;
-        /* fall through */
-        default:
-            if (*string++ != p)
-                return 0;
-        }
-    }
-    return 1;
-}
-
-int gui_internal_set(char *remove, char *add) {
-    char *gui_file = g_strjoin(NULL, navit_get_user_data_directory(TRUE), "/gui_internal.txt", NULL);
-    char *gui_file_new = g_strjoin(NULL, navit_get_user_data_directory(TRUE), "/gui_internal_new.txt", NULL);
-    FILE *fo = fopen(gui_file_new, "w");
-    FILE *fi = fopen(gui_file, "r");
-    char *line = NULL;
-    int ret;
-    size_t size = 0;
-    if (fi != NULL) {
-        while (getline(&line, &size, fi) > 0) {
-            int len = strlen(line);
-            if (len > 0 && line[len - 1] == '\n')
-                line[len - 1] = '\0';
-            dbg(lvl_debug, "line=%s", line);
-            if (!gui_internal_match(remove, line))
-                fprintf(fo, "%s\n", line);
-        }
-        if (line)
-            free(line);
-        fclose(fi);
-    }
-    if (add)
-        fprintf(fo, "%s;\n", add);
-    fclose(fo);
-    unlink(gui_file);
-    ret = (rename(gui_file_new, gui_file) == 0);
-    g_free(gui_file_new);
-    g_free(gui_file);
-
-    return ret;
-}
-
 static void gui_internal_window_closed(struct gui_priv *this) {
     gui_internal_cmd2_quit(this, NULL, NULL, NULL);
 }
@@ -2449,9 +2395,6 @@ static void gui_internal_setup(struct gui_priv *this) {
     struct color cbh = {0x9fff, 0x9fff, 0x9fff, 0xffff};
     struct color cf = {0xbfff, 0xbfff, 0xbfff, 0xffff};
     struct graphics *gra = this->gra;
-    unsigned char *buffer;
-    char *gui_file;
-    int size;
 
     if (this->background) /* When this->background is non NULL, we know we have already been initialized (thus already
                              went through gui_internal_setup() previously) */
@@ -2468,16 +2411,6 @@ static void gui_internal_setup(struct gui_priv *this) {
     graphics_gc_set_foreground(this->background2, &this->background2_color);
     graphics_gc_set_foreground(this->text_background, &this->text_background_color);
     graphics_gc_set_foreground(this->text_foreground, &this->text_foreground_color);
-    gui_file = g_strjoin(NULL, navit_get_user_data_directory(TRUE), "/gui_internal.txt", NULL);
-    if (file_get_contents(gui_file, &buffer, &size)) {
-        char *command = g_malloc(size + 1);
-        strncpy(command, (const char *)buffer, size);
-        command[size] = 0;
-        command_evaluate(&this->self, command);
-        g_free(command);
-        g_free(buffer);
-    }
-    g_free(gui_file);
     if (this->deferred_exec_at_init) {
         event_add_timeout(5, 0, this->deferred_exec_at_init);
         this->deferred_exec_at_init = NULL; /* Unregister deferred exec, it will be run as an asynchronous callback */

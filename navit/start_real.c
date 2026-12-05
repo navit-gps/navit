@@ -35,6 +35,7 @@
 #include "navit_nls.h"
 #include "route.h"
 #include "search.h"
+#include "settings.h"
 #include "track.h"
 #include "traffic.h"
 #include "xmlconfig.h"
@@ -196,6 +197,7 @@ int main_real(int argc, char *const *argv) {
         dbg(lvl_error, _("Error parsing config file '%s': %s"), config_file, error ? error->message : "");
     } else {
         dbg(lvl_info, _("Using config file '%s'"), config_file);
+        navit_load_settings(config_get_fingerprint());
     }
     if (!config) {
         dbg(lvl_error, _("Error: No configuration found in config file '%s'"), config_file);

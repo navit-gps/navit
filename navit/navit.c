@@ -19,6 +19,7 @@
 
 #define _USE_MATH_DEFINES 1
 #include "navit.h"
+#include "settings.h"
 #include "attr.h"
 #include "bookmarks.h"
 #include "callback.h"
@@ -55,7 +56,6 @@
 #include "vehicle.h"
 #include "vehicleprofile.h"
 #include "xmlconfig.h"
-#include <errno.h>
 #include <glib.h>
 #include <glib/gtypes.h>
 #include <math.h>
@@ -187,6 +187,7 @@ struct navit {
     int tunnel_nightlayout; /* switch to nightlayout if we are in a tunnel? */
     char *layout_before_tunnel;
     int sunrise_degrees;
+    struct settings *settings;
 };
 
 struct gui *main_loop_gui;
@@ -1492,6 +1493,7 @@ struct navit *navit_new(struct attr *parent, struct attr **attrs) {
     this_->self.type = attr_navit;
     this_->self.u.navit = this_;
     this_->attr_cbl = callback_list_new();
+    this_->settings = settings_new();
 
     this_->orientation = -1;
     this_->tracking_flag = 1;
@@ -2812,6 +2814,8 @@ static int navit_set_attr_do(struct navit *this_, struct attr *attr, int init) {
             attr_to_name(attr->type)) return navit_object_set_attr((struct navit_object *)this_, attr);
     }
     if (attr_updated && !init) {
+        if (settings_is_persistent(attr->type))
+            settings_save(this_->settings, this_);
         callback_list_call_attr_2(this_->attr_cbl, attr->type, this_, attr);
         if (attr->type == attr_osd_configuration)
             graphics_draw_mode(this_->gra, draw_mode_end);
@@ -2821,6 +2825,11 @@ static int navit_set_attr_do(struct navit *this_, struct attr *attr, int init) {
 
 int navit_set_attr(struct navit *this_, struct attr *attr) {
     return navit_set_attr_do(this_, attr, 0);
+}
+
+void navit_load_settings(const char *config_fingerprint) {
+    if (global_navit)
+        settings_load(global_navit->settings, global_navit, config_fingerprint);
 }
 
 int navit_get_attr(struct navit *this_, enum attr_type type, struct attr *attr, struct attr_iter *iter) {
@@ -4031,6 +4040,7 @@ void navit_destroy(struct navit *this_) {
     this_->vehicleprofiles = NULL;
 
     g_free(this_->default_layout_name);
+    settings_destroy(this_->settings);
     g_free(this_);
 }
 
