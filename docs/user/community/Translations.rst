@@ -17,16 +17,14 @@ files are generated from these files during the build).
 Web-based translation tool
 --------------------------
 
-The easiest and preferred way to are the web-based translation tools of
-Launchpad:
+The easiest and preferred way to contribute translations is through
+Weblate:
 
--  https://translations.launchpad.net/navit/trunk
+-  https://hosted.weblate.org/projects/navit/
 
-This allows everybody who signs up at the service to
-browse/contribute/edit the translations of every language. You are
-guided by launchpad during the process and help is offered in the whole
-wizard. In case of any questions, please get in contact with the
-:ref:`team`.
+Sign in to Weblate, choose a language, and use the translation editor to
+browse and update strings. In case of any questions, please get in contact
+with the :ref:`team`.
 
 .. _po.in_files:
 
@@ -61,49 +59,25 @@ Developers with commit access
 -----------------------------
 
 Even if you have commit access, please ensure your translations go
-through Launchpad! Otherwise the next update from Launchpad will wipe
-out your work. Also, going through Launchpad ensures your translations
-are visible to contributors there so they won't unnecessarily translate
-strings which you have already taken care of.
+through Weblate! Otherwise the next update from Weblate may overwrite
+your work. Translating through Weblate also makes your changes visible to
+other translators and avoids duplicate work.
 
-Launchpad lets you work online through the web interface, or offline by
-exporting .po files, editing them locally and uploading them back to
-Launchpad.
+Weblate can be used online or offline. For offline work, export the
+translation file from Weblate, edit the .po file locally, and upload it
+back to Weblate. Base your changes on a recent export so that you do not
+inadvertently revert translations made by others.
 
-To upload a file to Launchpad:
+To update the .po.in files in the source tree from Weblate:
 
--  **Make sure your work is based on a translation file exported from
-   Launchpad.** This is a requirement in order to prevent translators
-   who work offline from inadvertently reverting translations made by
-   others. Launchpad will check all uploaded files and reject those that
-   don't have an export timestamp set by Launchpad.
--  Open the translation page for the language you want to update. (If
-   you can't find it, open the page for a random language and replace
-   the language identifier in the URL.)
--  Click **Upload translation**.
--  Click **Browse** and select your translation file. **The file must
-   have a .po extension, else it will be rejected – rename it if
-   necessary.**
--  Click **Upload**.
--  You're almost done! Your translations now need to be reviewed in
-   order to finish the import.
-
-The workflow to add translations is as follows:
-
--  If you want to work online, make your edits first.
--  Pull the latest version of the source code from the repository.
--  Export translations from Launchpad (using the
-   `Download <https://translations.launchpad.net/navit/trunk/+export>`__
-   link on the Translations Overview page) and copy them into your code
-   tree.
+-  Export the latest translations for the language from Weblate and copy
+   the .po file into your source tree.
 -  Build Navit (for whichever platform you like) – this will regenerate
    the .po files in your build directory.
--  Rename the .po files that were created in your build directory to
-   .po.in and copy them over the existing ones in the Navit code tree.
--  If you want to work offline, make your changes now, then upload the
-   changed files to Launchpad.
--  Now commit your changes to SVN trunk. (A script to update
-   translations from Launchpad is currently being worked on.)
+-  Rename the regenerated .po files to .po.in and copy them over the
+   existing ones in the Navit code tree.
+-  Review the resulting diff and commit the changes to Git, then open a
+   pull request against the Navit repository.
 
 Dictionary
 ==========
