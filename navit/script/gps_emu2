@@ -27,7 +27,7 @@ while (read(FILE,$record,64))
 		$lat_dir="N";
 		if ($longitude < 0) {
 			$long_dir="W";
-			$logitude=-$longitude;
+			$longitude=-$longitude;
 		}
 		if ($latitude < 0) {
 			$lat_dir="S";
