@@ -258,6 +258,31 @@ festival extensions from
 flite
 ^^^^^
 
+Flite is a small, fast text-to-speech engine that is well suited to
+embedded devices with little CPU or memory. It ships mostly English
+voices, so it is a poor choice when Navit must speak other languages.
+
+.. code-block:: xml
+
+   <speech type="cmdline" data="flite -t %s" cps="15"/>
+
+``-t`` makes flite speak the phrase directly. Set ``cps`` to the number
+of characters per second flite produces (around 15 for the default
+voice). Install it with:
+
+.. code-block:: bash
+
+   sudo apt install flite
+
+If the default audio device is busy or flite cannot open it, synthesize
+to a file and play it separately:
+
+.. code-block:: bash
+
+   #!/bin/sh
+   flite -t "$1" -o /tmp/navit.wav
+   aplay /tmp/navit.wav
+
 Mbrola
 ^^^^^^
 
