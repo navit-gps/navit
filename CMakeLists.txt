@@ -182,6 +182,11 @@ if(WIN32)
 	endif(USE_NSIS)
 	set(CPACK_PACKAGE_INSTALL_DIRECTORY Navit)
 endif(WIN32)
+if(NOT WIN32)
+	# Ship the plain gzipped tarball only; the STGZ self-extractor and the
+	# LZW-compressed .tar.Z add nothing over navit.tar.gz.
+	set(CPACK_GENERATOR TGZ)
+endif(NOT WIN32)
 INCLUDE (CPack)
 
 INCLUDE (CheckIncludeFiles)
