@@ -23,6 +23,8 @@ def releaseKeystore = file(System.getenv("KEYSTORE") ?: "/store")
 def hasReleaseSigning = releaseKeystore.exists() &&
         System.getenv("KEY_ALIAS") &&
         System.getenv("STORE_PASS")
+def nativeDebugSymbols = project.hasProperty("nativeDebugSymbols") &&
+        project.property("nativeDebugSymbols").toString() != "false"
 
 android {
     namespace = "org.navitproject.navit"
@@ -46,10 +48,16 @@ android {
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters 'x86', 'x86_64', 'arm64-v8a', 'armeabi-v7a'
+            if (nativeDebugSymbols) {
+                debugSymbolLevel 'FULL'
+            }
         }
         externalNativeBuild {
             cmake {
-                arguments '-DDISABLE_CXX=y', '-DUSE_PLUGINS=n', '-DBUILD_MAPTOOL=n', '-DXSL_PROCESSING=y', '-DSAMPLE_MAP=n', '-DGRADLE_BUILD_DIR='+layout.buildDirectory.file('generated/navit_generated').get().getAsFile(),"-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+                arguments '-DDISABLE_CXX=y', '-DUSE_PLUGINS=n', '-DBUILD_MAPTOOL=n', '-DXSL_PROCESSING=y', '-DSAMPLE_MAP=n', '-DGRADLE_BUILD_DIR='+layout.buildDirectory.file('generated/navit_generated').get().getAsFile(), "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+                if (nativeDebugSymbols) {
+                    arguments "-DNAVIT_ANDROID_DEBUG_SYMBOLS=ON"
+                }
             }
         }
     }
