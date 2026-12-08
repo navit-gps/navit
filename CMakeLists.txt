@@ -48,6 +48,14 @@ foreach(_lang C CXX)
 endforeach()
 unset(_lang)
 
+option(NAVIT_ANDROID_DEBUG_SYMBOLS "Build Android release libraries with debug info and frame pointers" OFF)
+
+# Append debug info and frame pointers instead of replacing the toolchain's
+# release flags, so optimization and hardening options remain in effect.
+if(ANDROID AND NAVIT_ANDROID_DEBUG_SYMBOLS)
+	string(APPEND CMAKE_C_FLAGS_RELEASE " -g -fno-omit-frame-pointer")
+endif()
+
 if(ANDROID)
     set(PACKAGE_VERSION "${NAVIT_VERSION_MAJOR}.${NAVIT_VERSION_MINOR}.${NAVIT_VERSION_PATCH}.${ANDROID_ABI}")
 else(ANDROID)

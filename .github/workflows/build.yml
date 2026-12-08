@@ -219,6 +219,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-android-gradle-
       - name: Build and upload Android
+        env:
+          ORG_GRADLE_PROJECT_nativeDebugSymbols: ${{ github.event.pull_request && 'true' || 'false' }}
         run: fastlane github_actions
       #- name: Run Lint Test
       #  run: |
@@ -234,6 +236,18 @@ jobs:
         with:
           path: build/outputs/apk/debug/*.apk
           archive: false
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: github.event.pull_request != null
+        with:
+          name: Android native debug symbols archive (release)
+          path: build/outputs/native-debug-symbols/release/native-debug-symbols.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: github.event.pull_request != null
+        with:
+          name: Android native debug symbols archive (debug)
+          path: build/outputs/native-debug-symbols/debug/native-debug-symbols.zip
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
