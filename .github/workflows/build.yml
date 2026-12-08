@@ -186,7 +186,36 @@ jobs:
       - name: Install requirements
         run: sudo bash scripts/setup_common_requirements.sh && bash scripts/setup_android.sh
       - name: Setup Keystore and Playstore Keys
-        run: scripts/setup_publish_keys.sh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          ANDROID_SIGNING_CERT_PR: ${{ secrets.ANDROID_SIGNING_CERT_PR }}
+          ANDROID_SIGNING_CERT_PR_ALIAS: ${{ secrets.ANDROID_SIGNING_CERT_PR_ALIAS }}
+          ANDROID_SIGNING_CERT_PR_PASS: ${{ secrets.ANDROID_SIGNING_CERT_PR_PASS }}
+          ANDROID_SIGNING_CERT_RELEASE: ${{ secrets.ANDROID_SIGNING_CERT_RELEASE }}
+          ANDROID_SIGNING_CERT_RELEASE_ALIAS: ${{ secrets.ANDROID_SIGNING_CERT_RELEASE_ALIAS }}
+          ANDROID_SIGNING_CERT_RELEASE_PASS: ${{ secrets.ANDROID_SIGNING_CERT_RELEASE_PASS }}
+        run: |
+          if [[ "${EVENT_NAME}" == "pull_request" ]]; then
+            CERT_B64="${ANDROID_SIGNING_CERT_PR}"
+            CERT_ALIAS="${ANDROID_SIGNING_CERT_PR_ALIAS}"
+            CERT_PASS="${ANDROID_SIGNING_CERT_PR_PASS}"
+          elif [[ "${REF}" == "refs/heads/trunk" ]]; then
+            CERT_B64="${ANDROID_SIGNING_CERT_RELEASE}"
+            CERT_ALIAS="${ANDROID_SIGNING_CERT_RELEASE_ALIAS}"
+            CERT_PASS="${ANDROID_SIGNING_CERT_RELEASE_PASS}"
+          else
+            echo "No signing cert for this event (${EVENT_NAME} / ${REF}); building unsigned."
+            scripts/setup_publish_keys.sh
+            exit 0
+          fi
+          if [[ -n "${CERT_B64:-}" ]]; then
+            echo "${CERT_B64}" | base64 -d > "${RUNNER_TEMP}/navit-signing-keystore.jks"
+            echo "KEYSTORE=${RUNNER_TEMP}/navit-signing-keystore.jks" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=${CERT_ALIAS}" >> "$GITHUB_ENV"
+            echo "STORE_PASS=${CERT_PASS}" >> "$GITHUB_ENV"
+          fi
+          scripts/setup_publish_keys.sh
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
