@@ -8,6 +8,10 @@ the process of creating a changelog as simple as possible. That is why, commit
 message conventions are enforced at PR-time via the same tool, that is also used in
 assembling the changelog: git-cliff.
 
+While a pull request is marked as a draft, unconventional commit messages are
+tolerated so work in progress is not blocked. The check runs again when the pull
+request is marked ready for review, so bring the history into shape before then.
+
 Commit per feature
 ==================
 
