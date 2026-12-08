@@ -1,7 +1,10 @@
 # Container images are pinned by digest; the tag is kept so Renovate can follow updates.
 name: Build Navit Binaries
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
 
 jobs:
   sanity_check:
@@ -25,6 +28,7 @@ jobs:
             # stale, so neither is a reliable baseline on its own.
             BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
             TARGET_BRANCH: refs/remotes/origin/${{ github.base_ref || 'trunk' }}
+            ALLOW_UNCONVENTIONAL_COMMITS: ${{ github.event.pull_request.draft == true }}
           run: |
             bash -c 'source /github/home/.local/share/pipx/venvs/git-cliff/bin/activate || exit 1; \
                      scripts/ci_sanity_checks.sh ci_sanity_checks.diff'
