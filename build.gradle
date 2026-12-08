@@ -87,6 +87,14 @@ android {
         }
     }
 
+    ["Debug", "Release"].each { variant ->
+        tasks.matching {
+            it.name in ["generate${variant}Resources", "merge${variant}Resources", "merge${variant}Assets"]
+        }.configureEach {
+            dependsOn "externalNativeBuild${variant}"
+        }
+    }
+
     tasks.register('checkstyleMain', Checkstyle) {
         source 'navit/android/src'
         include '**/*.java'
