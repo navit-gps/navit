@@ -121,15 +121,12 @@ But same as above, you can add a custom type to it if you use something
 like item_type="poi_custom1" (on the line where you add the CSV to your
 mapset).
 
-.. _hard_way:
+.. _poi_upstream_contrib:
 
 Contribute POI upstream
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Read this section only if you don't hesitate to edit some C code,
-`recompile Navit from source <CMake>`__, `rebuild binfile map from osm
-data <OpenStreetMap#Convert_OSM_data_to_Navit_binfile>`__, and finally
-want your OSM based POI type to be available for others by default.
+Follow this section to contribute a new POI upstream.
 
 1. You'll need to use some POI type already defined in item_def.h or add
 a new type. To make your changes compatible with mainstream navit,
@@ -153,15 +150,12 @@ icon <#Using_a_custom_icon>`__ section above.
 into the xpm folder of the source tree.
 
 5. Recompile navit and maptool, build new map from raw osm data and test
-if it works as expected.
+if it works as expected. Ensure backwards compatibility
 
-6. If you believe your new POI type should be included in mainstream,
-create a ticket on the http://trac.navit-project.org and attach your
-patch made with 'svn diff' command together with suggested POI icon.
+6. Raise a :doc:`Pull Request <../../../development/guides/submitting_patches>`
+
 
 Sources
 =======
-
-http://trac.navit-project.org/ticket/735
 
 :doc:`/user/configuration/maps/Other_maps`
