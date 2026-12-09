@@ -19,7 +19,7 @@ on the map.
 .. _define_your_poi:
 
 Define your POI
-===============
+~~~~~~~~~~~~~~~
 
 Navit supports text files to be used. This is like bookmarks, but they
 will be used on the map.
@@ -42,7 +42,7 @@ easier to assign your custom icons, as shown in the next step.
 .. _using_a_custom_icon:
 
 Using a custom icon
-===================
+~~~~~~~~~~~~~~~~~~~
 
 To display the new type defined in your my_pois.txt file you also need
 to define an icon for the new type. This can be done by adding the icon
@@ -92,7 +92,7 @@ lower zoom levels.
 .. _using_the_poi_file_with_the_map:
 
 Using the POI file with the map
-===============================
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 I am using OSM maps so I added the following line in navit.xml:
 
@@ -109,7 +109,7 @@ Take care to put your correct username in the above path.
 .. _load_pois_via_csv:
 
 Load POIs via CSV
-=================
+~~~~~~~~~~~~~~~~~
 
 This can be useful to load POIs from a camping guide like Bordatlas or
 ADAC Camping Caravaning Führer. Most of them provide the camping sites
@@ -123,8 +123,8 @@ mapset).
 
 .. _hard_way:
 
-Hard way
-========
+Contribute POI upstream
+~~~~~~~~~~~~~~~~~~~~~~~
 
 Read this section only if you don't hesitate to edit some C code,
 `recompile Navit from source <CMake>`__, `rebuild binfile map from osm
