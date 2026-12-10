@@ -19,6 +19,7 @@
 
 package org.navitproject.navit;
 
+import android.annotation.SuppressLint;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -134,6 +135,7 @@ public class NavitVehicle {
      * {@code android.location.GPS_FIX_CHANGE} is received, indicating a change in GPS fix status
      */
     @RequiresApi(api = Build.VERSION_CODES.N)
+    @SuppressLint("UnspecifiedRegisterReceiverFlag")
     NavitVehicle(Context context, long pcbid, long scbid, long fcbid) {
         if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION)
                 != PackageManager.PERMISSION_GRANTED) {

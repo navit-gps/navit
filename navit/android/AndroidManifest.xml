@@ -46,7 +46,9 @@
         </activity>
         <activity
             android:name=".NavitDownloadSelectMapActivity"
-            android:theme="@style/NavitTheme" />
+            android:theme="@style/NavitTheme"
+            android:enableOnBackInvokedCallback="false"
+            tools:targetApi="33" />
         <activity
             android:name="FileBrowserActivity"
             android:label="File browser"

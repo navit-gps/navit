@@ -17,6 +17,7 @@ package org.navitproject.navit;
 
 import static org.navitproject.navit.NavitAppConfig.getTstring;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.ExpandableListActivity;
@@ -433,6 +434,7 @@ public class NavitDownloadSelectMapActivity extends ExpandableListActivity {
     }
 
     @Override
+    @SuppressLint("GestureBackNavigation")
     public void onBackPressed() {
         if (variantsPanel != null && variantsPanel.getVisibility() == View.VISIBLE) {
             showMapList();
