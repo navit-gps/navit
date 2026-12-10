@@ -142,8 +142,11 @@ void coord_rect_extend(struct coord_rect *r, struct coord *c) {
  * decimal fraction (MM), Proj must be "geo" or absent
  * 	\li [Proj:][-][D]D.d[d]... [-][D][D]D.d[d]... - long/lat (WGS 84, note order!), degrees as decimal fraction,
  * Proj does not matter
- * 	\li utm[zoneinfo]:[-][D]D.d[d]... [-][D][D]D.d[d] - UTM coordinates, as decimal fraction, with optional zone
- * information (?)
+ * 	\li utm<zone><n|s>:<easting> <northing> - UTM coordinates in metres. The utm prefix and the n|s
+ * hemisphere letter are not case sensitive. An utmref<zone><band><x><y>:<easting> <northing> prefix is
+ * accepted as well
+ * 	\li utm<zone><band>:<easting> <northing> - as above, but with a UTM latitude band letter (C-X, e.g. U)
+ * instead of the n|s hemisphere; the hemisphere is derived from the band
  *     \li [-][D]D.d[d]...,[-][D][D]D.d[d]... - comma-separated (but without space inside the string) lat/long degrees
  * as decimal fraction, Proj does not matter Note that the spaces are relevant for parsing.
  *
@@ -158,7 +161,7 @@ int coord_parse(const char *coord_input, enum projection output_projection, stru
     const char *str = coord_input;
     int args, ret = 0;
     struct coord_geo g;
-    struct coord c, offset;
+    struct coord c, offset = {0};
     enum projection str_pro = projection_none;
     int comma_as_sep = 0;
 

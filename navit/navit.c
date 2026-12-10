@@ -1270,7 +1270,8 @@ static struct attr **navit_get_coord(struct navit *this, struct attr **in, struc
     pc->pro = transform_get_projection(this->trans);
     if (ATTR_IS_STRING(in[0]->type)) {
         struct coord c;
-        coord_parse(in[0]->u.str, pc->pro, &c);
+        if (coord_parse(in[0]->u.str, pc->pro, &c) <= 0)
+            return NULL;
         pc->x = c.x;
         pc->y = c.y;
         in++;
