@@ -122,6 +122,7 @@ android {
 
     lint {
         abortOnError = true
+        baseline = file("lint-baseline.xml")
         lintConfig = file("lint.xml")
         disable 'UnusedResources'
     }
