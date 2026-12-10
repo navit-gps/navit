@@ -74,6 +74,12 @@ enum projection projection_from_name(const char *name, struct coord *utm_offset)
                 utm_offset->y = (ns == 's' ? -10000000 : 0);
                 return projection_utm;
             }
+            i = utmref_letter(ns);
+            if (i >= 2 && i <= 21) {
+                utm_offset->x = zone * 1000000;
+                utm_offset->y = (i < 12 ? -10000000 : 0);
+                return projection_utm;
+            }
         }
         if (g_ascii_strncasecmp(name, "utmref", 6) == 0
             && sscanf(name + 6, "%d%c%c%c", &zone, &zone_field, &square_x, &square_y) == 4) {
