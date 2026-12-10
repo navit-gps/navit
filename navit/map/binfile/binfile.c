@@ -1402,6 +1402,46 @@ static int duplicate(struct map_search_priv *msp, struct item *item, enum attr_t
     return 0;
 }
 
+#define DUPLICATE_ID_BUF 64
+
+/**
+ * @brief Check if item is duplicate by its town identity.
+ *
+ * Dedupes the native and translated index entries of the same town, which carry
+ * the same osm node id. Falls back to town name and coordinates for maps
+ * without node ids.
+ * @returns 0 if item is not a duplicate
+ * 	    1 if item is a duplicate or carries no dedupe identity
+ */
+static int duplicate_identity(struct map_search_priv *msp, struct item *item) {
+    struct attr nodeid;
+    struct duplicate *d;
+    char str[DUPLICATE_ID_BUF];
+    int len;
+    int n;
+
+    if (binfile_attr_get(item->priv_data, attr_osm_nodeid, &nodeid)) {
+        n = g_snprintf(str, sizeof(str), "%lld", (long long)*nodeid.u.num64);
+        if (n < 0 || (size_t)n >= sizeof(str))
+            return duplicate(msp, item, attr_town_name, 0);
+        len = sizeof(struct coord) + n + 1;
+        d = g_alloca(len);
+        d->c.x = 0;
+        d->c.y = 0;
+        memcpy(d->str, str, n + 1);
+        if (!msp->search_results)
+            msp->search_results = g_hash_table_new_full(duplicate_hash, duplicate_equal, g_free, NULL);
+        if (!g_hash_table_lookup(msp->search_results, d)) {
+            struct duplicate *dr = g_malloc(len);
+            memcpy(dr, d, len);
+            duplicate_insert(msp, dr);
+            return 0;
+        }
+        return 1;
+    }
+    return duplicate(msp, item, attr_town_name, 0);
+}
+
 static int item_inside_poly_list(struct item *it, GList *l) {
 
     while (l) {
@@ -1451,8 +1491,8 @@ static struct item *binmap_search_get_item(struct map_search_priv *map_search) {
                     && map_search->search.type == attr_town_postal) {
                     if (binfile_attr_get(it->priv_data, attr_town_postal, &at)) {
                         if (!linguistics_compare(at.u.str, map_search->search.u.str, mode)) {
-                            /* check for duplicate combination of town_name and town_postal */
-                            if (!duplicate(map_search, it, attr_town_name, attr_town_postal)) {
+                            /* skip towns already returned, deduped by their identity */
+                            if (!duplicate_identity(map_search, it)) {
                                 return it;
                             } else {
                                 break;
@@ -1465,7 +1505,7 @@ static struct item *binmap_search_get_item(struct map_search_priv *map_search) {
                     if (binfile_attr_get(it->priv_data, attr_town_name_match, &at)
                         || binfile_attr_get(it->priv_data, attr_town_name, &at)) {
                         if (!linguistics_compare(at.u.str, map_search->search.u.str, mode)
-                            && !duplicate(map_search, it, attr_town_name, 0))
+                            && !duplicate_identity(map_search, it))
                             return it;
                     }
                 }
@@ -1474,7 +1514,7 @@ static struct item *binmap_search_get_item(struct map_search_priv *map_search) {
                     if (binfile_attr_get(it->priv_data, attr_district_name_match, &at)
                         || binfile_attr_get(it->priv_data, attr_district_name, &at)) {
                         if (!linguistics_compare(at.u.str, map_search->search.u.str, mode)
-                            && !duplicate(map_search, it, attr_town_name, 0))
+                            && !duplicate_identity(map_search, it))
                             return it;
                     }
                 }
