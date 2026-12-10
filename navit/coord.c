@@ -159,7 +159,7 @@ int coord_parse(const char *coord_input, enum projection output_projection, stru
     const char *str = coord_input;
     int args, ret = 0;
     struct coord_geo g;
-    struct coord c, offset;
+    struct coord c, offset = {0};
     enum projection str_pro = projection_none;
     int comma_as_sep = 0;
 
