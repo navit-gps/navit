@@ -26,7 +26,7 @@
 <!ATTLIST navit drag_bitmap CDATA #IMPLIED>
 <!ATTLIST navit default_layout CDATA #IMPLIED>
 <!ATTLIST navit tunnel_nightlayout CDATA #IMPLIED>
-<!ATTLIST navit nightlayout_auto CDATA #IMPLIED>
+<!ATTLIST navit layout_daynightauto CDATA #IMPLIED>
 <!ATTLIST navit sunrise_degrees CDATA #IMPLIED>
 <!ATTLIST navit autozoom CDATA #IMPLIED>
 <!ATTLIST navit autozoom_active CDATA #IMPLIED>
