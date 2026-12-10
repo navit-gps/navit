@@ -614,3 +614,105 @@ void item_dump_filedesc(struct item *item, struct map *map, FILE *out) {
         for (i = 0; i < count; i++)
             fprintf(out, "mg:0x%x 0x%x\n", ca[i].x, ca[i].y);
 }
+
+/**
+ * @brief Check whether @p lang looks like a BCP-47 language tag.
+ *
+ * The primary subtag must be two or three ASCII letters; any further subtags
+ * must be non-empty ASCII alphanumerics separated by '-' or '_'. This filters
+ * out non-language OSM keys such as name:left, name:signed or
+ * name:etymology:wikidata, which would otherwise be treated as translations.
+ *
+ * @param lang language tag, not necessarily NUL-terminated at @p len
+ * @param len length of @p lang
+ * @returns 1 if @p lang is a language tag, 0 otherwise
+ */
+int item_l10n_lang_is_valid(const char *lang, int len) {
+    int i;
+    int plen = 0;
+
+    if (!lang || len <= 0)
+        return 0;
+    while (plen < len && lang[plen] != '-' && lang[plen] != '_') {
+        if (!g_ascii_isalpha((guchar)lang[plen]))
+            return 0;
+        plen++;
+    }
+    if (plen < 2 || plen > 3)
+        return 0;
+    for (i = plen; i < len; i++) {
+        guchar c = (guchar)lang[i];
+        if (c == '-' || c == '_') {
+            if (i + 1 >= len || lang[i + 1] == '-' || lang[i + 1] == '_')
+                return 0;
+            continue;
+        }
+        if (!g_ascii_isalnum(c))
+            return 0;
+    }
+    return 1;
+}
+
+int item_l10n_lang_matches(const char *pref, const char *lang, int lang_len) {
+    int preflen;
+    int langlen;
+    int len;
+
+    if (!pref || !lang || lang_len <= 0)
+        return 0;
+    preflen = (int)strcspn(pref, "-_");
+    langlen = (int)strcspn(lang, "-_:");
+    if (langlen > lang_len)
+        langlen = lang_len;
+    len = preflen < langlen ? preflen : langlen;
+    if (!len)
+        return 0;
+    return !g_ascii_strncasecmp(pref, lang, len);
+}
+
+static const char *item_resolve_l10n(struct item *item, const char **lang_pref) {
+    struct attr attr;
+    const char *l10n = NULL;
+    int pi;
+
+    if (!lang_pref || !lang_pref[0])
+        return NULL;
+
+    for (pi = 0; lang_pref[pi]; pi++) {
+        const char *lang = lang_pref[pi];
+
+        item_attr_rewind(item);
+        while (item_attr_get(item, attr_label_l10n, &attr)) {
+            const char *val = attr.u.str;
+            const char *colon = val ? strchr(val, ':') : NULL;
+            if (colon && item_l10n_lang_is_valid(val, (int)(colon - val))
+                && item_l10n_lang_matches(lang, val, (int)(colon - val))) {
+                l10n = colon + 1;
+                break;
+            }
+        }
+        if (l10n)
+            break;
+    }
+
+    return l10n;
+}
+
+const char *item_label_get(struct item *item, const char **lang_pref) {
+    static const enum attr_type native_types[] = {attr_label, attr_street_name, attr_town_name};
+    struct attr attr;
+    const char *native = NULL;
+    const char *l10n;
+    unsigned int ti;
+
+    for (ti = 0; ti < sizeof(native_types) / sizeof(native_types[0]); ti++) {
+        item_attr_rewind(item);
+        if (item_attr_get(item, native_types[ti], &attr)) {
+            native = attr.u.str;
+            break;
+        }
+    }
+
+    l10n = item_resolve_l10n(item, lang_pref);
+    return l10n ? l10n : native;
+}
