@@ -19,7 +19,7 @@ on the map.
 .. _define_your_poi:
 
 Define your POI
-===============
+~~~~~~~~~~~~~~~
 
 Navit supports text files to be used. This is like bookmarks, but they
 will be used on the map.
@@ -42,7 +42,7 @@ easier to assign your custom icons, as shown in the next step.
 .. _using_a_custom_icon:
 
 Using a custom icon
-===================
+~~~~~~~~~~~~~~~~~~~
 
 To display the new type defined in your my_pois.txt file you also need
 to define an icon for the new type. This can be done by adding the icon
@@ -92,7 +92,7 @@ lower zoom levels.
 .. _using_the_poi_file_with_the_map:
 
 Using the POI file with the map
-===============================
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 I am using OSM maps so I added the following line in navit.xml:
 
@@ -109,7 +109,7 @@ Take care to put your correct username in the above path.
 .. _load_pois_via_csv:
 
 Load POIs via CSV
-=================
+~~~~~~~~~~~~~~~~~
 
 This can be useful to load POIs from a camping guide like Bordatlas or
 ADAC Camping Caravaning Führer. Most of them provide the camping sites
@@ -121,15 +121,12 @@ But same as above, you can add a custom type to it if you use something
 like item_type="poi_custom1" (on the line where you add the CSV to your
 mapset).
 
-.. _hard_way:
+.. _poi_upstream_contrib:
 
-Hard way
-========
+Contribute POI upstream
+~~~~~~~~~~~~~~~~~~~~~~~
 
-Read this section only if you don't hesitate to edit some C code,
-`recompile Navit from source <CMake>`__, `rebuild binfile map from osm
-data <OpenStreetMap#Convert_OSM_data_to_Navit_binfile>`__, and finally
-want your OSM based POI type to be available for others by default.
+Follow this section to contribute a new POI upstream.
 
 1. You'll need to use some POI type already defined in item_def.h or add
 a new type. To make your changes compatible with mainstream navit,
@@ -153,15 +150,12 @@ icon <#Using_a_custom_icon>`__ section above.
 into the xpm folder of the source tree.
 
 5. Recompile navit and maptool, build new map from raw osm data and test
-if it works as expected.
+if it works as expected. Ensure backwards compatibility
 
-6. If you believe your new POI type should be included in mainstream,
-create a ticket on the http://trac.navit-project.org and attach your
-patch made with 'svn diff' command together with suggested POI icon.
+6. Raise a :doc:`Pull Request <../../../development/guides/submitting_patches>`
+
 
 Sources
 =======
-
-http://trac.navit-project.org/ticket/735
 
 :doc:`/user/configuration/maps/Other_maps`
