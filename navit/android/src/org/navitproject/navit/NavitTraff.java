@@ -20,6 +20,7 @@
 package org.navitproject.navit;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
@@ -106,6 +107,7 @@ public class NavitTraff extends BroadcastReceiver {
      * @param context The context
      * @param cbid The callback identifier for the native method to call upon receiving a feed
      */
+    @SuppressLint("UnspecifiedRegisterReceiverFlag")
     NavitTraff(Context context, long cbid) {
         this.mCbid = cbid;
         this.context = context.getApplicationContext();
