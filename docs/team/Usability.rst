@@ -67,7 +67,7 @@ Issues
 ------
 
 while the engine seems to be fine, in my opinion
-(`Mifritscher <User:Mifritscher>`__ 08:46, 4 April 2010 (UTC)) there are
+(Mifritscher 08:46, 4 April 2010 (UTC)) there are
 still many flaws in the usability:
 
 -  the internal GUI isn't very usable - no symbols activated (always
@@ -108,7 +108,7 @@ default GUI for novince users using it on "normal" computers.
 Btw, my test-computer was an Leovono x61(t) - I used both the pen and
 the keyboard+mouse.
 
-seems to be a nice place to add my opinion (`nibbler <User:nibbler>`__
+seems to be a nice place to add my opinion (nibbler
 10:56, 6 April 2010 (UTC)) using navit 0.2.0 (ubuntu package linked on
 navit-project.org)
 
@@ -132,7 +132,7 @@ navit-project.org)
    too)
 
    -  This *does* work with me (Ubuntu 9.10, SVN r3136). I have (and it
-      works): --`Tiiiim <User:Tiiiim>`__ 12:14, 6 April 2010 (UTC)
+      works): --Tiiiim 12:14, 6 April 2010 (UTC)
 
 ::
 
@@ -143,7 +143,7 @@ navit-project.org)
    continuously jump/zoom the map to it
 
    -  This is possible using Settings --> Rules --> Map follows vehicle.
-      Switch that off. (again, r3136) --`Tiiiim <User:Tiiiim>`__ 12:14,
+      Switch that off. (again, r3136) --Tiiiim 12:14,
       6 April 2010 (UTC)
 
 -  there is no place to look up what different map symbols mean like
@@ -151,7 +151,7 @@ navit-project.org)
 -  altitude should be available as gui element like speed etc.
 
    -  Available as OSD element, if that's what you mean? (again r3136)
-      --`Tiiiim <User:Tiiiim>`__ 12:14, 6 April 2010 (UTC)
+      --Tiiiim 12:14, 6 April 2010 (UTC)
 
 ::
 
@@ -168,7 +168,7 @@ navit-project.org)
    update, so leaving a trace
 
    -  This is something to do with map refresh update intervals (if I
-      remember from the trac ticket)...--`Tiiiim <User:Tiiiim>`__ 12:14,
+      remember from the trac ticket)...--Tiiiim 12:14,
       6 April 2010 (UTC)
 
 -  switching whole (included) XML files instead of working with
@@ -197,7 +197,7 @@ Android port specific issues
 -  These or the issues I have when using navit on an android phone. I
    guess a lot of them are easy to implement, others aren't. I don't
    want to put them in the track because I don't see them as bugs.
-   --`Sanderd17 <User:Sanderd17>`__ 14:23, 26 August 2010 (UTC)
+   --Sanderd17 14:23, 26 August 2010 (UTC)
 
    -  The (back) button (a hardware button on most devices) should go
       back in the menu structure.

@@ -45,7 +45,7 @@ guys!
      -
      - ?
    * - sleske
-     - `trac <trac>`__, code
+     - trac, code
      - Sebastian Leske
      - sleske
      -
@@ -69,7 +69,7 @@ guys!
      - Wiki Trac planning
      -
      -
-     - Ubuntu 64 laptop, `OpenPandora <OpenPandora>`__
+     - Ubuntu 64 laptop, :doc:`OpenPandora </user/platforms/unmaintained/OpenPandora>`
      -
      - pending
    * - pini
@@ -101,7 +101,7 @@ guys!
      - Android, Manajaro, Windows
      -
    * - Mineque
-     - Design `Internal GUI <Internal_GUI>`__ / `OSD <OSD>`__
+     - Design :doc:`Internal GUI </user/configuration/Internal_GUI>` / :doc:`OSD </user/configuration/OSD>`
      - Michael Madej
      -
      - Vista 32bit, Ubuntu 64bit
@@ -122,14 +122,14 @@ guys!
      -
      -
    * - Zilux
-     - `Openmoko <Openmoko>`__ port
+     - :doc:`Openmoko </user/platforms/unmaintained/Openmoko>` port
      - Gilles Casse
      -
      -
      -
      -
    * - Afaber
-     - `Windows <Windows>`__ port
+     - :doc:`Windows </user/platforms/maintained/windows>` port
      -
      -
      -
@@ -154,7 +154,7 @@ These contributors supported Navit for years but have since moved on.
      - Devices
      - OS
    * - Mineque
-     - Design `Internal GUI <Internal_GUI>`__ / `OSD <OSD>`__
+     - Design :doc:`Internal GUI </user/configuration/Internal_GUI>` / :doc:`OSD </user/configuration/OSD>`
      - Michael Madej
      -
      - Vista 32bit, Ubuntu 64bit
@@ -172,31 +172,31 @@ These contributors supported Navit for years but have since moved on.
      -
      -
    * - Zilux
-     - `Openmoko <Openmoko>`__ port
+     - :doc:`Openmoko </user/platforms/unmaintained/Openmoko>` port
      - Gilles Casse
      -
      -
      -
    * - Afaber
-     - `Windows <Windows>`__ port
+     - :doc:`Windows </user/platforms/maintained/windows>` port
      -
      -
      -
      -
    * - Sanzoghenzo
-     - `MacOS <MacOS>`__ port
+     - :doc:`MacOS </user/platforms/unmaintained/MacOS>` port
      - Andrea Ghensi
      -
      -
      -
    * - ThibThib
-     - `MacOS <MacOS>`__ port
+     - :doc:`MacOS </user/platforms/unmaintained/MacOS>` port
      -
      -
      -
      -
    * - hape
-     - `WebOS <WebOS>`__ port
+     - :doc:`WebOS </user/platforms/unmaintained/WebOS>` port
      -
      - PalmPre
      - WebOS
@@ -213,13 +213,13 @@ These contributors supported Navit for years but have since moved on.
      -
      -
      -
-   * - `user:latouche <user:latouche>`__
+   * - latouche
      - debian packages
      - vincent touchard
      -
      -
      -
-   * - `user:Dandor <user:Dandor>`__
+   * - Dandor
      - OSD speed-warner, odometer and stopwatch
      -
      - tegzed
