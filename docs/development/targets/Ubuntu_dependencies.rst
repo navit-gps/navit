@@ -39,8 +39,6 @@ Minimum requirements
 -  libpng12-dev
 -  libgtk2.0-dev
 -  librsvg2-bin
--  g++ (not really required, but installing it avoids `Navit bug
-   1041 <http://trac.navit-project.org/ticket/1041>`__).
 
 *Note:* Not all these packages are strictly required (for example,
 maptool can be built without installing GTK+), but this is the smallest
