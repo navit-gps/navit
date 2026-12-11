@@ -11,7 +11,7 @@ Building on \*nix systems
 Building
 ~~~~~~~~
 
-First, install the required `dependencies <dependencies>`__.
+First, install the required :doc:`dependencies </development/targets/Dependencies>`.
 
 Get the Navit source code, create somewhere a directory for the build
 and then type
@@ -68,7 +68,7 @@ Detailed instructions proved to be working with r4675
 | `` Authors: AlexWien, Arpy``
 | `` (alphabethically ordered)``
 
-Since all attempts suggested on the `Windows <Windows>`__ failed for
+Since all attempts suggested on the :doc:`Windows </development/targets/windows_development>` failed for
 weeks, we were given the hint to use CMake, and a link to this page,
 which we try now to enhance with our detailed instructions which worked
 for us finally. We hope you can find them useful too.
@@ -168,5 +168,4 @@ Trouble Shooting Build
 Cross-compiling for Windows CE
 ------------------------------
 
--  see `WinCE
-   development#Building_Navit_using_Cmake <WinCE_development#Building_Navit_using_Cmake>`__
+-  see :doc:`WinCE development </development/targets/wince_development>`

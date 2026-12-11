@@ -142,9 +142,10 @@ The whole point of this workflow is :
 OK, I've pushed my commits, where is my CI output?
 ''''''''''''''''''''''''''''''''''''''''''''''''''
 
-Completion of a CI run will be announced on `IRC <Contacts#IRC>`__. You
-can also check at https://circleci.com/gh/navit-gps/navit to see if your
-CI build has completed.
+Completion of a CI run will be announced in the project chat (see
+:ref:`contact`). You can also check at
+https://circleci.com/gh/navit-gps/navit to see if your CI build has
+completed.
 
 .. _but_wait:
 

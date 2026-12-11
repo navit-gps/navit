@@ -23,4 +23,4 @@ http://libgarmin.sf.net/zfe.tgz
 See also
 --------
 
--  `Dbus <Dbus>`__
+-  :doc:`Dbus </user/configuration/integrations/dbus>`

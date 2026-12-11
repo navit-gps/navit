@@ -121,8 +121,8 @@ Similar events may be grouped into event classes, for example:
 -  Restrictions: This includes closed lanes, complete road closures as
    well as temporary weight or size limits.
 
-For a list of event classes and events, see `Traffic Event
-List#Events <Traffic_Event_List#Events>`__.
+For a list of event classes and events, see
+:ref:`Traffic Event List <traffic_event_list_events>`.
 
 +------------+--------------------------------------------------------+
 | Field      | Description                                            |

@@ -159,7 +159,7 @@ Download a Map from OpenStreetmap
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Download an OpenStreetMap map for your region as described in the
-`Quick Start <../../configuration/maps/osm#quick-start>`__ section,
+:ref:`Quick Start <quick_start>` section,
 and save it as ``country.bin`` (e.g. ``germany.bin``) on your desktop
 computer.
 

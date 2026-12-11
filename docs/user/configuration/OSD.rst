@@ -291,9 +291,9 @@ images like PNG, it makes more sense to scale the image file.
 
 *w/h are supported since January 2016 (commit 12d8bca).*
 
-The button type is particularly useful when using the `Internal
-GUI <Internal_GUI>`__, as it can provide zoom in/out buttons. `Internal
-GUI <Internal_GUI>`__ does not draw any controls onto the map view, so
+The button type is particularly useful when using the
+:doc:`Internal GUI </user/configuration/Internal_GUI>`, as it can provide zoom in/out buttons. :doc:`Internal
+GUI </user/configuration/Internal_GUI>` does not draw any controls onto the map view, so
 without a scroll wheel the zoom in/out functionality will be missing.
 
 By default the button type has no background color. If it is wanted to
@@ -637,8 +637,8 @@ speed_cam
 
 The ``speed_cam`` OSD item is capable of providing both audible and
 visual information related to speed cameras in the near vicinity. The
-OSD item is capable of detecting cameras in `OSM-derived
-binfiles <OpenStreetMap>`__, IGO8-derived binfiles (see method below),
+OSD item is capable of detecting cameras in :doc:`OSM-derived
+binfiles </user/configuration/maps/osm>`, IGO8-derived binfiles (see method below),
 or (perhaps the easiest) directly from IGO8 files themselves.
 
 .. _igo8_format:
@@ -1616,8 +1616,7 @@ items), prefix them with **navit.** (e.g. **navit.zoom_in()**):
        to store the gps timedate one
        can use
        vehicle.position_time_iso8601
-       (for details see:`command
-       interface <command_interface>`__)
+       (for details see :ref:`command interface <command_interface>`)
        as the value parameter of
        *map_item_set_attr* .
 

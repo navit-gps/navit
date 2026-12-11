@@ -581,7 +581,7 @@ Installing maps
 ~~~~~~~~~~~~~~~
 
 Any navigation software would be useless without maps. See the
-`Maps <Maps>`__ section for maps you can use with Navit. Put them into
+:doc:`Maps </user/configuration/maps/index>` section for maps you can use with Navit. Put them into
 the directory /media/TOMTOM/navit/share/maps which you have just
 created.
 
