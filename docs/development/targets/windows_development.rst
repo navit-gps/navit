@@ -363,8 +363,6 @@ Download latest cegcc release and install it.
 In November 2009 versions compiled using arm-cegcc-gcc (both revision 1214 and release 0.59.1) had problems (threw exception_datatype_misalignment and caused access violations).<br />
 Using the variant arm-mingw32ce of CeGCC 0.59.1 it was possible to build a working executable which can be debugged (see :doc:`wince_development`).
 
-Source `cegcc-arm and mingw <http://www.archlinux.de/?page=PackageDetails;package=4837>`_  (TODO dead link)
-
 Current installs in /opt/cegcc.
 Setup a cross-compile environment:
 
