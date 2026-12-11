@@ -6,7 +6,7 @@ GUI development
 Foreword
 ========
 
-Almost everything in NavIt works as a `plugin <plugin>`__, and so do the
+Almost everything in NavIt works as a :doc:`plugin </development/concepts/Plugin>`, and so do the
 guis.
 
 .. _initializing_your_gui:

@@ -11,7 +11,7 @@ Notes:
 -  This page is for building navit with CMake.
 -  The Debian dependencies are the same as the Ubuntu dependencies (as
    Ubuntu is based on Debian). Maybe we should merge this page with
-   `Ubuntu dependencies <Ubuntu_dependencies>`__?
+   :doc:`Ubuntu dependencies </development/targets/Ubuntu_dependencies>`?
 
 Absolute minimum requirements
 -----------------------------

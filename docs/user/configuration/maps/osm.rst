@@ -4,6 +4,8 @@ OpenStreetMap
 `OpenStreetMap <http://www.openstreetmap.org/>` is a free editable map of the whole world. It is made by people like you. OpenStreetMap allows you to view, edit and use geographical data in a collaborative way from anywhere on Earth. Maps from OpenStreetMap can be used in Navit.
 
 
+.. _quick_start:
+
 Quick Start
 ~~~~~~~~~~~
 
@@ -78,6 +80,8 @@ Or for multiple OSM data files use the <tt>--dedupe-ways</tt> option to avoid du
 .. code-block:: bash
 
  cat my_OSM_map1.osm my_OSM_map2.osm my_OSM_map3.osm | maptool --dedupe-ways my_Navit_map.bin
+
+.. _from_bz2:
 
 From .bz2
 """""""""

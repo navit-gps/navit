@@ -156,13 +156,13 @@ For example, you can either use:
 | ``iphone$ cd /var/mobile/Media``
 | ``iphone$ mkdir Maps``
 | ``iphone$ cd Maps``
-| ``iphone$ wget <URL from the Github Actions Mapserver>`` (see `OpenStreetMap maps <../../configuration/maps/osm#quick-start>`__)
+| ``iphone$ wget <URL from the Github Actions Mapserver>`` (see :ref:`OpenStreetMap maps <quick_start>`)
 
 Or
 
 -  openssh
 
-| ``PC$ wget <URL from the Github Actions Mapserver>`` (see `OpenStreetMap maps <../../configuration/maps/osm#quick-start>`__)
+| ``PC$ wget <URL from the Github Actions Mapserver>`` (see :ref:`OpenStreetMap maps <quick_start>`)
 | ``PC$ scp planet.bin root@xxx.xxx.xxx.xxx:/var/mobile/Media/Maps/planet.bin``
 
 xxx.xxx.xxx.xxx is the ip of your iphone.

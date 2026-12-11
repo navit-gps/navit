@@ -1,17 +1,6 @@
 Getting Started
 ===============
 
-Demo
-----
-Demo is not ready yet
-
-.. todo::
-    Web based demo of navit with webassembly is not ready yet.
-
-    Before you begin installing, configuring and using Navit we would like to take you on a webbased Demo of Navit in action.
-    It will show you how Navit **can** look and function.
-    Just head over to `Navit Online <TBD>`__ and try it yourself
-
 Installation
 ------------
 Before starting with Navit you need to get Navit installed on your System.

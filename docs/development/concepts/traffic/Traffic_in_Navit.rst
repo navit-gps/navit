@@ -213,7 +213,7 @@ don’t work in a straightforward manner.** If you find Navit happily
 routing even over the segment you just marked as closed, read on.
 
 All the menu items do is write the segment and its traffic distortion to
-a map in `textfile <textfile>`__ format called *distortion.txt*, found
+a map in :doc:`textfile </user/configuration/maps/Textfile>` format called *distortion.txt*, found
 in Navit’s data dir. However, that file doesn’t do anything unless it is
 added to the active mapset. Apparently this is a feature that never got
 fully implemented to the point of being usable out of the box.
@@ -227,7 +227,7 @@ Traffic distortions are map items and can (presumably) be stored in any
 map, whether in memory or read from a file. As mentioned under
 `#GUI <#GUI>`__, this is what happens with traffic distortions entered
 manually through the GTK GUI—they get written to a
-`textfile <textfile>`__ map. Here’s an example of its contents:
+:doc:`textfile </user/configuration/maps/Textfile>` map. Here’s an example of its contents:
 
 ::
 
@@ -390,7 +390,7 @@ Matching Traffic Reports to Map Items
 The first iteration of the traffic module has close links with the
 `TraFF format <http://traffxml.org>`__, developed by the author of the
 traffic module. In the first use case, messages are received from an
-external source, which converts them from `TMC <TMC>`__. For this reason
+external source, which converts them from :doc:`TMC </development/concepts/traffic/TMC>`. For this reason
 location referencing is similar to TMC: the start and end points are
 given, along with some attributes which help identify the road. The
 TraFF converter adds extra auxiliary points to locations for which TMC

@@ -451,7 +451,7 @@ Some special module names are available:
 Bookmarks
 ~~~~~~~~~
 
-See `Add Bookmarks with Dbus <Dbus#add_bookmark_signal>`__
+See :ref:`Add Bookmarks with Dbus <add_bookmark_signal>`
 
 Navigation and routing
 ~~~~~~~~~~~~~~~~~~~~~~

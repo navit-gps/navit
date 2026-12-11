@@ -10,7 +10,7 @@ Install
 We will combine the usual CMake environment, which is used to configure
 the Navit build process and
 
--  Check navit's `dependencies <dependencies>`__ and install necessary
+-  Check navit's :doc:`dependencies </development/targets/Dependencies>` and install necessary
    native tools and libraries
 -  Install newest Eclipse with your package manager or manually
 -  Start Eclipse and install the following extensions (Help -> Install
@@ -191,8 +191,8 @@ AndroidManifest.xml file – which we can't provide because Navit's
 toolchain generates that file during build. But there's a workaround.
 
 In order to complete all the steps, you need to build Navit once from
-the command line as described in `Android development#With
-cmake <Android_development#With_cmake>`__. (For convenience, you can
+the command line as described in
+:doc:`Android development </development/targets/android>`. (For convenience, you can
 create the respective build directory in your workspace dir.) If you
 don't, you won't be able to complete all of the steps. You can skip them
 for the moment and do them once you have built Navit. Eclipse will still
@@ -283,8 +283,7 @@ Notes and Limitations
    stick with your external git UI.
 -  Building from Eclipse probably won't work yet with this setup. You
    will still need to build your .apk from the command line as described
-   in `Android development#With
-   cmake <Android_development#With_cmake>`__.
+   in :doc:`Android development </development/targets/android>`.
 
 .. _potential_further_improvements:
 
@@ -448,8 +447,8 @@ Doing Navit/Android development with Eclipse **INCOMPLETE**
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This guide assumes you already have the source downloaded locally, and
-have already built a package for Android using CMake (see `Linux
-development <linux_development>`__).
+have already built a package for Android using CMake (see :ref:`Linux
+development <linux_development>`).
 
 -  Download Eclipse
 
@@ -489,8 +488,7 @@ development <linux_development>`__).
    -  *Project Name:* -> *NavitProject*
    -  *Create project from existing source*
    -  *Location:* browse to the directory *navit/android/* **within**
-      your `cmake build
-      directory <Navit_SVN_installation_on_Linux#CMake>`__.
+      your :doc:`cmake build directory </development/guides/CMake>`.
    -  *Next*
    -  *Build Target* -> check *Android 2.2*
    -  *Next*

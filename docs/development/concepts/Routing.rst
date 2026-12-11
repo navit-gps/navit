@@ -17,9 +17,8 @@ First, a few rectangles are calculated (route_calc_selection):
 
 Waypoints are the position, destination and any waypoints in between (if
 routing with waypoints. The "order" of a road depends on which tile
-level it is placed in. Refer to `binfile <binfile>`__, specifically the
-`How An object Is placed in a
-tile <binfile#How_An_object_Is_placed_in_a_tile>`__ section, for
+level it is placed in. Refer to :doc:`binfile </user/configuration/maps/binfile>`, specifically the
+:ref:`How An object Is placed in a tile <how_an_object_is_placed_in_a_tile>` section, for
 details.
 
 Then the map is queried with this rectangles and from the result a graph

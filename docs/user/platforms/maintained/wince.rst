@@ -123,13 +123,11 @@ Using Navigation Next Turn OSD item
 
 To use the :ref:`navigation_next_turn <osd_navigation_next_turn>` OSD item
 on WinCE, the icon must be explicitly sourced. In ``navit.xml`` it
-should something like:
+should look something like:
 
 .. code:: xml
 
    <osd enabled="yes" type="navigation_next_turn" x="140" y="0" font_size="500" w="60" h="40" background_color="#000000c8" icon_src="%s_wh_32_32.png" />
-
-See http://trac.navit-project.org/ticket/498 for more information.
 
 Speech
 ^^^^^^
@@ -161,7 +159,7 @@ Download a Map from OpenStreetmap
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Download an OpenStreetMap map for your region as described in the
-`Quick Start <../../configuration/maps/osm#quick-start>`__ section,
+:ref:`Quick Start <quick_start>` section,
 and save it as ``country.bin`` (e.g. ``germany.bin``) on your desktop
 computer.
 

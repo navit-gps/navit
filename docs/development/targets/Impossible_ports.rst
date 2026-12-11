@@ -6,7 +6,7 @@ Impossible ports
 | Even if NAVIT is highly portable, a few platforms can't be supported.
   Here we explain why.
 | In general we need an possible C compiler target for our code and all
-  included libs (see `dependencies <dependencies>`__) and of course a
+  included libs (see :doc:`dependencies </development/targets/Dependencies>`) and of course a
   device with enough resources.
 
 .. _java_me:

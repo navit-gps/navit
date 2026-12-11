@@ -16,4 +16,4 @@ Note that this function will only work if the particular section of
 highway has the
 ```tunnel=yes`` <http://wiki.openstreetmap.org/wiki/Tunnel>`__ key/value
 pair in OSM (and if it hasn't, go ahead and add it!). To process your
-own map, see `OpenStreetMap#From_.bz2 <OpenStreetMap#From_.bz2>`__
+own map, see :ref:`from_bz2`
