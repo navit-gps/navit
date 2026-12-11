@@ -44,10 +44,7 @@ Permanently wrong announcements
 A strange bug, where you get every few seconds the direction to turn,
 even if there is no obvious reason to do so. This can happen, if you
 have (accidentally?) multiple :doc:`binfile <../configuration/maps/binfile>`
-maps enabled.
-
-Tickets `#1039 <http://trac.navit-project.org/ticket/1039>`__,
-`#1046 <http://trac.navit-project.org/ticket/1046>`__
+maps enabled. Multiple maps are fine, but they must not overlap.
 
 .. _address_not_found:
 

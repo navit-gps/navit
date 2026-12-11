@@ -13,9 +13,8 @@ First of all - you have to acquire bookmarks object handle:
    navit_get_attr(navit_object, attr_bookmarks, &mattr, NULL);
 
 Next you have an option, to get underlying bookmarks map (yes,it's a
-map, so `you can use it in your mapset and see your bookmarks on
-map <http://trac.navit-project.org/ticket/735>`__) and work with it in
-usual way:
+map, so you can use it in your mapset and see your bookmarks on the
+map) and work with it in usual way:
 
 .. code:: c
 

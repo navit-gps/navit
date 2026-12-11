@@ -71,8 +71,7 @@ GTK drawing area graphics
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 libimlib2-dev (needed to enable draw_image_warp function which, in turn
-allows to use raster maps as discussed in
-`#1285 <http://trac.navit-project.org/ticket/1285>`__)
+allows the use of raster maps)
 
 
 OpenGL graphics
