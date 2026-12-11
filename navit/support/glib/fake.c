@@ -33,7 +33,12 @@ char* g_convert (const char  *in,
 pthread_mutex_t* g_mutex_new_navit(void)
 {
 	pthread_mutex_t *ret = malloc(sizeof(pthread_mutex_t));
-	pthread_mutex_init(ret, NULL);
+	if (!ret)
+		return NULL;
+	if (pthread_mutex_init(ret, NULL) != 0) {
+		free(ret);
+		return NULL;
+	}
 	return ret;
 }
 #else
@@ -41,6 +46,8 @@ pthread_mutex_t* g_mutex_new_navit(void)
 CRITICAL_SECTION* g_mutex_new_navit(void)
 {
 	CRITICAL_SECTION *ret = malloc(sizeof(CRITICAL_SECTION));
+	if (!ret)
+		return NULL;
 	InitializeCriticalSection(ret);
 	return ret;
 }
