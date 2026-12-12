@@ -4033,6 +4033,7 @@ static void osd_volume_click(struct osd_priv_common *opc, struct navit *nav, int
         osd_volume_draw(opc, nav, NULL);
     }
 }
+
 static void osd_volume_init(struct osd_priv_common *opc, struct navit *nav) {
     struct volume *this = (struct volume *)opc->data;
 
