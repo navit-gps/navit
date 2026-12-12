@@ -136,12 +136,7 @@ Concerning Opentoolchain
 Cydia packages
 ~~~~~~~~~~~~~~
 
-**Temporarily**, Packages are available through this below repository:
-
-*``main``\ ````\ ``(r2307)``*\ ``: ``\ ```http://download.navit-project.org/navit/iphone/cydia/`` <http://download.navit-project.org/navit/iphone/cydia/>`__\ `` ``
-
-From Cydia go to Manage > Sources > Edit > Add and add one of the above
-URL there. Then Search->"navit", install it .
+The old Navit Cydia repository is no longer available.
 
 By default, navit is expecting OSM maps:
 

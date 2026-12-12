@@ -14,8 +14,8 @@ TomTom port is still experimental and some features do not work properly
 yet. This page lists the things that have been done so far and contains
 some detailed instructions on cross-compiling Navit and some required
 libraries for TomTom Linux. It also contains some setup instructions for
-using pre-compiled binaries available at
-http://www.navit-project.org/~xenos1984/navitom.tar.gz.
+using pre-compiled binaries from the `Navit GitHub releases
+<https://github.com/navit-gps/navit/releases/latest>`__.
 
 .. _tomtom_hardware:
 
@@ -163,13 +163,12 @@ manual changes to compile.
 Using pre-compiled binaries
 '''''''''''''''''''''''''''
 
-There are some pre-compiled binaries available at
-http://www.navit-project.org/~xenos1984/navitom.tar.gz (this link always
-points to the most recently compiled version). See
-http://www.navit-project.org/~xenos1984/release/ for other / older
-versions. I have tested them successfully on a TomTom GO 910. For other
-TomTom models, it may be necessary to edit the navit.xml config file and
-adjust the screen size, the GPS data source...
+Download the latest TomTom binaries from the `Navit GitHub releases
+<https://github.com/navit-gps/navit/releases/latest>`__. Use the
+``navit-navitom_minimal-*.zip`` or ``navit-navitom_plugin-*.zip`` asset.
+They have been tested successfully on a TomTom GO 910. For other TomTom
+models, it may be necessary to edit the navit.xml config file and adjust
+the screen size, the GPS data source...
 
 In order to use the binaries above, unpack the file in the top directory
 of a TomTom device. Get some Navit map and place it in the

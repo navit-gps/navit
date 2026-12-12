@@ -344,10 +344,11 @@ Windows Mobile/Windows CE
 
 :doc:`wince_development` may have details that are relevant for compilation on WindowsCE / Windows Mobile.
 
-You can download now `cab or zip file for Windows Mobile and WindowsCE <http://download.navit-project.org/navit/wince/svn/>`_ !
-Highest number is the newest version of NavIt.
+Download the latest `cab or zip file for Windows Mobile and Windows CE
+<https://github.com/navit-gps/navit/releases/latest>`_ from GitHub
+releases. Use the ``navit-wince-*.cab`` or ``navit-wince-*.zip`` asset.
 
-Download it and save on your Storage Card. Install it.
+Save it on your Storage Card and install it.
 
 Now you have NavIt on your PDA or Mobile Phone.
 
