@@ -5,9 +5,9 @@
 # icefirewu https://launchpad.net/~icefirewu
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-01 21:40+0100\n"
 "PO-Revision-Date: 2024-04-13 17:26+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Chinese (Traditional) <https://hosted.weblate.org/projects/"
@@ -386,6 +386,9 @@ msgstr "交流道"
 
 msgid "Exit"
 msgstr "出口"
+
+msgid "destination set to"
+msgstr ""
 
 #. Android resource: @strings/position_popup_title
 msgid "Position"
