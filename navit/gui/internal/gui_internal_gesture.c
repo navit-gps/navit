@@ -27,11 +27,11 @@ static struct gesture_elem *gui_internal_gesture_ring_get(struct gui_priv *this,
 };
 
 void gui_internal_gesture_ring_add(struct gui_priv *this, struct point *p) {
-    long long msec;
+    int64_t msec;
 #ifndef HAVE_API_WIN32_CE
     struct timeval tv;
     gettimeofday(&tv, NULL);
-    msec = ((long long)tv.tv_sec) * 1000 + tv.tv_usec / 1000;
+    msec = ((int64_t)tv.tv_sec) * 1000 + tv.tv_usec / 1000;
 #else
     msec = GetTickCount();
 #endif
@@ -46,7 +46,7 @@ void gui_internal_gesture_ring_add(struct gui_priv *this, struct point *p) {
     dbg(lvl_info, "msec=%" PRId64 " x=%d y=%d", msec, p->x, p->y);
 };
 
-int gui_internal_gesture_get_vector(struct gui_priv *this, long long msec, struct point *p0, int *dx, int *dy) {
+int gui_internal_gesture_get_vector(struct gui_priv *this, int64_t msec, struct point *p0, int *dx, int *dy) {
     struct gesture_elem *g;
     int x, y, dt;
     int i;

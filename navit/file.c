@@ -66,7 +66,7 @@ static struct cache *file_cache;
 #endif
 
 struct file_cache_id {
-    long long offset;
+    int64_t offset;
     int size;
     int file_name_id;
     int method;
@@ -269,7 +269,7 @@ int file_is_reg(const char *name) {
     return 0;
 }
 
-long long file_size(struct file *file) {
+int64_t file_size(struct file *file) {
     return file->size;
 }
 
@@ -326,7 +326,7 @@ int file_mmap(struct file *file) {
     return 1;
 }
 
-unsigned char *file_data_read(struct file *file, long long offset, int size) {
+unsigned char *file_data_read(struct file *file, int64_t offset, int size) {
     void *ret;
     if (file->special)
         return NULL;
@@ -437,7 +437,7 @@ unsigned char *file_data_read_all(struct file *file) {
     return file_data_read(file, 0, file->size);
 }
 
-void file_data_flush(struct file *file, long long offset, int size) {
+void file_data_flush(struct file *file, int64_t offset, int size) {
     if (file->cache) {
         struct file_cache_id id = {offset, size, file->name_id, 0};
         cache_flush(file_cache, &id);
@@ -445,7 +445,7 @@ void file_data_flush(struct file *file, long long offset, int size) {
     }
 }
 
-int file_data_write(struct file *file, long long offset, int size, const void *data) {
+int file_data_write(struct file *file, int64_t offset, int size, const void *data) {
     file_data_flush(file, offset, size);
     lseek(file->fd, offset, SEEK_SET);
     if (write(file->fd, data, size) != size)
@@ -512,7 +512,7 @@ static int lzma_uncompress_int(Bytef *dest, uLongf *destLen, const Bytef *source
 #endif
 }
 
-unsigned char *file_data_read_method(struct file *file, long long offset, int size, int size_uncomp, int method) {
+unsigned char *file_data_read_method(struct file *file, int64_t offset, int size, int size_uncomp, int method) {
     void *ret;
     char *buffer = 0;
     uLongf destLen = size_uncomp;
@@ -763,7 +763,7 @@ int file_version(struct file *file, int mode) {
     struct stat st;
     int error;
     if (mode == 3) {
-        long long size = lseek(file->fd, 0, SEEK_END);
+        int64_t size = lseek(file->fd, 0, SEEK_END);
         if (file->begin && file->begin + size > file->mmap_end) {
             file->version++;
         } else {

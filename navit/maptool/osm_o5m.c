@@ -18,7 +18,7 @@ struct o5m {
     int error;
 
     int lat, lon, uid, version;
-    unsigned long long id, rid[3], changeset;
+    uint64_t id, rid[3], changeset;
     time_t timestamp;
     char *user;
 };
@@ -45,24 +45,24 @@ static int fill_buffer(struct o5m *o, int min) {
     return (min <= o->buffer_end - o->buffer);
 }
 
-static unsigned long long get_uval(unsigned char **p) {
+static uint64_t get_uval(unsigned char **p) {
     unsigned char c;
-    unsigned long long ret = 0;
+    uint64_t ret = 0;
     int shift = 0;
 
     for (;;) {
         c = *((*p)++);
-        ret += ((unsigned long long)c & 0x7f) << shift;
+        ret += ((uint64_t)c & 0x7f) << shift;
         if (!(c & 0x80))
             return ret;
         shift += 7;
     }
 }
 
-static long long get_sval(unsigned char **p) {
-    unsigned long long ret = get_uval(p);
+static int64_t get_sval(unsigned char **p) {
+    uint64_t ret = get_uval(p);
     if (ret & 1) {
-        return -((long long)(ret >> 1) + 1);
+        return -((int64_t)(ret >> 1) + 1);
     } else {
         return ret >> 1;
     }
@@ -130,14 +130,14 @@ static void o5m_reset(struct o5m *o) {
 }
 
 static void o5m_print_start(struct o5m *o, int c) {
-    printf("\t<%s id=\"%" PRId64 "\"", types[c - 0x10], o->id);
+    printf("\t<%s id=\"%" PRIu64 "\"", types[c - 0x10], o->id);
 }
 
 static void o5m_print_version(struct o5m *o, int tags) {
     char timestamp_str[64];
     if (o->version) {
         strftime(timestamp_str, sizeof(timestamp_str), "%Y-%m-%dT%H:%M:%SZ", gmtime(&o->timestamp));
-        printf(" version=\"%d\" timestamp=\"%s\" changeset=\"%" PRId64 "\"", o->version, timestamp_str, o->changeset);
+        printf(" version=\"%d\" timestamp=\"%s\" changeset=\"%" PRIu64 "\"", o->version, timestamp_str, o->changeset);
         if (o->uid) {
             printf(" uid=\"%d\" user=\"", o->uid);
             print_escaped(o->user);
@@ -229,7 +229,7 @@ int map_collect_data_osm_o5m(FILE *in, struct maptool_osm *osm) {
                     o.rid[0] += get_sval(&o.buffer_start);
                     osm_add_nd(o.rid[0]);
                     if (print)
-                        printf("\t\t<nd ref=\"%" PRId64 "\"/>\n", o.rid[0]);
+                        printf("\t\t<nd ref=\"%" PRIu64 "\"/>\n", o.rid[0]);
                 }
                 break;
             case 0x12:
@@ -240,7 +240,7 @@ int map_collect_data_osm_o5m(FILE *in, struct maptool_osm *osm) {
                 if (print)
                     o5m_print_version(&o, tags);
                 while (o.buffer_start < rend) {
-                    long long delta = get_sval(&o.buffer_start);
+                    int64_t delta = get_sval(&o.buffer_start);
                     int r;
                     ref = get_uval(&o.buffer_start);
                     if (ref)
@@ -255,7 +255,7 @@ int map_collect_data_osm_o5m(FILE *in, struct maptool_osm *osm) {
                     o.rid[r] += delta;
                     osm_add_member(r + 1, o.rid[r], role + 1);
                     if (print)
-                        printf("\t\t<member type=\"%s\" ref=\"%" PRId64 "\" role=\"%s\"/>\n", types[r], o.rid[r],
+                        printf("\t\t<member type=\"%s\" ref=\"%" PRIu64 "\" role=\"%s\"/>\n", types[r], o.rid[r],
                                role + 1);
                 }
                 break;

@@ -216,8 +216,8 @@ static void dump_hierarchy(GList *l, char *prefix) {
 static gint boundary_bbox_compare(gconstpointer a, gconstpointer b) {
     const struct boundary *boundarya=a;
     const struct boundary *boundaryb=b;
-    long long areaa=bbox_area(&boundarya->r);
-    long long areab=bbox_area(&boundaryb->r);
+    int64_t areaa=bbox_area(&boundarya->r);
+    int64_t areab=bbox_area(&boundaryb->r);
     if (areaa > areab)
         return 1;
     if (areaa < areab)

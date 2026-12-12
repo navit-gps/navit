@@ -31,6 +31,7 @@ extern "C" {
 #    include <time.h>
 #endif
 #include "param.h"
+#include <stdint.h>
 #include <stdio.h>
 
 #include "glib.h"
@@ -40,7 +41,7 @@ struct file {
     unsigned char *begin;
     unsigned char *end;
     unsigned char *mmap_end;
-    long long size;
+    int64_t size;
     int name_id;
     int fd;
 #ifndef __CEGCC__
@@ -69,16 +70,16 @@ char *file_http_header(struct file *f, char *header);
 struct file *file_create(char *name, struct attr **options);
 int file_is_dir(const char *name);
 int file_is_reg(const char *name);
-long long file_size(struct file *file);
+int64_t file_size(struct file *file);
 int file_mkdir(char *name, int pflag);
 int file_mmap(struct file *file);
-unsigned char *file_data_read(struct file *file, long long offset, int size);
+unsigned char *file_data_read(struct file *file, int64_t offset, int size);
 unsigned char *file_data_read_special(struct file *file, int size, int *size_ret);
 unsigned char *file_data_read_all(struct file *file);
-void file_data_flush(struct file *file, long long offset, int size);
-int file_data_write(struct file *file, long long offset, int size, const void *data);
+void file_data_flush(struct file *file, int64_t offset, int size);
+int file_data_write(struct file *file, int64_t offset, int size, const void *data);
 int file_get_contents(char *name, unsigned char **buffer, int *size);
-unsigned char *file_data_read_method(struct file *file, long long offset, int size, int size_uncomp, int method);
+unsigned char *file_data_read_method(struct file *file, int64_t offset, int size, int size_uncomp, int method);
 void file_data_free(struct file *file, unsigned char *data);
 int file_exists(char const *name);
 void file_remap_readonly(struct file *f);

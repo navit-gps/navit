@@ -28,6 +28,7 @@ extern "C" {
 #include "coord.h"
 #include "item.h"
 #include <glib.h>
+#include <stdint.h>
 
 #define sq(x) ((double)(x) * (x))
 
@@ -52,7 +53,7 @@ struct geom_poly_segment {
 void geom_coord_copy(struct coord *from, struct coord *to, int count, int reverse);
 void geom_coord_revert(struct coord *c, int count);
 int geom_line_middle(struct coord *p, int count, struct coord *c);
-long long geom_poly_area(struct coord *c, int count);
+int64_t geom_poly_area(struct coord *c, int count);
 int geom_poly_centroid(struct coord *c, int count, struct coord *r);
 int geom_poly_point_inside(struct coord *cp, int count, struct coord *c);
 int geom_poly_closest_point(struct coord *pl, int count, struct coord *p, struct coord *c);

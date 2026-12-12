@@ -114,8 +114,8 @@ int bbox_contains_bbox(struct rect *out, struct rect *in) {
     return 1;
 }
 
-long long bbox_area(struct rect const *r) {
-    return ((long long)r->h.x - r->l.x) * (r->h.y - r->l.y);
+int64_t bbox_area(struct rect const *r) {
+    return ((int64_t)r->h.x - r->l.x) * (int64_t)(r->h.y - r->l.y);
 }
 
 void phase1_map(GList *maps, FILE *out_ways, FILE *out_nodes) {
@@ -459,7 +459,7 @@ static int write_tiles_for_slice(struct zip_info *zip_info) {
     return write_and_release_compressed_tiles(zip_info);
 }
 
-static int process_slice(FILE **in, FILE **reference, int in_count, int with_range, long long size, char *suffix,
+static int process_slice(FILE **in, FILE **reference, int in_count, int with_range, int64_t size, char *suffix,
                          struct zip_info *zip_info, char **slice_data_ptr) {
     struct tile_head *th;
     char *slice_data, *zip_data;
@@ -494,7 +494,7 @@ static int process_slice(FILE **in, FILE **reference, int in_count, int with_ran
 }
 
 int phase5(FILE **in, FILE **references, int in_count, int with_range, char *suffix, struct zip_info *zip_info) {
-    long long size;
+    int64_t size;
     int slices;
     int zipnum, written_tiles;
     struct tile_head *th, *th2;

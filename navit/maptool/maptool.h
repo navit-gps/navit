@@ -135,7 +135,7 @@ struct country_table;
  * Data type for the ID of an OSM element (node/way/relation).
  * Must be at least 64 bit wide because IDs will soon exceed 32 bit.
  */
-typedef unsigned long long int osmid;
+typedef uint64_t osmid;
 #define OSMID_FMT "%" PRIu64
 
 /** Files needed for processing a relation. */
@@ -177,16 +177,16 @@ struct buffer {
     /** Number of bytes to extend the buffer by when it must grow. */
     int malloced_step;
     /** Current allocated size (bytes). */
-    long long malloced;
+    int64_t malloced;
     /** Base address of this buffer. */
     unsigned char *base;
     /** Size of currently used part of the buffer. */
-    long long size;
+    int64_t size;
 };
 
-void save_buffer(char *filename, struct buffer *b, long long offset);
-int load_buffer(char *filename, struct buffer *b, long long offset, long long size);
-long long sizeof_buffer(char *filename);
+void save_buffer(char *filename, struct buffer *b, int64_t offset);
+int load_buffer(char *filename, struct buffer *b, int64_t offset, int64_t size);
+int64_t sizeof_buffer(char *filename);
 
 /* ch.c */
 
@@ -216,7 +216,7 @@ void item_bin_add_attr_int(struct item_bin *ib, enum attr_type type, int val);
 void *item_bin_get_attr(struct item_bin *ib, enum attr_type type, void *last);
 struct attr_bin *item_bin_get_attr_bin(struct item_bin *ib, enum attr_type type, void *last);
 struct attr_bin *item_bin_get_attr_bin_last(struct item_bin *ib);
-void item_bin_add_attr_longlong(struct item_bin *ib, enum attr_type type, long long val);
+void item_bin_add_attr_longlong(struct item_bin *ib, enum attr_type type, int64_t val);
 void item_bin_add_attr_string(struct item_bin *ib, enum attr_type type, char *str);
 void item_bin_add_hole(struct item_bin *ib, struct coord *coord, int ccount);
 void item_bin_add_attr_range(struct item_bin *ib, enum attr_type type, short min, short max);
@@ -245,7 +245,7 @@ void itembin_nicer_slicer(struct tile_info *info, struct item_bin *ib, FILE *ref
 
 /* maptool.c */
 
-extern long long slice_size;
+extern int64_t slice_size;
 extern int thread_count;
 extern int attr_debug_level;
 extern char *suffix;
@@ -269,7 +269,7 @@ void bbox(struct coord *c, int count, struct rect *r);
 int contains_bbox(int xl, int yl, int xh, int yh, struct rect *r);
 int bbox_contains_coord(struct rect *r, struct coord *c);
 int bbox_contains_bbox(struct rect *out, struct rect *in);
-long long bbox_area(struct rect const *r);
+int64_t bbox_area(struct rect const *r);
 void phase1_map(GList *maps, FILE *out_ways, FILE *out_nodes);
 void dump(FILE *in);
 int phase4(FILE **in, int in_count, int with_range, char *suffix, FILE *tilesdir_out, struct zip_info *zip_info);
@@ -303,7 +303,7 @@ enum relation_member_type {
 
 struct relation_member {
     enum relation_member_type type;
-    long long id;
+    int64_t id;
     char *role;
 };
 
@@ -343,9 +343,9 @@ void process_turn_restrictions_old(FILE *in, FILE *coords, FILE *ways, FILE *way
 void clear_node_item_buffer(void);
 void ref_ways(FILE *in);
 void resolve_ways(FILE *in, FILE *out);
-unsigned long long item_bin_get_nodeid(struct item_bin *ib);
-unsigned long long item_bin_get_wayid(struct item_bin *ib);
-unsigned long long item_bin_get_relationid(struct item_bin *ib);
+uint64_t item_bin_get_nodeid(struct item_bin *ib);
+uint64_t item_bin_get_wayid(struct item_bin *ib);
+uint64_t item_bin_get_relationid(struct item_bin *ib);
 void process_way2poi(FILE *in, FILE *out, int type);
 int map_resolve_coords_and_split_at_intersections(FILE *in, FILE *out, FILE *out_index, FILE *out_graph,
                                                   FILE *out_coastline, int final);

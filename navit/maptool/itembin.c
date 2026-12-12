@@ -193,7 +193,7 @@ struct attr_bin *item_bin_get_attr_bin_last(struct item_bin *ib) {
     return ab;
 }
 
-void item_bin_add_attr_longlong(struct item_bin *ib, enum attr_type type, long long val) {
+void item_bin_add_attr_longlong(struct item_bin *ib, enum attr_type type, int64_t val) {
     struct attr attr;
     attr.type = type;
     attr.u.num64 = &val;

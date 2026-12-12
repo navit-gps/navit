@@ -35,7 +35,7 @@
 struct zip_info {
     int zipnum;
     int dir_size;
-    long long offset;
+    int64_t offset;
     int compression_level;
     int compression_method;
     int maxnamelen;

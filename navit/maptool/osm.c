@@ -71,7 +71,7 @@ int flagsa[4];
 int flags_attr_value;
 
 struct attr_bin osmid_attr;
-long long osmid_attr_value;
+uint64_t osmid_attr_value;
 
 char is_in_buffer[BUFFER_SIZE];
 
@@ -1001,7 +1001,7 @@ static void attr_strings_save(enum attr_strings_type id, char *str) {
 }
 
 static osmid item_bin_get_nodeid_from_attr(struct item_bin *ib, enum attr_type attr_type) {
-    unsigned long long *ret = item_bin_get_attr(ib, attr_type, NULL);
+    uint64_t *ret = item_bin_get_attr(ib, attr_type, NULL);
     if (ret)
         return *ret;
     return 0;
@@ -1012,14 +1012,14 @@ osmid item_bin_get_nodeid(struct item_bin *ib) {
 }
 
 osmid item_bin_get_wayid(struct item_bin *ib) {
-    unsigned long long *ret = item_bin_get_attr(ib, attr_osm_wayid, NULL);
+    uint64_t *ret = item_bin_get_attr(ib, attr_osm_wayid, NULL);
     if (ret)
         return *ret;
     return 0;
 }
 
 osmid item_bin_get_relationid(struct item_bin *ib) {
-    unsigned long long *ret = item_bin_get_attr(ib, attr_osm_relationid, NULL);
+    uint64_t *ret = item_bin_get_attr(ib, attr_osm_relationid, NULL);
     if (ret)
         return *ret;
     return 0;
@@ -1770,7 +1770,7 @@ void osm_add_member(enum relation_member_type type, osmid ref, char *role) {
     char member_buffer[bufsize];
     struct attr memberattr = {attr_osm_member};
 
-    snprintf(member_buffer, bufsize, RELATION_MEMBER_PRINT_FORMAT, (int)type, (long long)ref, role);
+    snprintf(member_buffer, bufsize, RELATION_MEMBER_PRINT_FORMAT, (int)type, (int64_t)ref, role);
     memberattr.u.str = member_buffer;
     item_bin_add_attr(tmp_item_bin, &memberattr);
 }
@@ -2540,7 +2540,7 @@ static int seek_to_way(FILE *way, FILE *ways_index, osmid wayid) {
 #if 0
 static struct coord *get_way(FILE *way, FILE *ways_index, struct coord *c, long long wayid, struct item_bin *ret,
                              int debug) {
-    long long currid;
+    int64_t currid;
     int last;
     struct coord *ic;
     if (!seek_to_way(way, ways_index, wayid)) {
@@ -3081,7 +3081,7 @@ static void process_multipolygons_finish(GList *tr, FILE *out) {
             int outer_length;
             struct coord *outer_buffer;
             if (outer_loop_count == 0) {
-                fprintf(stderr, "unresolved outer  %lld\n", multipolygon->relid);
+                fprintf(stderr, "unresolved outer  %" PRIu64 "\n", multipolygon->relid);
                 /* seems this polygons "outer" could not be resolved. Skip it */
                 l = g_list_next(l);
                 continue;

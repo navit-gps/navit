@@ -20,6 +20,8 @@
 #ifndef __ZIPFILE_H__
 #define __ZIPFILE_H__
 
+#include <stdint.h>
+
 #ifdef HAVE_PRAGMA_PACK
 #    pragma pack(push)
 #    pragma pack(1)
@@ -111,10 +113,9 @@ struct zip_cd {
 //! See the documentation of the ZIP format for the meaning
 //! of these fields.
 struct zip_cd_ext {
-    short tag;   //!< extra field header ID
-    short size;  //!< extra field data size
-    unsigned long long
-        zipofst;  //!< offset to start of local file header (only valid if the struct is for a ZIP64 extra field)
+    short tag;         //!< extra field header ID
+    short size;        //!< extra field data size
+    uint64_t zipofst;  //!< offset to start of local file header (only valid if the struct is for a ZIP64 extra field)
 } ATTRIBUTE_PACKED;
 
 struct zip_enc {
@@ -149,17 +150,17 @@ struct zip_eoc {
 #define zip64_eoc_sig_rev 0x504b0606
 
 struct zip64_eoc {
-    int zip64esig;                 /* zip64 end of central dir signature */
-    unsigned long long zip64esize; /* size of zip64 end of central directory record */
-    unsigned short zip64ever;      /* version made by */
-    unsigned short zip64eneed;     /* version needed to extract */
-    unsigned int zip64edsk;        /* number of this disk */
-    unsigned int zip64ecen;        /* number of the disk with the start of the central directory */
-    unsigned long long zip64enum;  /* total number of entries in the central directory on this disk */
-    unsigned long long zip64ecenn; /* total number of entries in the central directory */
-    unsigned long long zip64ecsz;  /* size of the central directory */
-    unsigned long long zip64eofst; /* offset of start of central directory with respect to the starting disk number */
-    char zip64ecom[0];             /* zip64 extensible data sector */
+    int zip64esig;             /* zip64 end of central dir signature */
+    uint64_t zip64esize;       /* size of zip64 end of central directory record */
+    unsigned short zip64ever;  /* version made by */
+    unsigned short zip64eneed; /* version needed to extract */
+    unsigned int zip64edsk;    /* number of this disk */
+    unsigned int zip64ecen;    /* number of the disk with the start of the central directory */
+    uint64_t zip64enum;        /* total number of entries in the central directory on this disk */
+    uint64_t zip64ecenn;       /* total number of entries in the central directory */
+    uint64_t zip64ecsz;        /* size of the central directory */
+    uint64_t zip64eofst;       /* offset of start of central directory with respect to the starting disk number */
+    char zip64ecom[0];         /* zip64 extensible data sector */
 } ATTRIBUTE_PACKED;
 
 #define zip64_eocl_sig 0x07064b50
@@ -167,7 +168,7 @@ struct zip64_eoc {
 struct zip64_eocl {
     int zip64lsig;
     int zip64ldsk;
-    long long zip64lofst;
+    int64_t zip64lofst;
     int zip74lnum;
 } ATTRIBUTE_PACKED;
 
