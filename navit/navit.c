@@ -161,7 +161,7 @@ struct navit {
                                       following flags:
                                       1: draw operations are blocked
                                       2: draw operations are pending, requiring a redraw once draw operations are
-                    unblocked */
+                                         unblocked */
     int w, h;
     int drag_bitmap;
     int use_mousewheel;
@@ -1630,7 +1630,9 @@ void navit_set_destination(struct navit *this_, struct pcoord *c, const char *de
         this_->destination = *c;
         this_->destination_valid = 1;
 
+        dbg(lvl_info, "Calculating route for destination '%s'.", description);
         dbg(lvl_debug, "c=(%i,%i)", c->x, c->y);
+        dbg(lvl_info, "Calculating route using '%s' profile.", profilename);
         bookmarks_append_destinations(this_->former_destination, destination_file, c, 1, type_former_destination,
                                       description, this_->recentdest_count);
     } else {
@@ -1667,8 +1669,12 @@ void navit_set_destination(struct navit *this_, struct pcoord *c, const char *de
 
     callback_list_call_attr_0(this_->attr_cbl, attr_destination);
 
-    if (this_->route && this_->ready == 3 && !(this_->flags & 4))
+    if (this_->route && this_->ready == 3 && !(this_->flags & 4)) {
         navit_draw(this_);
+    } else {
+        dbg(lvl_error,
+            "FATAL: No vehicle profile available. Please add a (valid) vehicle profile to your configuration.");
+    }  // vehicleprofile
 }
 
 /**
@@ -2113,6 +2119,7 @@ int navit_init(struct navit *this_) {
     this_->w = 0;
     this_->h = 0;
 
+    dbg(lvl_info, "enter navit_init");
     dbg(lvl_info, "enter gui %p graphics %p", this_->gui, this_->gra);
 
     if (!this_->gui && !(this_->flags & 2)) {
@@ -3433,11 +3440,16 @@ void navit_set_position(struct navit *this_, struct pcoord *c) {
 }
 
 static int navit_set_vehicleprofile(struct navit *this_, struct vehicleprofile *vp) {
-    if (this_->vehicleprofile == vp)
+    if (this_->vehicleprofile == vp) {
+        dbg(lvl_debug, "vehicleprofile is the same");
         return 0;
+    }
     this_->vehicleprofile = vp;
-    if (this_->route)
+    dbg(lvl_debug, "vehicleprofile is set");
+    if (this_->route) {
         route_set_profile(this_->route, this_->vehicleprofile);
+        dbg(lvl_debug, "route vehicleprofile is set");
+    }
     return 1;
 }
 
@@ -3449,6 +3461,7 @@ int navit_set_vehicleprofile_name(struct navit *this_, char *name) {
         if (vehicleprofile_get_attr(l->data, attr_name, &attr, NULL)) {
             if (!strcmp(attr.u.str, name)) {
                 navit_set_vehicleprofile(this_, l->data);
+                dbg(lvl_info, "vehicleprofile set to: '%s'", name);
                 return 1;
             }
         }
@@ -3472,14 +3485,21 @@ static void navit_set_vehicle(struct navit *this_, struct navit_vehicle *nv) {
             l = this_->vehicleprofiles;
             if (l) {
                 this_->vehicleprofile = l->data;
-                if (this_->route)
+                dbg(lvl_error, "No vehicle profile enabled! Is it on purpose? Navit can't calculate a route.");
+                dbg(lvl_error, "Please check your navit.xml");
+                dbg(lvl_info, "Vehicleprofile is set to first profile '%s'", name);
+                if (this_->route) {
                     route_set_profile(this_->route, this_->vehicleprofile);
+                    dbg(lvl_debug, "Route vehicleprofile set to first profile '%s'", name);
+                }
             }
-        }
+        }  // car
     } else {
-        if (this_->route)
+        if (this_->route) {
             route_set_profile(this_->route, this_->vehicleprofile);
-    }
+            dbg(lvl_debug, "route vehicleprofile is set to '%s'", name);
+        }  // route
+    }  // vehicleprofile
 }
 
 /**
