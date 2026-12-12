@@ -8,9 +8,9 @@
 # asghar https://launchpad.net/~asghar144
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:26+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Urdu <https://hosted.weblate.org/projects/navit/navit-core/ur/"
@@ -2004,6 +2004,14 @@ msgstr " سمت "
 msgid "Show NMEA Data"
 msgstr "NMEA ڈیٹا دیکھیں"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "موجودہ پروفائل: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "پروفائل کو :%s میں بدلیں"
+
 msgid "car"
 msgstr "کار"
 
@@ -2013,13 +2021,8 @@ msgstr "سائیکل"
 msgid "pedestrian"
 msgstr "پیدل"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "موجودہ پروفائل: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "پروفائل کو :%s میں بدلیں"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "فعال کریں"

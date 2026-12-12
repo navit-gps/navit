@@ -21,9 +21,9 @@
 # talmik https://launchpad.net/~mikatom
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2024-04-13 17:24+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2031,6 +2031,14 @@ msgstr " Azimut "
 msgid "Show NMEA Data"
 msgstr "Ukázat NMEA data"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Aktuální profil: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Změnit profil na: %s"
+
 msgid "car"
 msgstr "auto"
 
@@ -2040,13 +2048,8 @@ msgstr "kolo"
 msgid "pedestrian"
 msgstr "chodec"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Aktuální profil: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Změnit profil na: %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Nastavit jako aktivní"

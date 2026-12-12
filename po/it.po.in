@@ -23,9 +23,9 @@
 # bovirus <roberto.boriotti@canon.it>, 2025.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-04 19:46+0100\n"
 "PO-Revision-Date: 2025-01-20 17:20+0000\n"
 "Last-Translator: bovirus <roberto.boriotti@canon.it>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2030,6 +2030,14 @@ msgstr "Azimuth"
 msgid "Show NMEA Data"
 msgstr "Visualizza dati NMEA"
 
+#, c-format
+msgid "Current profile: %s"
+msgstr "Profilo attuale: %s"
+
+#, c-format
+msgid "Change profile to: %s"
+msgstr "Cambia profilo in: %s"
+
 msgid "car"
 msgstr "automobile"
 
@@ -2039,13 +2047,8 @@ msgstr "bicicletta"
 msgid "pedestrian"
 msgstr "pedone"
 
-#, c-format
-msgid "Current profile: %s"
-msgstr "Profilo attuale: %s"
-
-#, c-format
-msgid "Change profile to: %s"
-msgstr "Cambia profilo in: %s"
+msgid "Voice"
+msgstr ""
 
 msgid "Set as active"
 msgstr "Imposta come attivo"
