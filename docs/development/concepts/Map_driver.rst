@@ -72,7 +72,7 @@ attribute with ->type set to attr_data and ->u.str with content
 end of the list.
 
 map_methods must be filled with a struct described in
-`http://doxygen.navit-project.org/structmap__methods.html <http://doxygen.navit-project.org/structmap_methods.html>`__
+`struct map_methods <https://doxygen.navit-project.org/structmap__methods.html>`__
 
 The calling sequence is as following:
 

@@ -11,9 +11,6 @@ Compiling for the Raspberry Pi
 Compiling for the Pi is (of course) mostly like
 :doc:`Compiling for Linux </development/targets/linux_development>`.
 
-(Thanks to Angelus88, who posted it here:
-`1 <https://forum.navit-project.org/viewtopic.php?f=11&t=405>`__.)
-
 .. _want_the_easy_way:
 
 Want the easy way?

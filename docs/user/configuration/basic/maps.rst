@@ -49,9 +49,10 @@ Navit can display multiple maps simultaneously. You can enable or disable specif
 Getting Maps
 ------------
 
-To get free maps, see `OpenStreetMap <https://www.openstreetmap.org/>`_.
-
-For different map providers, see the `Maps <https://wiki.navit-project.org/index.php/Maps>`_ wiki page.
+Prebuilt Navit maps are available from the `GH Actions Mapserver
+<https://github.com/navit-gps/gh-actions-mapserver/releases/latest>`__.
+The :ref:`OpenStreetMap Quick Start <quick_start>` explains how to add
+one to your mapset.
 
 
 See Also

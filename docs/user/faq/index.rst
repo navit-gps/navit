@@ -33,8 +33,8 @@ You can help to fix that problem:
    -  this reports an OSM way ID, that causes the problem and that you
       can lookup at http://www.openstreetmap.org/browse/way/012345
 
--  ask in the Forum, e.g.
-   `1 <https://forum.navit-project.org/viewtopic.php?f=6&t=446>`__
+-  ask on :ref:`Discord <discord>` or in `GitHub Discussions
+   <https://github.com/navit-gps/navit/discussions>`__
 
 .. _permanently_wrong_announcements:
 
@@ -345,8 +345,8 @@ Compilation
 Build Logs
 ~~~~~~~~~~
 
-`Build logs <http://download.navit-project.org/logs/navit>`__ of
-released and committed revisions are available.
+Build logs for recent commits are available in `GitHub Actions
+<https://github.com/navit-gps/navit/actions>`__.
 
 .. _my_compilation_fails_complaining_about_glglc.h:
 

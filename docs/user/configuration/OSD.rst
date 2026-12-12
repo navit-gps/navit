@@ -488,10 +488,7 @@ as a format string. In this format string:
    corresponding unit.
 -  ``${time}`` is the elapsed time with corresponding units.
 -  ``${acceleration}`` is the instant acceleration of the vehicle (i.e.
-   at that exact time) and corresponding unit. This feature is only
-   available in `SVN versions of
-   Navit <http://download.navit-project.org/navit/>`__ greater or equal
-   to .
+   at that exact time) and corresponding unit.
 
 The ``idle_color`` attribute defines the :ref:`text color <text_color>` in
 idle state. The ``idle_color`` attribute defaults to orange and can be
