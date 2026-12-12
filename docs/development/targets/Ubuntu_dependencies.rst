@@ -39,8 +39,6 @@ Minimum requirements
 -  libpng12-dev
 -  libgtk-3-dev
 -  librsvg2-bin
--  g++ (not really required, but installing it avoids `Navit bug
-   1041 <http://trac.navit-project.org/ticket/1041>`__).
 
 *Note:* Not all these packages are strictly required (for example,
 maptool can be built without installing GTK+), but this is the smallest
@@ -73,8 +71,7 @@ GTK drawing area graphics
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 libimlib2-dev (needed to enable draw_image_warp function which, in turn
-allows to use raster maps as discussed in
-`#1285 <http://trac.navit-project.org/ticket/1285>`__)
+allows the use of raster maps)
 
 
 OpenGL graphics

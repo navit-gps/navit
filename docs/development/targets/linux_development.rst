@@ -8,8 +8,8 @@ Linux development
 Taking care of dependencies
 ===========================
 
-See the `Dependencies <Dependencies>`__ page for a list of software
-packages required to build Navit. To build with `CMake <#CMake>`__ you
+See the :doc:`Dependencies </development/targets/Dependencies>` page for a list of software
+packages required to build Navit. To build with :doc:`CMake </development/guides/CMake>` you
 will need **CMake 3.2** or newer.
 
 .. _getting_navit_from_the_git_repository:
@@ -39,7 +39,7 @@ CMake
 
 CMake builds Navit in a separate directory of your choice - this means
 that the directory in which the Git source was checked out remains
-untouched. See also `CMake <CMake>`__.
+untouched. See also :doc:`CMake </development/guides/CMake>`.
 
 | ``mkdir navit-build``
 | ``cd navit-build``
@@ -112,14 +112,14 @@ autotools).
 Prebuild binaries
 ==================
 
-`Prebuilt binaries <Download_Navit>`__ exist for many distributions.
+`Prebuilt binaries <https://github.com/navit-gps/navit/releases>`__ exist for many distributions.
 
 .. _configuring_the_beast:
 
 Configuring the beast
 =====================
 
-This is `Configuration <Configuration>`__, young padawan. Good luck :)
+This is :doc:`Configuration </user/configuration/basic>`, young padawan. Good luck :)
 
 You can also check a `post describing a Navit configuration on Ubuntu
 Jaunty <http://www.len.ro/2009/07/navit-gps-on-a-acer-aspire-one/>`__.

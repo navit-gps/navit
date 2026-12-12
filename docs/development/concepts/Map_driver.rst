@@ -27,7 +27,7 @@ From the map file to the rendered map on the screen
 Terms
 '''''
 
--  **Elements** are defined in `Item_def.h <Item_def.h>`__. It is
+-  **Elements** are defined in `Item_def.h <https://github.com/navit-gps/navit/blob/trunk/navit/item_def.h>`__. It is
    divided in 3 main categories:
 
    -  Point (e.g. a city center)
@@ -54,7 +54,7 @@ Terms
 The API point of view
 ---------------------
 
-Usually a map driver is a `Plugin <Plugin>`__
+Usually a map driver is a :doc:`Plugin </development/concepts/Plugin>`
 
 .. code:: c
 
@@ -72,7 +72,7 @@ attribute with ->type set to attr_data and ->u.str with content
 end of the list.
 
 map_methods must be filled with a struct described in
-`http://doxygen.navit-project.org/structmap__methods.html <http://doxygen.navit-project.org/structmap_methods.html>`__
+`struct map_methods <https://doxygen.navit-project.org/structmap__methods.html>`__
 
 The calling sequence is as following:
 

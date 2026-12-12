@@ -11,7 +11,7 @@ Including in Navit
 
 Includingn order for the points in the csv file to show up in Navit, the
 map must be added to navit.xml. This can be accomplished by adding the
-following line into the enabled (see `Configuration <Configuration>`__).
+following line into the enabled (see :doc:`Configuration </user/configuration/basic>`).
 
 .. code:: xml
 
@@ -46,15 +46,15 @@ Adding map items by osd commands
 ================================
 
 One can add new items which are saved on exit to a csv map runtime by
-OSD commands. Please see *map_add_curr_pos* command in the `OSD commands
-description <On_Screen_Display#Commands>`__ section for an example.
+OSD commands. Please see *map_add_curr_pos* command in the
+:ref:`OSD commands description <osd_commands>` section for an example.
 
 .. _special_case_igo8_speed_camera_files:
 
 Special Case: IGO8 (speed camera) files
 ---------------------------------------
 
-The `speed_cam <OSD#speed_cam>`__ OSD item can use speed camera data
+The :ref:`speed_cam <osd_speed_cam>` OSD item can use speed camera data
 from IGO8 files, which are a type of csv file.
 
 If your IGO8 file comes from http://speedcamerapoi.com/download.php, the

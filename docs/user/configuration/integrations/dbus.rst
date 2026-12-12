@@ -1474,7 +1474,3 @@ Now add a bookmark and you should see this in dbus-monitor --session:
 .. code:: bash
 
    signal sender=:1.927 -> dest=(null destination) path=/org/navit_project/navit; interface=org.navit_project.navit; member=my_signal
-
-
-`category: navit dbus <category:_navit_dbus>`__ `category:
-Development <category:_Development>`__

@@ -5,19 +5,16 @@ Navit's User Manual
 What is Navit?
 ##############
 
-Navit is a open source (GPL) car navigation system with routing engine.
+Navit is an open source (GPL) navigation system with routing engine. Navit is highly customizable in its map layouts, on-screen display and aspects of the routing engine.
+Its modular design is capable of using vector maps from OpenStreetMap and other  formats for routing and rendering of the displayed map. It is possible to use multiple maps at the same time.
 
-It's modular design is capable of using vector maps of various formats for routing and rendering of the displayed map. It's even possible to use multiple maps at a time.
+The user interface is designed to work well with touch screen displays. Points of Interest from the map or a custom feed can be displayed.
+The current vehicle position is either read from a gps provider like gpsd or geoclue or from NMEA GPS sensors or from recorded tracks.
 
-The user interfaces are designed to work well with touch screen displays. Points of Interest of various formats are displayed on the map.
-
-The current vehicle position is either read from gpsd or directly from NMEA GPS sensors.
-
-The routing engine not only calculates an optimal route to your destination, but also generates directions and even speaks to you.
+The routing engine calculates an optimal route to your destination, it can consider traffic congestion and it generates directions and can emit speech.
 
 Navit currently speaks over 70 languages!
 
-Navit is highly customizable, from map layouts and on-screen display to the details of the routing engine.
 
 Main Features
 -------------

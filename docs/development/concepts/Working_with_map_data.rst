@@ -4,7 +4,7 @@ Working with map data
 =====================
 
 Maps in Navit come in different shapes and are used for various
-purposes. See also `Map driver <Map_driver>`__.
+purposes. See also :doc:`Map driver </development/concepts/Map_driver>`.
 
 .. _types_of_maps:
 

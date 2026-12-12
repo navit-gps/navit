@@ -9,14 +9,9 @@ QA
 | sample
   https://github.com/navit-gps/routing-qa/blob/master/Fremont_drive_bypass.yaml
 
-The output of the test is
-
--  a screenshot
-   https://210-32961764-gh.circle-artifacts.com/0/tmp/circle-artifacts.tPYpN6N/Fremont_drive_bypass.yamlmetric.png
--  a gpx track
-   https://210-32961764-gh.circle-artifacts.com/0/tmp/circle-artifacts.tPYpN6N/Fremont_drive_bypass.yamlmetric.gpx
--  a GeoJSON structure
-   https://210-32961764-gh.circle-artifacts.com/0/tmp/circle-artifacts.tPYpN6N/Fremont_drive_bypass.yamlmetric.geojson
+The output of each test is a screenshot, a GPX track, and a GeoJSON
+structure. The latest published results are available at
+https://navit-gps.github.io/routing-qa/.
 
 .. _relation_to_the_navit_main_github_repo:
 
@@ -37,9 +32,8 @@ Dev's with a fork of Navit on github can fork the routing-QA as well,
 just change a few links in circle.yml to make it fetch code from your
 fork instead of the Navit repo.
 
-Then compare the results of the code in your fork against the results of
-the Navit repo
-https://300-40190699-gh.circle-artifacts.com/0/tmp/circle-artifacts.o5xOHXn/Fremont_drive_bypass.yamlmetric.png
+Then compare the results for your fork against the published results for
+the Navit repo at https://navit-gps.github.io/routing-qa/.
 
 .. _easy_submit_of_a_testcase:
 

@@ -115,7 +115,7 @@ This can be useful to load POIs from a camping guide like Bordatlas or
 ADAC Camping Caravaning Führer. Most of them provide the camping sites
 mentioned in their books via CSV. To use this feature you need to
 compile navit with the parameter *--enable-map-csv*. Have a look at
-`CSV <CSV>`__.
+:doc:`CSV </user/configuration/maps/Csv>`.
 
 But same as above, you can add a custom type to it if you use something
 like item_type="poi_custom1" (on the line where you add the CSV to your

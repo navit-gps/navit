@@ -33,8 +33,8 @@ You can help to fix that problem:
    -  this reports an OSM way ID, that causes the problem and that you
       can lookup at http://www.openstreetmap.org/browse/way/012345
 
--  ask in the Forum, e.g.
-   `1 <https://forum.navit-project.org/viewtopic.php?f=6&t=446>`__
+-  ask on :ref:`Discord <discord>` or in `GitHub Discussions
+   <https://github.com/navit-gps/navit/discussions>`__
 
 .. _permanently_wrong_announcements:
 
@@ -44,10 +44,7 @@ Permanently wrong announcements
 A strange bug, where you get every few seconds the direction to turn,
 even if there is no obvious reason to do so. This can happen, if you
 have (accidentally?) multiple :doc:`binfile <../configuration/maps/binfile>`
-maps enabled.
-
-Tickets `#1039 <http://trac.navit-project.org/ticket/1039>`__,
-`#1046 <http://trac.navit-project.org/ticket/1046>`__
+maps enabled. Multiple maps are fine, but they must not overlap.
 
 .. _address_not_found:
 
@@ -348,8 +345,8 @@ Compilation
 Build Logs
 ~~~~~~~~~~
 
-`Build logs <http://download.navit-project.org/logs/navit>`__ of
-released and committed revisions are available.
+Build logs for recent commits are available in `GitHub Actions
+<https://github.com/navit-gps/navit/actions>`__.
 
 .. _my_compilation_fails_complaining_about_glglc.h:
 

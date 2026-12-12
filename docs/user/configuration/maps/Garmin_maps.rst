@@ -16,8 +16,8 @@ http://mapcenter2.cgpsmapper.com/
 You can build your own from OpenStreetMap (OSM) data, see:
 http://wiki.openstreetmap.org/index.php/Mkgmap However, if you want to
 use OSM data in Navit, it makes more sense to convert to
-`binfile <binfile>`__ format (Navit's own map format), or just download
-a pre-generated binfile map (see `OpenStreetMap <OpenStreetMap>`__).
+:doc:`binfile </user/configuration/maps/binfile>` format (Navit's own map format), or just download
+a pre-generated binfile map (see :doc:`OpenStreetMap </user/configuration/maps/osm>`).
 
 Please give us feedback / bug reports/feature requests/success stories
 about this driver either in navit tracker or
@@ -78,7 +78,7 @@ Configure your map source
 -------------------------
 
 Now add your first garmin map to navit.xml (see
-`Configuration <Configuration>`__)
+:doc:`Configuration </user/configuration/basic>`)
 
 .. code:: xml
 

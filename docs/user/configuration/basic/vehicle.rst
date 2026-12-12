@@ -56,10 +56,10 @@ There is useful `SirfTech utility <http://w5.nuinternet.com/s660100031/SirfTech.
 
 Linux:
 
-* source="file:/dev/rfcomm0"	- BlueTooth GPS
-* source="file:/dev/ttyS0"	- serial GPS connected to the first serial port
+* ``source="file:/dev/rfcomm0"``	- BlueTooth GPS
+* ``source="file:/dev/ttyS0"``	- serial GPS connected to the first serial port
 
-  (you may need to add the correct baudrate eg.: freerunner source="file:/dev/ttySAC1" baudrate="9600")
+  (you may need to add the correct baudrate eg.: freerunner ``source="file:/dev/ttySAC1" baudrate="9600"``)
 * source="gpsd_dbus:"           - via dbus, position reported by gpsd
 
 **Network based:**
@@ -74,7 +74,7 @@ If you want to connect multiple tools to your GPS, you need an multiplexer tool,
 
 **Tricks:**
 
-* source="file:/home/myhome/mynmea.log" : here, navit will replay the nmea logfile (under Windows it is currently not possible in Navit)
+* ``source="file:/home/myhome/mynmea.log"`` : here, navit will replay the nmea logfile (under Windows it is currently not possible in Navit)
 * source="pipe:/usr/bin/gpspipe -r" - any executable that produces NMEA output - gpsbabel, gpspipe, ...
 * source="demo://" : to use the demo vehicle. Set your Position and Destination, and vehicle will follow the calculated route. Useful if you have no nmea data source. A demo vehicle spec could look like this:
 

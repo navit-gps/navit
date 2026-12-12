@@ -344,10 +344,11 @@ Windows Mobile/Windows CE
 
 :doc:`wince_development` may have details that are relevant for compilation on WindowsCE / Windows Mobile.
 
-You can download now `cab or zip file for Windows Mobile and WindowsCE <http://download.navit-project.org/navit/wince/svn/>`_ !
-Highest number is the newest version of NavIt.
+Download the latest `cab or zip file for Windows Mobile and Windows CE
+<https://github.com/navit-gps/navit/releases/latest>`_ from GitHub
+releases. Use the ``navit-wince-*.cab`` or ``navit-wince-*.zip`` asset.
 
-Download it and save on your Storage Card. Install it.
+Save it on your Storage Card and install it.
 
 Now you have NavIt on your PDA or Mobile Phone.
 
@@ -362,8 +363,6 @@ Download latest cegcc release and install it.
 
 In November 2009 versions compiled using arm-cegcc-gcc (both revision 1214 and release 0.59.1) had problems (threw exception_datatype_misalignment and caused access violations).<br />
 Using the variant arm-mingw32ce of CeGCC 0.59.1 it was possible to build a working executable which can be debugged (see :doc:`wince_development`).
-
-Source `cegcc-arm and mingw <http://www.archlinux.de/?page=PackageDetails;package=4837>`_  (TODO dead link)
 
 Current installs in /opt/cegcc.
 Setup a cross-compile environment:

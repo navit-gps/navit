@@ -13,11 +13,8 @@ on the OpenMoko Freerunner can be found on the following website of
 `openmoko <http://www.openmoko.com>`__ and
 `freerunner <http://www.openmoko.com/product.html#>`__.
 
-In general you can download the software according to the instructions
-found in SVN as `opkg
-packages <http://download.navit-project.org/navit/openmoko/svn/>`__. You
-have to add the navit repository (feed), update and install navit with
-opkg.
+The old Navit opkg feed is no longer available. Use the SHR instructions
+below, or build Navit from source.
 
 SHR
 ---

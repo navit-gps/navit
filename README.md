@@ -21,6 +21,12 @@ Points of interest (POIs) in many formats.
 Help and more info can be found in [the docs](https://navit.readthedocs.io/en/latest/). \
 The [Reporting Bugs](https://navit.readthedocs.io/en/latest/user/community/Reporting_Bugs.html) document helps you file issues.
 
+Donate
+======
+
+Financial support is welcome via [Open Collective](https://opencollective.com/navit). \
+See [the donate page](https://navit.readthedocs.io/en/latest/user/community/donate.html) for details.
+
 Maps
 ====
 

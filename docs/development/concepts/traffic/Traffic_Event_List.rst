@@ -4,11 +4,13 @@ Traffic Event List
 ==================
 
 This is a list of events and Supplementary Information items to be used
-in conjunction with the proposed `Traffic Data
-Model <Traffic_Data_Model>`__. They are intended to be capable of
+in conjunction with the proposed :doc:`Traffic Data
+Model </development/concepts/traffic/Traffic_Data_Model>`. They are intended to be capable of
 expressing any TMC event but without the redundancies present in TMC.
 The current list includes only a subset of these, namely those which can
 be meaningfully represented in Navit.
+
+.. _traffic_event_list_events:
 
 Events
 ------

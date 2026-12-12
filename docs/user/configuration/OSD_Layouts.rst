@@ -1071,14 +1071,10 @@ corrected soon.
    <osd enabled="yes" type="button" x="-200" y="-100" align="2"  command="" src="skins/WM_VGA1/bottom-right.png" />
 
 
-To install just add include the xml content into your navit.xml (just
-where all the default/deactivated osd elements are) and fix the paths to
-the pics. On HTC Touch Pro with WM 6.5 the screen resolution with daily
-build 3540, the resolution is 240x320. You have to apply the patch
-mentioned in http://trac.navit-project.org/ticket/554 or can `download a
-svn build
-(2010-09-05) <http://www.thomas0782.de/files/2010-09-05_navit_patched.zip>`__
-with patch included to run Navit with 480x640 pixels.
+To install, include the XML content in your navit.xml (where the
+default/deactivated OSD elements are) and fix the paths to the images.
+This layout targets a 480x640 screen, as used by the HTC Touch Pro
+running Windows Mobile 6.5.
 
 Dirk205's layout for landscape WVGA
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

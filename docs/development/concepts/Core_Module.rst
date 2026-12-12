@@ -5,7 +5,7 @@ Core Module
 
 Navit is made up of several core modules for navigation, routing, maps,
 graphics, GUI, vehicle and more. Many core components are stubs which
-are extended with `plugins <Plugin>`__: the core module provides the
+are extended with :doc:`plugins </development/concepts/Plugin>`: the core module provides the
 functionality that is shared between plugins, and the plugin provides
 the actual implementation. This allows us to support graphics on
 different platforms, different map formats, different vehicles

@@ -12,7 +12,7 @@ The graphic driver tells NavIt how to render the map using a specific
 library. The same graphic driver can be used in several GUIs. For
 example, OpenGL can be used with the GTK and Internal GUIs.
 
-When the `GUI <GUI>`__ handles the user interaction, the graphic driver
+When the :doc:`GUI </development/concepts/GUI_development>` handles the user interaction, the graphic driver
 is called internally by NavIt when necessary.
 
 Here is what you need to write your own graphic driver:

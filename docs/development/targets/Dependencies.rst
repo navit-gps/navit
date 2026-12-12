@@ -9,12 +9,12 @@ missing such as the GUI.
 
 Prerequisites are operating-system dependent:
 
--  `OpenSuse dependencies <OpenSuse_dependencies>`__
--  `Gentoo dependencies <Gentoo_dependencies>`__
--  `Debian dependencies <Debian_dependencies>`__
--  `Ubuntu dependencies <Ubuntu_dependencies>`__
--  `Fedora dependencies <Fedora_dependencies>`__
--  `Windows <Windows>`__
+-  :doc:`OpenSuse dependencies </development/targets/OpenSuse_dependencies>`
+-  :doc:`Gentoo dependencies </development/targets/Gentoo_dependencies>`
+-  :doc:`Debian dependencies </development/targets/Debian_dependencies>`
+-  :doc:`Ubuntu dependencies </development/targets/Ubuntu_dependencies>`
+-  :doc:`Fedora dependencies </development/targets/Fedora_dependencies>`
+-  :doc:`Windows </development/targets/windows_development>`
 
 In general you will need one of ``ksvgtopng``, ``rsvg-convert`` or
 ``Inkscape`` to build pre-scaled icons in the xpm directory - the build

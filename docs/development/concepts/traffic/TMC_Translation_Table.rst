@@ -4,8 +4,8 @@ TMC Translation Table
 =====================
 
 This list shows how to translate TMC event and supplementary information
-codes into codes from the `event list <Traffic_Event_List>`__ for the
-proposed `Traffic Data Model <Traffic_Data_Model>`__.
+codes into codes from the :doc:`event list </development/concepts/traffic/Traffic_Event_List>` for the
+proposed :doc:`Traffic Data Model </development/concepts/traffic/Traffic_Data_Model>`.
 
 Events
 ------
