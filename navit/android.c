@@ -17,7 +17,6 @@
 #include "start_real.h"
 #include "track.h"
 #include "transform.h"
-#include "types.h"
 #include <android/log.h>
 #include <glib.h>
 #include <stdlib.h>

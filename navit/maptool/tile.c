@@ -27,10 +27,10 @@
 #include "geom.h"
 #include "item_type_def.h"
 #include "maptool.h"
-#include "types.h"
 #include <assert.h>
 #include <fcntl.h>
 #include <glib.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

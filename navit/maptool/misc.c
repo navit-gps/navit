@@ -30,10 +30,10 @@
 #include "item_type_def.h"
 #include "map.h"
 #include "maptool.h"
-#include "types.h"
 #include "zipfile.h"
 #include <fcntl.h>
 #include <glib.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

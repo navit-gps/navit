@@ -37,11 +37,11 @@
 #include "map.h"
 #include "navigation.h"
 #include "transform.h"
-#include "types.h"
 #include "util.h"
 #include "xmlconfig.h"
 #include <glib.h>
 #include <glib/gtypes.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

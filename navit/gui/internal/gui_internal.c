@@ -81,12 +81,12 @@
 #include "route.h"
 #include "track.h"
 #include "transform.h"
-#include "types.h"
 #include "util.h"
 #include "vehicle.h"
 #include "vehicleprofile.h"
 #include "window.h"
 #include "xmlconfig.h"
+#include <inttypes.h>
 
 /**
  * Indexes into the config_profiles array.

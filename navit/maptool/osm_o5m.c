@@ -3,7 +3,7 @@
 #include <time.h>
 
 #include "maptool.h"
-#include "types.h"
+#include <inttypes.h>
 
 static int print;
 
