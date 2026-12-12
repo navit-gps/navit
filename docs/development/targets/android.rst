@@ -144,10 +144,16 @@ So far, two issues have been observed with the build:
     set_with_reason(map/garmin "Android detected" FALSE)
 
 
-Testing an alternative build
-============================
+Testing a CI build
+==================
 
-If you want to try an alternative build (e.g. Jan's builds with alternative routing) you can do it by :
- * enable unsigned apk installation ( `example build <http://www.tomsguide.com/faq/id-2326514/download-install-android-apps-unidentified-developer.html>`_ )
- * installing an alternative apk (e.g. `an APK from CircleCI <https://circle-artifacts.com/gh/jandegr/navit/292/artifacts/0/tmp/circle-artifacts.MZk9Slb/navit-96b3160a2e51dffb54e3aa74c17ce3683c52828e-debug.apk>`_)
- * you will probably need an alternative map to match the application requirements (such as `this one <https://circle-artifacts.com/gh/jandegr/navit/265/artifacts/0/tmp/circle-artifacts.WJkkT78/BNLFR.bin>`_)
+To install a build produced by CI:
+
+* enable installation from unknown sources
+  (`example build <http://www.tomsguide.com/faq/id-2326514/download-install-android-apps-unidentified-developer.html>`_)
+* download the ``Store APK`` artifact from the latest successful
+  `Build Navit Binaries
+  <https://github.com/navit-gps/navit/actions/workflows/build.yml>`_ run
+* install a prebuilt map from the `GH Actions Mapserver
+  <https://github.com/navit-gps/gh-actions-mapserver/releases/latest>`_
+  that matches the application requirements
