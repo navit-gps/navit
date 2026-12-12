@@ -179,11 +179,6 @@ main menu, you should see a Navit icon (on the last page). Press this
 icon and a grey screen will appear. Be patient - it may take a few
 seconds. But finally you should see a map. Have fun!
 
-A more recent version (R7045) can be found here
-https://1390-30791823-gh.circle-artifacts.com/2/tmp/circle-artifacts.xgv65b2/navitom.zip
-It does not provide a config for 320x240 screens but it has translations
-and multilingual speech.
-
 See also
 ''''''''
 
