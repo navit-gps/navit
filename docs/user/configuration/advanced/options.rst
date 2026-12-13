@@ -26,39 +26,39 @@ outside Navit first.
 Installing speech engines
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-On Debian and Ubuntu, eSpeak can be installed from the repositories:
+Navit's Qt5 speech backend uses a system eSpeak library when one is
+available. When building Navit, CMake prefers **espeak-ng**, falls back
+to classic **eSpeak**, and otherwise uses the bundled eSpeak engine.
+
+On Debian and Ubuntu, install the development package for the engine you
+want Navit to link against:
 
 .. code-block:: bash
 
-   sudo apt install espeak
+   sudo apt install libespeak-ng-dev
+
+Classic eSpeak is still supported as a fallback:
+
+.. code-block:: bash
+
+   sudo apt install libespeak-dev
+
+For command-line speech (``<speech type="cmdline" ...>``), install the
+runtime package instead:
+
+.. code-block:: bash
+
+   sudo apt install espeak-ng
 
 From espeak 1.45-28 onwards the ``-a`` parameter for volume works. This
 is useful because mbrola voices are generally quieter than the default
 espeak voice. Espeak 1.44 and newer calls mbrola directly, so the
 repository version should be at least 1.44.
 
-Older systems may need a manual build, as was done with Ubuntu Natty:
-
-.. code-block:: bash
-
-   apt-get remove espeak
-   apt-get remove espeak-data
-   apt-get remove libportaudio0
-   apt-get install portaudio19-dev
-   apt-get install libportaudio2
-   apt-get install debhelper
-   unzip espeak-*.zip
-   cd /usr/lib64
-   ln -s libaudio.so.2 libaudio.so
-   cd -
-   cd espeak-*/src/
-   cp portaudio19.h portaudio.h
-   make
-   make install
-   cd -
-
-The latest espeak sources were published at
-`http://espeak.sourceforge.net/ <http://espeak.sourceforge.net/>`__.
+The old manual eSpeak build is obsolete. Use the distribution packages
+or the espeak-ng project at <https://github.com/espeak-ng/espeak-ng>.
+The examples below use the classic ``espeak`` command; if you installed
+espeak-ng, substitute ``espeak-ng``.
 
 Mbrola voices can be installed from the repositories:
 
