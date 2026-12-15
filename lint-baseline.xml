@@ -1,0 +1,839 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.5.3" type="baseline" client="gradle" dependencies="false" name="AGP (9.5.3)" variant="all" version="9.5.3">
+
+    <issue
+        id="WrongCommentType"
+        message="This block comment looks like it was intended to be a javadoc comment"
+        errorLine1="     * @param paint     Paint object used to draw the image"
+        errorLine2="       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="989"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="ScopedStorage"
+        message="WRITE_EXTERNAL_STORAGE is deprecated (and is not granted) when targeting Android 13+. If you need to write to shared storage, use the `MediaStore.createWriteRequest` intent."
+        errorLine1="    &lt;uses-permission android:name=&quot;android.permission.WRITE_EXTERNAL_STORAGE&quot;/>"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/AndroidManifest.xml"
+            line="15"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        errorLine1="            return lhs.mFile.toLowerCase().compareTo(rhs.mFile.toLowerCase());"
+        errorLine2="                             ~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/FileBrowserActivity.java"
+            line="380"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        errorLine1="            return lhs.mFile.toLowerCase().compareTo(rhs.mFile.toLowerCase());"
+        errorLine2="                                                               ~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/FileBrowserActivity.java"
+            line="380"
+            column="64"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
+        errorLine1="        String timestamp = now.year + &quot;-&quot; + String.format(&quot;%02d&quot;, now.month + 1) + &quot;-&quot; + String"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitBackupTask.java"
+            line="55"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
+        errorLine1="        String timestamp = now.year + &quot;-&quot; + String.format(&quot;%02d&quot;, now.month + 1) + &quot;-&quot; + String"
+        errorLine2="                                                                                         ^">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitBackupTask.java"
+            line="55"
+            column="90"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
+        errorLine1="            String info = String.format(&quot;%s: %s\n %dMb / %dMb\n %.1f kb/s %s: %s&quot;,"
+        errorLine2="                          ^">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitMapDownloader.java"
+            line="412"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
+        errorLine1="            return String.format(&quot;unknown (%d)&quot;, code);"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitTraff.java"
+            line="430"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 21): `android.Manifest.permission#ACCESS_BACKGROUND_LOCATION`"
+        errorLine1="                    Manifest.permission.ACCESS_BACKGROUND_LOCATION}, MY_PERMISSIONS_REQ_FINE_LOC);"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/Navit.java"
+            line="258"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="InternalInsetResource"
+        message="Using internal inset dimension resource `status_bar_height` is not supported"
+        errorLine1="        int shid = resources.getIdentifier(&quot;status_bar_height&quot;, &quot;dimen&quot;, &quot;android&quot;);"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="756"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="InternalInsetResource"
+        message="Using internal inset dimension resource `navigation_bar_height` is not supported"
+        errorLine1="        int nhid = resources.getIdentifier(&quot;navigation_bar_height&quot;, &quot;dimen&quot;, &quot;android&quot;);"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="757"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="InternalInsetResource"
+        message="Using internal inset dimension resource `navigation_bar_height_landscape` is not supported"
+        errorLine1="        int nhlid = resources.getIdentifier(&quot;navigation_bar_height_landscape&quot;, &quot;dimen&quot;, &quot;android&quot;);"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="758"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="InternalInsetResource"
+        message="Using internal inset dimension resource `navigation_bar_width` is not supported"
+        errorLine1="        int nwid = resources.getIdentifier(&quot;navigation_bar_width&quot;, &quot;dimen&quot;, &quot;android&quot;);"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="759"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="OldTargetApi"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details."
+        errorLine1="        targetSdk 36"
+        errorLine2="        ~~~~~~~~~~~~">
+        <location
+            file="build.gradle"
+            line="43"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="SuspiciousIndentation"
+        message="The indentation string here is different from on the previous line (`&quot; &quot;` vs `\t`)"
+        errorLine1="     this.mSubMaps = subMaps;"
+        errorLine2="~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitMapDownloader.java"
+            line="468"
+            column="1"/>
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitMapDownloader.java"
+            line="467"
+            column="1"
+            message="Previous line indentation here"/>
+    </issue>
+
+    <issue
+        id="SuspiciousIndentation"
+        message="The indentation string here is different from on the previous line (`&quot; &quot;` vs `\t`)"
+        errorLine1="     this.mSubMaps = subMaps;"
+        errorLine2="~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitMapDownloader.java"
+            line="476"
+            column="1"/>
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitMapDownloader.java"
+            line="475"
+            column="1"
+            message="Previous line indentation here"/>
+    </issue>
+
+    <issue
+        id="UnusedAttribute"
+        message="Attribute `usesCleartextTraffic` is only used in API level 23 and higher (current min is 21)"
+        errorLine1="        android:usesCleartextTraffic=&quot;true&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/AndroidManifest.xml"
+            line="18"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="QueryPermissionsNeeded"
+        message="Consider adding a `&lt;queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details"
+        errorLine1="            intentTargetAppList = this.getContext().getPackageManager().queryIntentActivities(defaultShareIntent, 0);"
+        errorLine2="                                                                        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="217"
+            column="73"/>
+    </issue>
+
+    <issue
+        id="QueryPermissionsNeeded"
+        message="Consider adding a `&lt;queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details"
+        errorLine1="                if (mContextMenuMapViewIntent.resolveActivity(this.getContext().getPackageManager()) != null) {"
+        errorLine2="                                              ~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="280"
+            column="47"/>
+    </issue>
+
+    <issue
+        id="QueryPermissionsNeeded"
+        message="Consider adding a `&lt;queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details"
+        errorLine1="        List&lt;ResolveInfo> receivers07 = pm.queryBroadcastReceivers(outIntent, 0);"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitTraff.java"
+            line="139"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="QueryPermissionsNeeded"
+        message="Consider adding a `&lt;queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details"
+        errorLine1="        List&lt;ResolveInfo> receivers08 = pm.queryBroadcastReceivers(new Intent(ACTION_TRAFF_GET_CAPABILITIES), 0);"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitTraff.java"
+            line="140"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="QueryPermissionsNeeded"
+        message="Consider adding a `&lt;queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details"
+        errorLine1="        List&lt;ResolveInfo> receivers = pm.queryBroadcastReceivers(new Intent(ACTION_TRAFF_GET_CAPABILITIES), 0);"
+        errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitTraff.java"
+            line="179"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="QueryPermissionsNeeded"
+        message="Consider adding a `&lt;queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details"
+        errorLine1="        List&lt;ResolveInfo> receivers = pm.queryBroadcastReceivers(outIntent, 0);"
+        errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitTraff.java"
+            line="405"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`)."
+        errorLine1="        int id = NavitAppConfig.sResources.getIdentifier(resname, &quot;raw&quot;, this.getPackageName());"
+        errorLine2="                                           ~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/Navit.java"
+            line="148"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`)."
+        errorLine1="        int shid = resources.getIdentifier(&quot;status_bar_height&quot;, &quot;dimen&quot;, &quot;android&quot;);"
+        errorLine2="                             ~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="756"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`)."
+        errorLine1="        int nhid = resources.getIdentifier(&quot;navigation_bar_height&quot;, &quot;dimen&quot;, &quot;android&quot;);"
+        errorLine2="                             ~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="757"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`)."
+        errorLine1="        int nhlid = resources.getIdentifier(&quot;navigation_bar_height_landscape&quot;, &quot;dimen&quot;, &quot;android&quot;);"
+        errorLine2="                              ~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="758"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`)."
+        errorLine1="        int nwid = resources.getIdentifier(&quot;navigation_bar_width&quot;, &quot;dimen&quot;, &quot;android&quot;);"
+        errorLine2="                             ~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="759"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(21)` instead of `@TargetApi` to propagate the requirement to callers of `onApplyWindowInsets`"
+        errorLine1="        @TargetApi(21)"
+        errorLine2="        ~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="178"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="DataExtractionRules"
+        message="The attribute `android:fullBackupContent` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher."
+        errorLine1="        android:fullBackupContent=&quot;@xml/navit_backup_rules&quot;"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/AndroidManifest.xml"
+            line="20"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="WakelockTimeout"
+        message="Provide a timeout when requesting a wakelock with `PowerManager.Wakelock.acquire(long timeout)`. This will ensure the OS will cleanup any wakelocks that last longer than you intend, and will save your user&apos;s battery."
+        errorLine1="        mWakeLock.acquire();"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/Navit.java"
+            line="823"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 21"
+        errorLine1="        if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.HONEYCOMB) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/Navit.java"
+            line="381"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 21"
+        errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/Navit.java"
+            line="388"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 21"
+        errorLine1="            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/Navit.java"
+            line="389"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 21"
+        errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/Navit.java"
+            line="808"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 21"
+        errorLine1="        @TargetApi(21)"
+        errorLine2="        ~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="178"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 21"
+        errorLine1="        mTinting = Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT;"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="619"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 21"
+        errorLine1="                if (Build.VERSION.SDK_INT == Build.VERSION_CODES.KITKAT) {"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="722"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 19"
+        errorLine1="    @RequiresApi(api = Build.VERSION_CODES.KITKAT)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="731"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 21"
+        errorLine1="        if (Build.VERSION.SDK_INT &lt;= 10) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="798"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `Build.VERSION.SDK_INT &lt;= 13` is never true here"
+        errorLine1="            if (Build.VERSION.SDK_INT &lt;= 13) {"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="801"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 21"
+        errorLine1="        if (!sInMap &amp;&amp; !mView.isDrag() &amp;&amp; Build.VERSION.SDK_INT == Build.VERSION_CODES.KITKAT) {"
+        errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="1068"
+            column="43"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 21"
+        errorLine1="        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.KITKAT) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="1073"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="This folder configuration (`v21`) is unnecessary; `minSdkVersion` is 21. Merge all the resources in this folder into `values-night`.">
+        <location
+            file="navit/android/res/values-night-v21"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="This folder configuration (`v19`) is unnecessary; `minSdkVersion` is 21. Merge all the resources in this folder into `values`.">
+        <location
+            file="navit/android/res/values-v19"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="This folder configuration (`v21`) is unnecessary; `minSdkVersion` is 21. Merge all the resources in this folder into `values`.">
+        <location
+            file="navit/android/res/values-v21"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="This field leaks a context object"
+        errorLine1="    private final Navit mActivity;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitBackupTask.java"
+            line="19"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="This field leaks a context object"
+        errorLine1="    private final Navit mActivity;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitRestoreTask.java"
+            line="24"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        errorLine1="    &lt;LinearLayout"
+        errorLine2="     ~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/layout/ua_com_vassiliev_filebrowser_layout.xml"
+            line="20"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="InefficientWeight"
+        message="Use a `layout_width` of `0dp` instead of `fill_parent` for better performance"
+        errorLine1="                android:layout_width=&quot;fill_parent&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/layout/ua_com_vassiliev_filebrowser_layout.xml"
+            line="39"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="InefficientWeight"
+        message="Use a `layout_width` of `0dp` instead of `fill_parent` for better performance"
+        errorLine1="                android:layout_width=&quot;fill_parent&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/layout/ua_com_vassiliev_filebrowser_layout.xml"
+            line="60"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="InefficientWeight"
+        message="Use a `layout_height` of `0dp` instead of `fill_parent` for better performance"
+        errorLine1="        android:layout_height=&quot;fill_parent&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/layout/ua_com_vassiliev_filebrowser_layout.xml"
+            line="80"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="NestedWeights"
+        message="Nested weights are bad for performance"
+        errorLine1="                android:layout_weight=&quot;1&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/layout/ua_com_vassiliev_filebrowser_layout.xml"
+            line="43"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="NestedWeights"
+        message="Nested weights are bad for performance"
+        errorLine1="                android:layout_weight=&quot;1&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/layout/ua_com_vassiliev_filebrowser_layout.xml"
+            line="65"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UsableSpace"
+        message="Consider also using `StorageManager#getAllocatableBytes` and `allocateBytes` which will consider clearable cached data"
+        errorLine1="        return file.getUsableSpace();"
+        errorLine2="                    ~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitUtils.java"
+            line="14"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="TypographyOther"
+        message="Replace (c) with copyright symbol © (&amp;#169;) ?"
+        errorLine1="    &lt;string name=&quot;initial_info_box_message&quot;>Thank you for installing Navit!\n\nTo start, select \&quot;Download maps\&quot; from the menu to download a map. Note: The map filesize may be large (&amp;gt;50MB) - a wifi connection is recommended.\n\nMapdata: (c) OpenStreetMap contributors\n\nEnjoy Navit!&lt;/string>"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/values/strings.xml"
+            line="14"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="TypographyOther"
+        message="Replace (c) with copyright symbol © (&amp;#169;) ?"
+        errorLine1="    &lt;string name=&quot;initial_info_box_message&quot;>Grazie per aver installato Navit!\n\nPer iniziare, seleziona dal menu \&quot;Download mappe\&quot; per scaricare una mappa. Nota: la dimensione del file della mappa potrebbe essere grande (&amp;gt;50 MB): ti consigliamo di usare una connessione Wi-Fi.\n\nDati cartografici: (c) contributori OpenStreetMap\n\nDivertiti con Navit!&lt;/string>"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/values-it/strings.xml"
+            line="32"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="TypographyOther"
+        message="Replace (c) with copyright symbol © (&amp;#169;) ?"
+        errorLine1="    &lt;string name=&quot;initial_info_box_message&quot;>Täname, et paigaldasid Naviti!\n\nAlustuseks vali menüüst „Laadi kaardid alla“, et kaart alla laadida. Märkus: kaardifailid võivad olla suured (&amp;gt;50 MB) – soovitame kasutada WiFi-ühendust.\n\nKaardiandmed: (c) OpenStreetMapi kaastöötajad\n\nHead Naviti kasutamist!&lt;/string>"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/values-et/strings.xml"
+            line="46"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="TypographyOther"
+        message="Replace (c) with copyright symbol © (&amp;#169;) ?"
+        errorLine1="    &lt;string name=&quot;initial_info_box_message&quot;>Danke für das Installieren von Navit!\n\nWählen Sie \&quot;Karte herunterladen\&quot; aus dem Menü um zu beginnen. Die Karten können sehr groß sein (&amp;gt;50MB) - eine Verbindung über WLAN wird empfohlen.\n\nKartendaten: (c) Beitragende zum OpenStreetMap Projekt\n\nViel Spaß mit Navit!&lt;/string>"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/values-de/strings.xml"
+            line="53"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="TypographyOther"
+        message="Replace (c) with copyright symbol © (&amp;#169;) ?"
+        errorLine1="    &lt;string name=&quot;initial_info_box_message&quot;>கடற்படை நிறுவியதற்கு நன்றி!\n\n தொடங்க, வரைபடத்தைப் பதிவிறக்க மெனுவிலிருந்து \&quot;வரைபடங்களைப் பதிவிறக்கு\&quot; என்பதைத் தேர்ந்தெடுக்கவும். குறிப்பு: வரைபட கோப்பு அளவு பெரியதாக இருக்கலாம் (&amp;gt; 50MB) - வைஃபை இணைப்பு பரிந்துரைக்கப்படுகிறது.\n\n MAPDATA: (c) OpenStreetMap பங்களிப்பாளர்கள்\n\n கடற்படை அனுபவிக்கவும்!&lt;/string>"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/values-ta/strings.xml"
+            line="186"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="MonochromeLauncherIcon"
+        message="The application adaptive icon is missing a monochrome tag"
+        errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
+        errorLine2="^">
+        <location
+            file="navit/android/res/mipmap-anydpi-v26/ic_launcher.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="IconDuplicates"
+        message="The following unrelated icon files have identical contents: icon.png, ic_launcher.png">
+        <location
+            file="navit/android/res/mipmap-hdpi/ic_launcher.png"/>
+        <location
+            file="navit/android/res/drawable-hdpi/icon.png"/>
+    </issue>
+
+    <issue
+        id="IconDuplicates"
+        message="The following unrelated icon files have identical contents: icon.png, ic_launcher.png">
+        <location
+            file="navit/android/res/mipmap-ldpi/ic_launcher.png"/>
+        <location
+            file="navit/android/res/drawable-ldpi/icon.png"/>
+    </issue>
+
+    <issue
+        id="IconDuplicates"
+        message="The following unrelated icon files have identical contents: icon.png, ic_launcher.png">
+        <location
+            file="navit/android/res/mipmap-mdpi/ic_launcher.png"/>
+        <location
+            file="navit/android/res/drawable-mdpi/icon.png"/>
+    </issue>
+
+    <issue
+        id="IconDuplicates"
+        message="The following unrelated icon files have identical contents: icon.png, ic_launcher.png">
+        <location
+            file="navit/android/res/mipmap-xhdpi/ic_launcher.png"/>
+        <location
+            file="navit/android/res/drawable-xhdpi/icon.png"/>
+    </issue>
+
+    <issue
+        id="IconDuplicates"
+        message="The following unrelated icon files have identical contents: icon.png, ic_launcher.png">
+        <location
+            file="navit/android/res/mipmap-xxhdpi/ic_launcher.png"/>
+        <location
+            file="navit/android/res/drawable-xxhdpi/icon.png"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="        .setText(&quot;Select\n[&quot; + formattedSpaceString + &quot;]&quot;);"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/FileBrowserActivity.java"
+            line="205"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="        .setText(&quot;Current directory: &quot; + curDirString);"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/FileBrowserActivity.java"
+            line="208"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="        .setText(&quot;Current directory: &quot; + curDirString);"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/FileBrowserActivity.java"
+            line="208"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="        backButton.setText(&quot;Back&quot;);"
+        errorLine2="                           ~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitDownloadSelectMapActivity.java"
+            line="246"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="            downloadAllButton.setText(&quot;Download all&quot;);"
+        errorLine2="                                      ~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitDownloadSelectMapActivity.java"
+            line="254"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Up&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;Up&quot; />"
+        errorLine2="                ~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/layout/ua_com_vassiliev_filebrowser_layout.xml"
+            line="46"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Select&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;Select&quot; />"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/layout/ua_com_vassiliev_filebrowser_layout.xml"
+            line="67"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Current folder: \n/THis/is/a/long/path/to/test/if/this/will/span/multiple/lines&quot;, should use `@string` resource"
+        errorLine1="        android:text=&quot;Current folder: \n/THis/is/a/long/path/to/test/if/this/will/span/multiple/lines&quot; />"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/layout/ua_com_vassiliev_filebrowser_layout.xml"
+            line="75"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="RtlHardcoded"
+        message="Use &quot;`Gravity.START`&quot; instead of &quot;`Gravity.LEFT`&quot; to ensure correct behavior in right-to-left locales"
+        errorLine1="                        LayoutParams.MATCH_PARENT, Gravity.BOTTOM | Gravity.LEFT);"
+        errorLine2="                                                                            ~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="682"
+            column="77"/>
+    </issue>
+
+    <issue
+        id="RtlHardcoded"
+        message="Use &quot;`Gravity.END`&quot; instead of &quot;`Gravity.RIGHT`&quot; to ensure correct behavior in right-to-left locales"
+        errorLine1="                        LayoutParams.MATCH_PARENT, Gravity.BOTTOM | Gravity.RIGHT);"
+        errorLine2="                                                                            ~~~~~">
+        <location
+            file="navit/android/src/org/navitproject/navit/NavitGraphics.java"
+            line="686"
+            column="77"/>
+    </issue>
+
+    <issue
+        id="RtlHardcoded"
+        message="Consider replacing `android:drawableLeft` with `android:drawableStart=&quot;@drawable/dir_up&quot;` to better support right-to-left layouts"
+        errorLine1="                android:drawableLeft=&quot;@drawable/dir_up&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="navit/android/res/layout/ua_com_vassiliev_filebrowser_layout.xml"
+            line="45"
+            column="17"/>
+    </issue>
+
+</issues>
