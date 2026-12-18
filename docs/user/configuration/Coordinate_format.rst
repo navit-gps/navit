@@ -154,6 +154,22 @@ metres, as given on maps. Example (Frankfurt am Main, zone 32N):
 For the southern hemisphere use ``s``; the northing is then entered in
 the usual way and Navit applies the required sign internally.
 
+The ``utm`` specifier and the hemisphere letter are not case sensitive,
+so ``UTM32N`` and ``utm32n`` are equivalent.
+
+The ``n``/``s`` hemisphere letter can be replaced by a UTM latitude band
+letter (``C``-``X``), e.g. ``utm32U``; Navit derives the hemisphere from
+the band. ``n`` and ``s`` are always interpreted as the hemisphere, never
+as the band letters of the same name.
+
+A UTM reference (UTMREF) can be given instead of a zone and hemisphere,
+using the format::
+
+    utmref<zone><band><x><y>: <easting> <northing>
+
+For example ``utmref32UPU: 74499 28063``. As with ``utm``, the specifier
+and the letters are not case sensitive.
+
 .. _development_notes:
 
 Development notes
