@@ -787,7 +787,7 @@ void itembin_nicer_slicer(struct tile_info *info, struct item_bin *ib, FILE *ref
     char tilecode[22];
     char tileend[22];
     struct slicerpolygon sp;
-    long long *id;
+    osmid *id;
     int is_relation = 0;
 
     /* for now only slice polygons and things > min. */

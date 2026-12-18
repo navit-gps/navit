@@ -81,12 +81,12 @@
 #include "route.h"
 #include "track.h"
 #include "transform.h"
-#include "types.h"
 #include "util.h"
 #include "vehicle.h"
 #include "vehicleprofile.h"
 #include "window.h"
 #include "xmlconfig.h"
+#include <inttypes.h>
 
 /**
  * Indexes into the config_profiles array.
@@ -753,13 +753,13 @@ static void gui_internal_cmd_view_attribute_details(struct gui_priv *this, struc
             url = NULL;
             switch (attr.type) {
             case attr_osm_nodeid:
-                url = g_strdup_printf("http://www.openstreetmap.org/browse/node/%" PRId64 "\n", *attr.u.num64);
+                url = g_strdup_printf("http://www.openstreetmap.org/browse/node/%" PRIu64 "\n", *attr.u.num64);
                 break;
             case attr_osm_wayid:
-                url = g_strdup_printf("http://www.openstreetmap.org/browse/way/%" PRId64 "\n", *attr.u.num64);
+                url = g_strdup_printf("http://www.openstreetmap.org/browse/way/%" PRIu64 "\n", *attr.u.num64);
                 break;
             case attr_osm_relationid:
-                url = g_strdup_printf("http://www.openstreetmap.org/browse/relation/%" PRId64 "\n", *attr.u.num64);
+                url = g_strdup_printf("http://www.openstreetmap.org/browse/relation/%" PRIu64 "\n", *attr.u.num64);
                 break;
             default:
                 break;

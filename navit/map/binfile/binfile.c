@@ -32,9 +32,9 @@
 #include "plugin.h"
 #include "projection.h"
 #include "transform.h"
-#include "types.h"
 #include "zipfile.h"
 #include <glib.h>
+#include <inttypes.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -250,7 +250,7 @@ static int binfile_cd_extra(struct zip_cd *cd) {
 
 static struct zip_cd *binfile_read_cd(struct map_priv *m, int offset, int len) {
     struct zip_cd *cd;
-    long long cdoffset = m->eoc64 ? m->eoc64->zip64eofst : m->eoc->zipeofst;
+    int64_t cdoffset = m->eoc64 ? (int64_t)m->eoc64->zip64eofst : m->eoc->zipeofst;
     if (len == -1) {
         cd = (struct zip_cd *)file_data_read(m->fi, cdoffset + offset, sizeof(*cd));
         cd_to_cpu(cd);
@@ -294,7 +294,7 @@ static struct zip_cd_ext *binfile_cd_ext(struct zip_cd *cd) {
  * @return Offset of local file header in zip file.
  * Will use ZIP64 data if present.
  */
-static long long binfile_cd_offset(struct zip_cd *cd) {
+static int64_t binfile_cd_offset(struct zip_cd *cd) {
     struct zip_cd_ext *ext = binfile_cd_ext(cd);
     if (ext)
         return ext->zipofst;
@@ -302,7 +302,7 @@ static long long binfile_cd_offset(struct zip_cd *cd) {
         return cd->zipofst;
 }
 
-static struct zip_lfh *binfile_read_lfh(struct file *fi, long long offset) {
+static struct zip_lfh *binfile_read_lfh(struct file *fi, int64_t offset) {
     struct zip_lfh *lfh;
 
     lfh = (struct zip_lfh *)(file_data_read(fi, offset, sizeof(struct zip_lfh)));
@@ -316,7 +316,7 @@ static struct zip_lfh *binfile_read_lfh(struct file *fi, long long offset) {
     return lfh;
 }
 
-static unsigned char *binfile_read_content(struct map_priv *m, struct file *fi, long long offset, struct zip_lfh *lfh) {
+static unsigned char *binfile_read_content(struct map_priv *m, struct file *fi, int64_t offset, struct zip_lfh *lfh) {
     offset += sizeof(struct zip_lfh) + lfh->zipfnln + lfh->zipxtraln;
     return file_data_read_method(fi, offset, lfh->zipsize, lfh->zipuncmp, lfh->zipmthd);
 }
@@ -325,7 +325,7 @@ static int binfile_search_cd(struct map_priv *m, int offset, char *name, int par
     int size = 4096;
     int end = m->eoc64 ? m->eoc64->zip64ecsz : m->eoc->zipecsz;
     int len = strlen(name);
-    long long cdoffset = m->eoc64 ? m->eoc64->zip64eofst : m->eoc->zipeofst;
+    int64_t cdoffset = m->eoc64 ? (int64_t)m->eoc64->zip64eofst : m->eoc->zipeofst;
     struct zip_cd *cd;
 #if 0
     dbg(lvl_debug,"end=%d",end);
@@ -755,7 +755,7 @@ static int zipfile_to_tile(struct map_priv *m, struct zip_cd *cd, struct tile *t
     char *zipfn;
     struct file *fi;
     dbg(lvl_debug, "enter %p %p %p", m, cd, t);
-    dbg(lvl_debug, "cd->zipofst=0x%" PRIx64 "", binfile_cd_offset(cd));
+    dbg(lvl_debug, "cd->zipofst=0x%" PRIx64 "", (uint64_t)binfile_cd_offset(cd));
     t->start = NULL;
     t->mode = 1;
     if (m->fis)
@@ -802,7 +802,7 @@ static void push_zipfile_tile_do(struct map_rect_priv *mr, struct zip_cd *cd, in
 static int push_zipfile_tile(struct map_rect_priv *mr, int zipfile, int offset, int length, int async) {
     struct map_priv *m = mr->m;
     struct file *f = m->fi;
-    long long cdoffset = m->eoc64 ? m->eoc64->zip64eofst : m->eoc->zipeofst;
+    int64_t cdoffset = m->eoc64 ? (int64_t)m->eoc64->zip64eofst : m->eoc->zipeofst;
     struct zip_cd *cd = (struct zip_cd *)(file_data_read(f, cdoffset + zipfile * m->cde_size, m->cde_size));
     dbg(lvl_debug, "read from %" PRId64 " %d bytes", cdoffset + zipfile * m->cde_size, m->cde_size);
     if (!cd)

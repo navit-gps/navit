@@ -151,7 +151,7 @@ static void process_user(OSMPBF__PrimitiveBlock *primitive_block, int user_sid, 
     }
 }
 
-static void process_timestamp(long long timestamp) {
+static void process_timestamp(int64_t timestamp) {
     time_t ts;
     struct tm *tm;
     char tsbuff[1024];
@@ -173,7 +173,8 @@ static void process_tag(OSMPBF__PrimitiveBlock *primitive_block, int key, int va
 
 static void process_dense(OSMPBF__PrimitiveBlock *primitive_block, OSMPBF__DenseNodes *dense, struct maptool_osm *osm) {
     int i, j = 0, has_tags;
-    long long id = 0, lat = 0, lon = 0, changeset = 0, timestamp = 0;
+    osmid id = 0;
+    int64_t lat = 0, lon = 0, changeset = 0, timestamp = 0;
     int user_sid = 0, uid = 0;
 
     if (!dense)
@@ -210,7 +211,7 @@ static void process_info(OSMPBF__PrimitiveBlock *primitive_block, OSMPBF__Info *
 
 static void process_way(OSMPBF__PrimitiveBlock *primitive_block, OSMPBF__Way *way, struct maptool_osm *osm) {
     int i;
-    long long ref = 0;
+    osmid ref = 0;
 
     osm_add_way(way->id);
     for (i = 0; i < way->n_refs; i++) {
@@ -225,7 +226,7 @@ static void process_way(OSMPBF__PrimitiveBlock *primitive_block, OSMPBF__Way *wa
 static void process_relation(OSMPBF__PrimitiveBlock *primitive_block, OSMPBF__Relation *relation,
                              struct maptool_osm *osm) {
     int i;
-    long long ref = 0;
+    osmid ref = 0;
     char rolebuff[1024];
 
     osm_add_relation(relation->id);

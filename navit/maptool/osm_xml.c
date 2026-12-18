@@ -21,9 +21,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#ifdef _MSC_VER
-#    define atoll _atoi64
-#endif
 
 int osm_xml_get_attribute(char *xml, char *attribute, char *buffer, int buffer_size) {
     int len = strlen(attribute);
@@ -107,7 +104,7 @@ static int parse_node(char *p) {
         return 0;
     if (!osm_xml_get_attribute(p, "lon", lon_buffer, BUFFER_SIZE))
         return 0;
-    osm_add_node(atoll(id_buffer), atof(lat_buffer), atof(lon_buffer));
+    osm_add_node(g_ascii_strtoull(id_buffer, NULL, 10), atof(lat_buffer), atof(lon_buffer));
     return 1;
 }
 
@@ -115,7 +112,7 @@ static int parse_way(char *p) {
     char id_buffer[BUFFER_SIZE];
     if (!osm_xml_get_attribute(p, "id", id_buffer, BUFFER_SIZE))
         return 0;
-    osm_add_way(atoll(id_buffer));
+    osm_add_way(g_ascii_strtoull(id_buffer, NULL, 10));
     return 1;
 }
 
@@ -123,7 +120,7 @@ static int parse_relation(char *p) {
     char id_buffer[BUFFER_SIZE];
     if (!osm_xml_get_attribute(p, "id", id_buffer, BUFFER_SIZE))
         return 0;
-    osm_add_relation(atoll(id_buffer));
+    osm_add_relation(g_ascii_strtoull(id_buffer, NULL, 10));
     return 1;
 }
 
@@ -148,7 +145,7 @@ static int parse_member(char *p) {
         fprintf(stderr, "Unknown type '%s'\n", type_buffer);
         return 0;
     }
-    osm_add_member(type, atoll(ref_buffer), role_buffer);
+    osm_add_member(type, g_ascii_strtoull(ref_buffer, NULL, 10), role_buffer);
 
     return 1;
 }
@@ -157,7 +154,7 @@ static int parse_nd(char *p) {
     char ref_buffer[BUFFER_SIZE];
     if (!osm_xml_get_attribute(p, "ref", ref_buffer, BUFFER_SIZE))
         return 0;
-    osm_add_nd(atoll(ref_buffer));
+    osm_add_nd(g_ascii_strtoull(ref_buffer, NULL, 10));
     return 1;
 }
 

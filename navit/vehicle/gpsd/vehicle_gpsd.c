@@ -25,11 +25,11 @@
 #include "event.h"
 #include "item.h"
 #include "plugin.h"
-#include "types.h"
 #include "vehicle.h"
 #include <config.h>
 #include <glib.h>
 #include <gps.h>
+#include <inttypes.h>
 #include <math.h>
 #include <string.h>
 #ifdef HAVE_GPSBT
@@ -112,7 +112,7 @@ vehicle_gpsd_callback(struct gps_data_t *data, const char *buf, size_t len, int 
         }
     }
 
-    dbg(lvl_debug, "data->set=%" PRIx64 "", (unsigned long long)data->set);
+    dbg(lvl_debug, "data->set=%" PRIx64 "", (uint64_t)data->set);
     if (data->set & SPEED_SET) {
         priv->speed = data->fix.speed * MPS_TO_KPH;
         if (!isnan(data->fix.speed))
