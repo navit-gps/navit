@@ -168,7 +168,7 @@ struct zip64_eoc {
 struct zip64_eocl {
     int zip64lsig;
     int zip64ldsk;
-    int64_t zip64lofst;
+    uint64_t zip64lofst;
     int zip74lnum;
 } ATTRIBUTE_PACKED;
 
