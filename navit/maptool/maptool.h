@@ -216,7 +216,7 @@ void item_bin_add_attr_int(struct item_bin *ib, enum attr_type type, int val);
 void *item_bin_get_attr(struct item_bin *ib, enum attr_type type, void *last);
 struct attr_bin *item_bin_get_attr_bin(struct item_bin *ib, enum attr_type type, void *last);
 struct attr_bin *item_bin_get_attr_bin_last(struct item_bin *ib);
-void item_bin_add_attr_longlong(struct item_bin *ib, enum attr_type type, int64_t val);
+void item_bin_add_attr_longlong(struct item_bin *ib, enum attr_type type, uint64_t val);
 void item_bin_add_attr_string(struct item_bin *ib, enum attr_type type, char *str);
 void item_bin_add_hole(struct item_bin *ib, struct coord *coord, int ccount);
 void item_bin_add_attr_range(struct item_bin *ib, enum attr_type type, short min, short max);

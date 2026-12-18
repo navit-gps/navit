@@ -40,7 +40,7 @@ static char *osm_tag_name(struct item_bin *ib) {
 #endif
 
 osmid boundary_relid(struct boundary *b) {
-    long long *id;
+    osmid *id;
     if (!b)
         return 0;
     if (!b->ib)

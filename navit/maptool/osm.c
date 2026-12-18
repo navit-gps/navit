@@ -1001,7 +1001,7 @@ static void attr_strings_save(enum attr_strings_type id, char *str) {
 }
 
 static osmid item_bin_get_nodeid_from_attr(struct item_bin *ib, enum attr_type attr_type) {
-    uint64_t *ret = item_bin_get_attr(ib, attr_type, NULL);
+    osmid *ret = item_bin_get_attr(ib, attr_type, NULL);
     if (ret)
         return *ret;
     return 0;
@@ -1012,14 +1012,14 @@ osmid item_bin_get_nodeid(struct item_bin *ib) {
 }
 
 osmid item_bin_get_wayid(struct item_bin *ib) {
-    uint64_t *ret = item_bin_get_attr(ib, attr_osm_wayid, NULL);
+    osmid *ret = item_bin_get_attr(ib, attr_osm_wayid, NULL);
     if (ret)
         return *ret;
     return 0;
 }
 
 osmid item_bin_get_relationid(struct item_bin *ib) {
-    uint64_t *ret = item_bin_get_attr(ib, attr_osm_relationid, NULL);
+    osmid *ret = item_bin_get_attr(ib, attr_osm_relationid, NULL);
     if (ret)
         return *ret;
     return 0;
@@ -2126,8 +2126,8 @@ static GList *osm_process_town_by_is_in(struct item_bin *ib) {
  * @returns nothing
  */
 static void osm_process_town_by_boundary_update_attrs(struct item_bin *town, struct town_country *tc, GList *matches) {
-    long long *nodeid;
-    long long node_id = 0;
+    osmid *nodeid;
+    osmid node_id = 0;
     int max_possible_adm_level = -1;
     int max_adm_level = 0;
     GList *l;
@@ -2248,7 +2248,7 @@ static void osm_town_relations_to_poly(GList *boundaries, FILE *towns_poly) {
                         item_bin_add_attr_string(ib, attr_label, a);
                     a = osm_tag_value(b->ib, "osm_relationid");
                     if (a)
-                        item_bin_add_attr_longlong(ib, attr_osm_relationid, atol(a));
+                        item_bin_add_attr_longlong(ib, attr_osm_relationid, g_ascii_strtoull(a, NULL, 10));
                     item_bin_write(ib, towns_poly);
                 }
                 s = g_list_next(s);
@@ -2311,7 +2311,7 @@ void osm_process_towns(FILE *in, FILE *boundaries, FILE *ways, char *suffix) {
         while (l) {
             struct town_country *tc = l->data;
             char *is_in;
-            long long *nodeid;
+            osmid *nodeid;
             char *town_name = NULL;
             int i;
 
