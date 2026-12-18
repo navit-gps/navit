@@ -34,6 +34,8 @@ class NavitSpeech2 implements TextToSpeech.OnInitListener, NavitActivityResult {
     private static final int MY_DATA_CHECK_CODE = 1;
     private static final String TAG = "NavitSpeech2";
     private TextToSpeech mTts;
+    private boolean mTtsInitialized;
+    private String mPendingUtterance;
 
 
     NavitSpeech2(Navit navit) {
@@ -47,13 +49,22 @@ class NavitSpeech2 implements TextToSpeech.OnInitListener, NavitActivityResult {
             Log.d(TAG, "ACTION_CHECK_TTS_DATA available");
             navit.startActivityForResult(checkIntent, MY_DATA_CHECK_CODE);
         } else {
-            Log.e(TAG, "ACTION_CHECK_TTS_DATA not available, assume tts is working");
+            Log.d(TAG, "ACTION_CHECK_TTS_DATA not available, initializing TTS directly");
             mTts = new TextToSpeech(navit.getApplication(), this);
         }
     }
 
     public void onInit(int status) {
         Log.d(TAG, "Status " + status);
+        if (status == TextToSpeech.SUCCESS) {
+            mTtsInitialized = true;
+            if (mPendingUtterance != null) {
+                mTts.speak(mPendingUtterance, TextToSpeech.QUEUE_FLUSH, null);
+                mPendingUtterance = null;
+            }
+        } else {
+            Log.e(TAG, "TextToSpeech initialization failed");
+        }
     }
 
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -84,8 +95,10 @@ class NavitSpeech2 implements TextToSpeech.OnInitListener, NavitActivityResult {
     }
 
     public void say(String what) {
-        if (mTts != null) {
+        if (mTts != null && mTtsInitialized) {
             mTts.speak(what, TextToSpeech.QUEUE_FLUSH, null);
+        } else {
+            mPendingUtterance = what;
         }
     }
 }
