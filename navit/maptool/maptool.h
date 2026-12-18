@@ -34,10 +34,17 @@
 
 #define BUFFER_SIZE 1280
 
+/**
+ * Data type for the ID of an OSM element (node/way/relation).
+ * Must be at least 64 bit wide because IDs will soon exceed 32 bit.
+ */
+typedef uint64_t osmid;
+#define OSMID_FMT "%" PRIu64
+
 #define debug_tile(x) 0
 #define debug_itembin(x) 0
 
-#define RELATION_MEMBER_PRINT_FORMAT "%d:%" PRId64 ":%s"
+#define RELATION_MEMBER_PRINT_FORMAT "%d:" OSMID_FMT ":%s"
 
 struct tile_data {
     char buffer[1024];
@@ -124,19 +131,12 @@ struct item_bin_sink {
 #define NODE_ID_BITS 56
 struct node_item {
     struct coord c;
-    unsigned long long int nd_id : NODE_ID_BITS;
+    osmid nd_id : NODE_ID_BITS;
     char ref_way;
 };
 
 struct zip_info;
 struct country_table;
-
-/**
- * Data type for the ID of an OSM element (node/way/relation).
- * Must be at least 64 bit wide because IDs will soon exceed 32 bit.
- */
-typedef uint64_t osmid;
-#define OSMID_FMT "%" PRIu64
 
 /** Files needed for processing a relation. */
 struct files_relation_processing {
@@ -303,7 +303,7 @@ enum relation_member_type {
 
 struct relation_member {
     enum relation_member_type type;
-    int64_t id;
+    osmid id;
     char *role;
 };
 
@@ -343,9 +343,9 @@ void process_turn_restrictions_old(FILE *in, FILE *coords, FILE *ways, FILE *way
 void clear_node_item_buffer(void);
 void ref_ways(FILE *in);
 void resolve_ways(FILE *in, FILE *out);
-uint64_t item_bin_get_nodeid(struct item_bin *ib);
-uint64_t item_bin_get_wayid(struct item_bin *ib);
-uint64_t item_bin_get_relationid(struct item_bin *ib);
+osmid item_bin_get_nodeid(struct item_bin *ib);
+osmid item_bin_get_wayid(struct item_bin *ib);
+osmid item_bin_get_relationid(struct item_bin *ib);
 void process_way2poi(FILE *in, FILE *out, int type);
 int map_resolve_coords_and_split_at_intersections(FILE *in, FILE *out, FILE *out_index, FILE *out_graph,
                                                   FILE *out_coastline, int final);
