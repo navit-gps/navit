@@ -63,10 +63,10 @@ gpsd
 
 (optional, but certainly nice to have)
 
-espeak
-------
+espeak / espeak-ng
+------------------
 
-**espeak**
+**libespeak-ng-dev** (preferred) or **libespeak-dev** (classic fallback)
 
 (optional)
 
@@ -75,7 +75,7 @@ speechd
 
 **libspeechd-dev**
 
-(optional, you are better off with using espeak)
+(optional, you are better off with using espeak-ng)
 
 dbus
 ----
