@@ -16,6 +16,8 @@ test -d $home_vagrant/.android || mkdir $home_vagrant/.android
 chown -R vagrant $home_vagrant/.android
 export GRADLE_USER_HOME=$home_vagrant/.gradle
 chown -R vagrant $home_vagrant
+mkdir -p /github/home/.cache/gradlew-fdroid
+chown -R vagrant /github/home/.cache/gradlew-fdroid
 mkdir -p build/org.navitproject.navit
 chown -R vagrant build
 chgrp -R vagrant build

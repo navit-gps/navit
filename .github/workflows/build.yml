@@ -93,6 +93,16 @@ jobs:
           rm -rf "$ANDROID_HOME/tools"
       - name: sdkmanager usage
         run: sdkmanager "platform-tools" "build-tools;31.0.0"
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v6
+        with:
+          path: |
+            /home/vagrant/.gradle/caches
+            /home/vagrant/.gradle/wrapper
+            /github/home/.cache/gradlew-fdroid
+          key: ${{ runner.os }}-fdroid-gradle-${{ hashFiles('.fdroid.yml', 'build.gradle', 'gradle/scripts/*.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'scripts/build_fdroid.sh') }}
+          restore-keys: |
+            ${{ runner.os }}-fdroid-gradle-
       - name: build
         run: scripts/build_fdroid.sh
       - uses: actions/upload-artifact@v7
