@@ -102,8 +102,10 @@ static GList *process_boundaries_setup(FILE *boundaries, struct relations *relat
         }
         if (!boundary->country) {
             char *iso2 = osm_tag_value(ib, "ISO3166-2");
-            if (iso2 && !strncmp(iso2, "DE-", 3))
-                boundary->country = country_from_iso2("DE");
+            if (iso2 && strlen(iso2) > 3 && iso2[2] == '-') {
+                char iso[3] = {iso2[0], iso2[1], '\0'};
+                boundary->country = country_from_iso2(iso);
+            }
         }
         if (!boundary->country) {
             char *ags = osm_tag_value(ib, "de:amtlicher_gemeindeschluessel");
