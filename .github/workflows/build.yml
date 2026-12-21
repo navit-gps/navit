@@ -197,6 +197,15 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: ''
+      - name: Cache Android Gradle dependencies
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-android-gradle-${{ hashFiles('build.gradle', 'gradle/**/*.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'scripts/build_android.sh') }}
+          restore-keys: |
+            ${{ runner.os }}-android-gradle-
       - name: Build and upload Android
         run: fastlane github_actions
       #- name: Run Lint Test
