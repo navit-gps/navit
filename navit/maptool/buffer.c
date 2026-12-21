@@ -31,7 +31,7 @@
  * @param b Buffer which is saved to file.
  * @param offset
  */
-void save_buffer(char *filename, struct buffer *b, long long offset) {
+void save_buffer(char *filename, struct buffer *b, int64_t offset) {
     FILE *f;
     f = fopen(filename, "rb+");
     if (!f)
@@ -52,9 +52,9 @@ void save_buffer(char *filename, struct buffer *b, long long offset) {
  * @param offset
  * @return indicator if operation suceeded
  */
-int load_buffer(char *filename, struct buffer *b, long long offset, long long size) {
+int load_buffer(char *filename, struct buffer *b, int64_t offset, int64_t size) {
     FILE *f;
-    long long len;
+    int64_t len;
     dbg_assert(size >= 0);
     dbg_assert(offset >= 0);
     g_free(b->base);
@@ -87,8 +87,8 @@ int load_buffer(char *filename, struct buffer *b, long long offset, long long si
  * @param  filename Name of file for which the required size of the buffer is determined
  * @return required size of buffer
  */
-long long sizeof_buffer(char *filename) {
-    long long ret;
+int64_t sizeof_buffer(char *filename) {
+    int64_t ret;
     FILE *f = fopen(filename, "rb");
     fseeko(f, 0, SEEK_END);
     ret = ftello(f);

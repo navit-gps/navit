@@ -9,8 +9,10 @@
 #define __NAVIT_GUI_INTERNAL_PRIV_H
 
 #include "color.h"
+
 #include "gui_internal_widget.h"
 #include "transform.h"
+#include <stdint.h>
 
 struct gui_config_settings {
 
@@ -148,7 +150,7 @@ struct gui_priv {
     /* gestures */
 
     struct gesture_elem {
-        long long msec;
+        int64_t msec;
         struct point p;
     } gesture_ring[GESTURE_RINGSIZE];
     int gesture_ring_last, gesture_ring_first;

@@ -40,7 +40,7 @@ static char *osm_tag_name(struct item_bin *ib) {
 #endif
 
 osmid boundary_relid(struct boundary *b) {
-    long long *id;
+    osmid *id;
     if (!b)
         return 0;
     if (!b->ib)
@@ -116,7 +116,7 @@ static GList *process_boundaries_setup(FILE *boundaries, struct relations *relat
         }
 
         while ((member = item_bin_get_attr(ib, attr_osm_member, member))) {
-            long long osm_id;
+            osmid osm_id;
             enum relation_member_type member_type;
             char *rolestr;
             struct relation_member rm;
@@ -218,8 +218,8 @@ static void dump_hierarchy(GList *l, char *prefix) {
 static gint boundary_bbox_compare(gconstpointer a, gconstpointer b) {
     const struct boundary *boundarya=a;
     const struct boundary *boundaryb=b;
-    long long areaa=bbox_area(&boundarya->r);
-    long long areab=bbox_area(&boundaryb->r);
+    int64_t areaa=bbox_area(&boundarya->r);
+    int64_t areab=bbox_area(&boundaryb->r);
     if (areaa > areab)
         return 1;
     if (areaa < areab)
