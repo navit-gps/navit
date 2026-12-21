@@ -10,6 +10,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -117,10 +118,10 @@ public class GithubMetadataListAdapter extends BaseExpandableListAdapter {
     }
 
     private static void sortCountries(List<CountryGroup> countries) {
-        countries.sort((left, right) ->
+        Collections.sort(countries, (left, right) ->
                 left.name.compareToIgnoreCase(right.name));
         for (CountryGroup country : countries) {
-            country.assets.sort((left, right) ->
+            Collections.sort(country.assets, (left, right) ->
                     left.getFilename().compareToIgnoreCase(right.getFilename()));
         }
     }

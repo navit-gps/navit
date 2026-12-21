@@ -2,20 +2,20 @@
 <resources>
 	<!-- LANG=en -->
 	<!-- GENERIC -->
-	<string name="app_name">Navit</string>
-	<string name="map_data_copyright">© OpenStreetMap contributors</string>
-	<string name="url_wiki_android">https://navit.readthedocs.io/en/latest/user/platforms/maintained/android.html</string>
-	<string name="url_wiki_main">https://navit.readthedocs.io/en/latest/index.html</string>
-  <string name="osm_copyright">Map data © OpenStreetMap contributors, ODBL</string>
+	<string name="app_name" translatable="false">Navit</string>
+	<string name="map_data_copyright" translatable="false">© OpenStreetMap contributors</string>
+	<string name="url_wiki_android" translatable="false">https://navit.readthedocs.io/en/latest/user/platforms/maintained/android.html</string>
+	<string name="url_wiki_main" translatable="false">https://navit.readthedocs.io/en/latest/index.html</string>
+  <string name="osm_copyright" translatable="false">Map data © OpenStreetMap contributors, ODBL</string>
 
 	<!-- NOTIFICATION -->
-	<string name="notification_name">@string/app_name</string>
+	<string name="notification_name" translatable="false">@string/app_name</string>
 
 	<!-- OPTIONS MENU -->
 	<string name="optionsmenu_address_search">@string/address_search_title</string>
 
 	<!--  Backup Restore -->
-	<string-array name="dialog_backup_restore_items">
+	<string-array name="dialog_backup_restore_items" translatable="false">
 		<item >@string/backup</item>
 		<item >@string/restore</item>
 	</string-array>
