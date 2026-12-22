@@ -1809,6 +1809,8 @@ function name as shown below. If you want to call them from elsewhere
      - Presents a dialog to switch between available mapsets.
    * - **setting_rules()**
      - Presents a dialog for setting various internal options.
+   * - **setting_voice()**
+     - Presents a dialog for selecting the active voice.
    * - **setting_vehicle()**
      - Presents a dialog for selecting the active vehicle.
    * - **town()**
