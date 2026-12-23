@@ -1260,7 +1260,7 @@ static int traffic_event_is_valid(struct traffic_event *this_) {
         break;
     case event_class_restriction:
         if ((this_->type < event_restriction_access_restrictions_lifted)
-            || (this_->type > event_restriction_speed_limit_lifted)) {
+            || (this_->type > event_restriction_tunnel_closed)) {
             dbg(lvl_debug, "illegal type (%d) for event_class_restriction", this_->type);
             return 0;
         }
@@ -5362,6 +5362,10 @@ enum event_type event_type_new(char *string) {
             return event_restriction_blocked;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_BLOCKED_AHEAD"))
             return event_restriction_blocked_ahead;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_BRIDGE_BLOCKED"))
+            return event_restriction_bridge_blocked;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_BRIDGE_CLOSED"))
+            return event_restriction_bridge_closed;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_CARRIAGEWAY_BLOCKED"))
             return event_restriction_carriageway_blocked;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_CARRIAGEWAY_CLOSED"))
@@ -5372,18 +5376,44 @@ enum event_type event_type_new(char *string) {
             return event_restriction_closed;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_CLOSED_AHEAD"))
             return event_restriction_closed_ahead;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_CONVOY_SERVICE_REQUIRED"))
+            return event_restriction_convoy_service_required;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_ENTRY_BLOCKED"))
             return event_restriction_entry_blocked;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_ENTRY_REOPENED"))
             return event_restriction_entry_reopened;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_EXIT_BLOCKED"))
+            return event_restriction_exit_blocked;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_EXIT_REOPENED"))
+            return event_restriction_exit_reopened;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_FIREMEN_DIRECTING_TRAFFIC"))
+            return event_restriction_firemen_directing_traffic;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_INTERMITTENT_CLOSURES"))
             return event_restriction_intermittent_closures;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_LANE_BLOCKED"))
             return event_restriction_lane_blocked;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_LANE_CLOSED"))
             return event_restriction_lane_closed;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_LET_EMERGENCY_SERVICES_PASS"))
+            return event_restriction_let_emergency_services_pass;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_MAX_AXLE_LOAD"))
+            return event_restriction_max_axle_load;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_MAX_HEIGHT"))
+            return event_restriction_max_height;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_MAX_LENGTH"))
+            return event_restriction_max_length;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_MAX_WEIGHT"))
+            return event_restriction_max_weight;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_MAX_WIDTH"))
+            return event_restriction_max_width;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_NARROW_LANES"))
+            return event_restriction_narrow_lanes;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_NO_OVERTAKING"))
+            return event_restriction_no_overtaking;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_OPEN"))
             return event_restriction_open;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_POLICE_DIRECTING_TRAFFIC"))
+            return event_restriction_police_directing_traffic;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_RAMP_BLOCKED"))
             return event_restriction_ramp_blocked;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_RAMP_CLOSED"))
@@ -5394,14 +5424,26 @@ enum event_type event_type_new(char *string) {
             return event_restriction_reduced_lanes;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_REOPENED"))
             return event_restriction_reopened;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_RESTRICTIONS"))
+            return event_restriction_restrictions;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_ROAD_CLEARED"))
             return event_restriction_road_cleared;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_SHOULDER_BLOCKED"))
+            return event_restriction_shoulder_blocked;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_SINGLE_ALTERNATE_LINE_TRAFFIC"))
             return event_restriction_single_alternate_line_traffic;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_SPEED_LIMIT"))
             return event_restriction_speed_limit;
         if (!g_ascii_strcasecmp(string, "RESTRICTION_SPEED_LIMIT_LIFTED"))
             return event_restriction_speed_limit_lifted;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_TRAFFIC_DIRECTED_MANUALLY"))
+            return event_restriction_traffic_directed_manually;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_TRAFFIC_WARDENS_DIRECTING_TRAFFIC"))
+            return event_restriction_traffic_wardens_directing_traffic;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_TUNNEL_BLOCKED"))
+            return event_restriction_tunnel_blocked;
+        if (!g_ascii_strcasecmp(string, "RESTRICTION_TUNNEL_CLOSED"))
+            return event_restriction_tunnel_closed;
     }
     return event_invalid;
 }
@@ -5474,6 +5516,10 @@ const char *event_type_to_string(enum event_type this_) {
         return "RESTRICTION_BLOCKED";
     case event_restriction_blocked_ahead:
         return "RESTRICTION_BLOCKED_AHEAD";
+    case event_restriction_bridge_blocked:
+        return "RESTRICTION_BRIDGE_BLOCKED";
+    case event_restriction_bridge_closed:
+        return "RESTRICTION_BRIDGE_CLOSED";
     case event_restriction_carriageway_blocked:
         return "RESTRICTION_CARRIAGEWAY_BLOCKED";
     case event_restriction_carriageway_closed:
@@ -5482,6 +5528,8 @@ const char *event_type_to_string(enum event_type this_) {
         return "RESTRICTION_CLOSED";
     case event_restriction_closed_ahead:
         return "RESTRICTION_CLOSED_AHEAD";
+    case event_restriction_convoy_service_required:
+        return "RESTRICTION_CONVOY_SERVICE_REQUIRED";
     case event_restriction_contraflow:
         return "RESTRICTION_CONTRAFLOW";
     case event_restriction_entry_blocked:
@@ -5492,14 +5540,34 @@ const char *event_type_to_string(enum event_type this_) {
         return "RESTRICTION_EXIT_BLOCKED";
     case event_restriction_exit_reopened:
         return "RESTRICTION_EXIT_REOPENED";
+    case event_restriction_firemen_directing_traffic:
+        return "RESTRICTION_FIREMEN_DIRECTING_TRAFFIC";
     case event_restriction_intermittent_closures:
         return "RESTRICTION_INTERMITTENT_CLOSURES";
     case event_restriction_lane_blocked:
         return "RESTRICTION_LANE_BLOCKED";
     case event_restriction_lane_closed:
         return "RESTRICTION_LANE_CLOSED";
+    case event_restriction_let_emergency_services_pass:
+        return "RESTRICTION_LET_EMERGENCY_SERVICES_PASS";
+    case event_restriction_max_axle_load:
+        return "RESTRICTION_MAX_AXLE_LOAD";
+    case event_restriction_max_height:
+        return "RESTRICTION_MAX_HEIGHT";
+    case event_restriction_max_length:
+        return "RESTRICTION_MAX_LENGTH";
+    case event_restriction_max_weight:
+        return "RESTRICTION_MAX_WEIGHT";
+    case event_restriction_max_width:
+        return "RESTRICTION_MAX_WIDTH";
+    case event_restriction_narrow_lanes:
+        return "RESTRICTION_NARROW_LANES";
+    case event_restriction_no_overtaking:
+        return "RESTRICTION_NO_OVERTAKING";
     case event_restriction_open:
         return "RESTRICTION_OPEN";
+    case event_restriction_police_directing_traffic:
+        return "RESTRICTION_POLICE_DIRECTING_TRAFFIC";
     case event_restriction_ramp_blocked:
         return "RESTRICTION_RAMP_BLOCKED";
     case event_restriction_ramp_closed:
@@ -5510,14 +5578,26 @@ const char *event_type_to_string(enum event_type this_) {
         return "RESTRICTION_REDUCED_LANES";
     case event_restriction_reopened:
         return "RESTRICTION_REOPENED";
+    case event_restriction_restrictions:
+        return "RESTRICTION_RESTRICTIONS";
     case event_restriction_road_cleared:
         return "RESTRICTION_ROAD_CLEARED";
+    case event_restriction_shoulder_blocked:
+        return "RESTRICTION_SHOULDER_BLOCKED";
     case event_restriction_single_alternate_line_traffic:
         return "RESTRICTION_SINGLE_ALTERNATE_LINE_TRAFFIC";
     case event_restriction_speed_limit:
         return "RESTRICTION_SPEED_LIMIT";
     case event_restriction_speed_limit_lifted:
         return "RESTRICTION_SPEED_LIMIT_LIFTED";
+    case event_restriction_traffic_directed_manually:
+        return "RESTRICTION_TRAFFIC_DIRECTED_MANUALLY";
+    case event_restriction_traffic_wardens_directing_traffic:
+        return "RESTRICTION_TRAFFIC_WARDENS_DIRECTING_TRAFFIC";
+    case event_restriction_tunnel_blocked:
+        return "RESTRICTION_TUNNEL_BLOCKED";
+    case event_restriction_tunnel_closed:
+        return "RESTRICTION_TUNNEL_CLOSED";
     default:
         return "INVALID";
     }

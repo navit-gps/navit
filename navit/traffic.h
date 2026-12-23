@@ -149,6 +149,8 @@ enum event_type {
                                                         *   or carriageways) */
     event_restriction_blocked_ahead,                   /*!< Blocked ahead (at a point beyond the
                                                         *   indicated location) */
+    event_restriction_bridge_blocked,                  /*!< Bridge blocked */
+    event_restriction_bridge_closed,                   /*!< Bridge closed */
     event_restriction_carriageway_blocked,             /*!< Carriageway blocked (main carriageway, unless
                                                         *   otherwise indicated in supplementary information) */
     event_restriction_carriageway_closed,              /*!< Carriageway closed (main carriageway, unless
@@ -159,14 +161,27 @@ enum event_type {
                                                         *   individual lanes or carriageways) */
     event_restriction_closed_ahead,                    /*!< Closed ahead (at a point beyond the indicated
                                                         *   location) */
+    event_restriction_convoy_service_required,         /*!< Convoy service required */
     event_restriction_entry_blocked,                   /*!< `q_int` th entry slip road blocked */
     event_restriction_entry_reopened,                  /*!< Entry reopened */
     event_restriction_exit_blocked,                    /*!< `q_int` th exit slip road blocked */
     event_restriction_exit_reopened,                   /*!< Exit reopened */
+    event_restriction_firemen_directing_traffic,       /*!< Firemen directing traffic; legacy type,
+                                                        *   superseded by TRAFFIC_DIRECTED_MANUALLY */
     event_restriction_intermittent_closures,           /*!< Intermittent short term closures */
     event_restriction_lane_blocked,                    /*!< `q_int` lanes blocked */
     event_restriction_lane_closed,                     /*!< `q_int` lanes closed */
+    event_restriction_let_emergency_services_pass,     /*!< Allow emergency vehicles to pass */
+    event_restriction_max_axle_load,                   /*!< Axle load limit */
+    event_restriction_max_height,                      /*!< Height limit */
+    event_restriction_max_length,                      /*!< Length limit */
+    event_restriction_max_weight,                      /*!< Weight limit */
+    event_restriction_max_width,                       /*!< Width limit */
+    event_restriction_narrow_lanes,                    /*!< Lanes narrowed */
+    event_restriction_no_overtaking,                   /*!< Overtaking prohibited */
     event_restriction_open,                            /*!< Open */
+    event_restriction_police_directing_traffic,        /*!< Police directing traffic; legacy type,
+                                                        *   superseded by TRAFFIC_DIRECTED_MANUALLY */
     event_restriction_ramp_blocked,                    /*!< Ramps blocked */
     event_restriction_ramp_closed,                     /*!< Ramps closed */
     event_restriction_ramp_reopened,                   /*!< Ramps reopened */
@@ -174,13 +189,21 @@ enum event_type {
                                                         *   lanes (quantifiers are currently not implemented for this
                                                         *   event type) */
     event_restriction_reopened,                        /*!< Reopened */
+    event_restriction_restrictions,                    /*!< General restrictions (unspecified type) */
     event_restriction_road_cleared,                    /*!< Road cleared */
+    event_restriction_shoulder_blocked,                /*!< Paved shoulder blocked */
     event_restriction_single_alternate_line_traffic,   /*!< Single alternate line traffic (because the
                                                         *   affected stretch of road can only be used in
                                                         *   one direction at a time, different from batch
                                                         *   service) */
     event_restriction_speed_limit,                     /*!< Speed limit `speed` in force */
     event_restriction_speed_limit_lifted,              /*!< Speed limit lifted */
+    event_restriction_traffic_directed_manually,       /*!< Traffic being directed manually */
+    event_restriction_traffic_wardens_directing_traffic,
+    /*!< Traffic wardens directing traffic; legacy type, superseded by
+     *   TRAFFIC_DIRECTED_MANUALLY */
+    event_restriction_tunnel_blocked, /*!< Tunnel blocked */
+    event_restriction_tunnel_closed,  /*!< Tunnel closed */
 };
 
 /**
