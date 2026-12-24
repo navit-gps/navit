@@ -10,3 +10,5 @@
 /navit/android/cmake_plugin_settings.txt
 /nbproject/
 navit/android/checkstyle
+
+.DS_Store
