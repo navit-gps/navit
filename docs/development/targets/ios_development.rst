@@ -125,6 +125,20 @@ To install the device bundle on an iPhone or iPad, sign it with an Apple
 development identity and a provisioning profile matching the bundle
 identifier and device. The script does not configure signing.
 
+GitHub Actions
+~~~~~~~~~~~~~~
+
+The **Build Navit Binaries** workflow runs the ``build_ios`` job for
+both targets on pushes and pull requests after ``sanity_check`` passes.
+Each macOS runner uses ``scripts/build_ios.sh`` and checks the executable's
+platform, the bundled configuration and Berlin map, and the host
+``maptool``.
+
+Download ``navit-ios-simulator.zip`` or ``navit-ios-device.zip`` from the
+workflow run. Each archive contains ``navit.app``. Extract the simulator
+bundle before installing it with ``simctl``. The device bundle requires
+signing before installation on an iPhone or iPad.
+
 Build maptool for macOS
 -----------------------
 
