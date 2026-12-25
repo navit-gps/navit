@@ -3,6 +3,10 @@
 #include <stdlib.h>             /* posix_memalign() */
 #include <string.h>
 #include <errno.h>
+/* Declare gettimeofday() explicitly for SDKs that omit it from other headers. */
+#ifdef HAVE_SYS_TIME_H
+#include <sys/time.h>
+#endif
 #include "gmem.h"               /* gslice.h */
 #include "gthreadprivate.h"
 #include "glib.h"
