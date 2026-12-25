@@ -2,6 +2,13 @@
 MacOS Development
 =================
 
+.. warning::
+
+   This page describes an older macOS port. The current source tree uses
+   CMake and contains neither ``autogen.sh`` nor ``configure``. The native
+   macOS application has not been verified with these instructions.
+   For an iPhone or iPad build on a Mac, see :doc:`ios_development`.
+
 Here are some notes about running navit under Apple Mac OSX.
 
 .. warning::
