@@ -5,7 +5,6 @@ on:
   push:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
-  workflow_dispatch:
 
 jobs:
   sanity_check:
