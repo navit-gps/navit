@@ -1,7 +1,39 @@
-if(BUILD_MAPTOOL)
+if(BUILD_MAPTOOL AND IOS)
+	# Keep the host compiler, SDK and dependencies separate from the iOS toolchain.
+	include(ExternalProject)
+	if(POLICY CMP0114)
+		cmake_policy(SET CMP0114 NEW)
+	endif()
+	set(host_build_dir "${PROJECT_BINARY_DIR}/host")
+	set(host_generator "${CMAKE_GENERATOR}")
+	set(host_cmake "${CMAKE_COMMAND}")
+	if(CMAKE_GENERATOR STREQUAL "Xcode")
+		# Use a single native build for all Xcode configurations.
+		set(host_generator "Unix Makefiles")
+		# Xcode exports the iOS deployment target even when the SDK is overridden.
+		set(host_cmake "${CMAKE_COMMAND}" -E env --unset=SDKROOT --unset=IPHONEOS_DEPLOYMENT_TARGET "${CMAKE_COMMAND}")
+	endif()
+	ExternalProject_Add(maptool
+		SOURCE_DIR "${PROJECT_SOURCE_DIR}"
+		BINARY_DIR "${host_build_dir}"
+		CONFIGURE_COMMAND ${host_cmake} -S <SOURCE_DIR> -B <BINARY_DIR> -G "${host_generator}"
+			-DCMAKE_OSX_SYSROOT=macosx
+			-DCMAKE_BUILD_TYPE=Release
+			"-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${host_build_dir}/bin"
+			-DBUILD_MAPTOOL=ON
+			-DBUILD_BUNDLE=OFF
+			-DSAMPLE_MAP=OFF
+			-DUSE_NATIVE_LANGUAGE_SUPPORT=OFF
+			-DDISABLE_QT=ON
+		BUILD_COMMAND ${host_cmake} --build <BINARY_DIR> --target maptool --parallel 8
+		BUILD_BYPRODUCTS "${host_build_dir}/bin/maptool"
+		BUILD_ALWAYS TRUE
+		INSTALL_COMMAND "")
+	add_dependencies(navit maptool)
+elseif(BUILD_MAPTOOL)
 
 	find_package(PROTOBUF_C REQUIRED)
-	include_directories(${PROTOBUF-C_INCLUDE_DIR})
+	include_directories(${PROTOBUF_C_INCLUDE_DIR})
 	include_directories(${CMAKE_CURRENT_BINARY_DIR})
 	#PROTOBUF_C_GENERATE_C(PROTO_SRCS PROTO_HDRS zfs.proto)
 

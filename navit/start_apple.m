@@ -18,32 +18,35 @@
  */
 
 #include "start_real.h"
+#include "debug.h"
+#include <locale.h>
+#include <unistd.h>
 #import <Foundation/Foundation.h>
 #include <glib.h>
 #include <stdlib.h>
 
-int
-main(int argc, char **argv)
-{
-	int ret;
-	NSAutoreleasePool * pool = [[NSAutoreleasePool alloc] init];
-	NSString *appFolderPath = [[NSBundle mainBundle] resourcePath];
-	NSString *locale = [[NSLocale currentLocale] localeIdentifier];
-	char *lang=g_strdup_printf("%s.UTF-8",[locale UTF8String]);
-	dbg(0,"lang %s",lang);
-	setenv("LANG",lang,0);
-	setlocale(LC_ALL, NULL);
+int main(int argc, char **argv) {
+    int ret;
+    NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
+    NSString *appFolderPath = [[NSBundle mainBundle] resourcePath];
+    NSString *locale = [[NSLocale currentLocale] localeIdentifier];
+    char *lang = g_strdup_printf("%s.UTF-8", [locale UTF8String]);
+    const char *s = [appFolderPath UTF8String];
+    /* Resolve the writable Documents directory independently of the bundle layout. */
+    NSString *documents = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
+    const char *user = [documents fileSystemRepresentation];
 
-	const char *s=[appFolderPath UTF8String];
-	char *user=g_strdup_printf("%s/../Documents",s);
-	chdir(s);
-	argv[0]=g_strdup_printf("%s/bin/navit",s);
-	setenv("NAVIT_USER_DATADIR",user,0);
+    dbg(lvl_debug, "lang %s", lang);
+    setenv("LANG", lang, 0);
+    setlocale(LC_ALL, "");
+    chdir(s);
+    argv[0] = g_strdup_printf("%s/bin/navit", s);
+    setenv("NAVIT_USER_DATADIR", user, 0);
 
-	dbg(0,"calling main_real");
-	ret=main_real(argc, argv);
-	g_free(argv[0]);
-	g_free(user);
-	[pool release];
-	return ret;
+    dbg(lvl_debug, "calling main_real");
+    ret = main_real(argc, argv);
+    g_free(argv[0]);
+    g_free(lang);
+    [pool release];
+    return ret;
 }

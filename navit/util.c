@@ -1019,7 +1019,7 @@ char *shell_escape(char *arg) {
     return r;
 }
 
-#ifndef _POSIX_C_SOURCE
+#if !defined(_POSIX_C_SOURCE) && (defined(HAVE_API_WIN32_BASE) || defined(HAVE_SYSTEM))
 static char *spawn_process_compose_cmdline(char **argv) {
     int i, j;
     char *cmdline = shell_escape(argv[0]);
@@ -1119,7 +1119,7 @@ struct spawn_process_info *spawn_process(char **argv) {
         g_free(args);
         return r;
     }
-#    else
+#    elif defined(HAVE_SYSTEM)
     {
         char *cmdline = spawn_process_compose_cmdline(argv);
         int status;
@@ -1130,6 +1130,10 @@ struct spawn_process_info *spawn_process(char **argv) {
         r->pid = 0;
         return r;
     }
+    /* No process API is available on iOS. Report failure to the caller. */
+#    else
+    g_free(r);
+    return NULL;
 #    endif
 #endif
 }

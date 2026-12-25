@@ -315,9 +315,8 @@ struct tile_process_thread {
     GThread *thread;
     char *scratch_buf;
     size_t scratch_size;
-#ifdef HAVE_LZMA
+    /* compress_for_zip also takes this argument when LZMA is unavailable. */
     void *allocator;
-#endif
 };
 
 static gpointer process_tile_worker(gpointer data) {

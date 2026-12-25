@@ -77,17 +77,58 @@ if(NOT ANDROID)
 			set(NAVIT_START_SRC start_apple.m)
 		endif()
 	endif()
-	if (BUILD_BUNDLE)
+	if(IOS)
+		list(APPEND NAVIT_START_SRC icons/desktop_icons/128x128/navit.png)
+		set_source_files_properties(icons/desktop_icons/128x128/navit.png PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+	elseif (BUILD_BUNDLE)
 		list(APPEND NAVIT_START_SRC resources/share resources/Icon.png resources/Default.png)
 		add_custom_command(OUTPUT resources/Icon.png COMMAND convert -scale 79x79 -crop 60x60+8+19 ${CMAKE_CURRENT_SOURCE_DIR}/icons/desktop_icons/128x128/navit.png resources/Icon.png)
 		add_custom_command(OUTPUT resources/Default.png COMMAND convert -scale 79x79 -crop 60x60+8+19 ${CMAKE_CURRENT_SOURCE_DIR}/icons/desktop_icons/128x128/navit.png resources/Default.png)
+	endif()
+	# Resource targets need the bundle path without a reverse dependency on navit.
+	if(IOS)
+		if(POLICY CMP0112)
+			cmake_policy(SET CMP0112 NEW)
+			if(CMAKE_GENERATOR STREQUAL "Xcode")
+				# VERBATIM escapes Xcode's EFFECTIVE_PLATFORM_NAME in TARGET_BUNDLE_DIR.
+				# The iOS toolchains select one SDK per build tree.
+				set(ios_bundle_dir "${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>-${CMAKE_OSX_SYSROOT}/${NAVIT_BINARY}.app")
+			else()
+				set(ios_bundle_dir "$<TARGET_BUNDLE_DIR:navit>")
+			endif()
+		else()
+			# CMake 3.18 adds a reverse dependency for TARGET_BUNDLE_DIR.
+			set(ios_bundle_dir "${CMAKE_CURRENT_BINARY_DIR}/${NAVIT_BINARY}.app")
+		endif()
 	endif()
 	add_executable(navit ${NAVIT_START_SRC})
 	target_link_libraries (navit PUBLIC ${NAVIT_LIBNAME})
 	if(DEFINED NAVIT_BINARY)
 		set_target_properties(navit PROPERTIES OUTPUT_NAME ${NAVIT_BINARY})
 	endif(DEFINED NAVIT_BINARY)
-	if (BUILD_BUNDLE)
+	if(IOS)
+		target_link_libraries(navit PRIVATE "-framework Foundation")
+		# Regenerate the bundle metadata when the launch screen or other plist settings change.
+		set(ios_info_plist "${CMAKE_CURRENT_SOURCE_DIR}/iphone/Info.plist.in")
+		set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${ios_info_plist}")
+		set_target_properties(navit PROPERTIES
+			MACOSX_BUNDLE TRUE
+			MACOSX_BUNDLE_INFO_PLIST "${ios_info_plist}"
+			MACOSX_BUNDLE_SHORT_VERSION_STRING "${PACKAGE_VERSION}"
+			MACOSX_BUNDLE_BUNDLE_VERSION "${PACKAGE_VERSION}"
+			XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${MACOSX_BUNDLE_GUI_IDENTIFIER}"
+			XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1,2")
+		# Refresh the flat iOS bundle even when only the generated XML changes.
+		add_custom_target(ios_bundle_resources
+			COMMAND ${CMAKE_COMMAND} -E copy_directory
+				"${CMAKE_CURRENT_BINARY_DIR}/resources/share" "${ios_bundle_dir}/share"
+			DEPENDS navit_config_xml_resource images_resource textures_resource
+			VERBATIM)
+		if(USE_NATIVE_LANGUAGE_SUPPORT)
+			add_dependencies(ios_bundle_resources locale_resource)
+		endif()
+		add_dependencies(navit ios_bundle_resources sample_map_resource)
+	elseif (BUILD_BUNDLE)
 		add_custom_command(OUTPUT resources/share COMMAND mkdir -p resources/share)
 		set_source_files_properties(resources/share resources/Icon.png resources/Default.png PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
 		set_target_properties(navit PROPERTIES MACOSX_BUNDLE TRUE)
@@ -211,9 +252,11 @@ else()
 		set(XMLCFG_OUTPUT_LIST ${XMLCFG_OUTPUT_LIST} ${XMLCFG_FILE_PREFIX}.xml)
 		set(XMLCFG_INSTALLED_PATH_LIST ${XMLCFG_INSTALLED_PATH_LIST} ${CMAKE_CURRENT_BINARY_DIR}/${XMLCFG_FILE_PREFIX}.xml)
 	endforeach()
-	add_custom_target( navit_config_xml_resource DEPENDS ${XMLCFG_INSTALLED_PATH_LIST} COMMAND mkdir -p resources/share/navit COMMAND cp ${XMLCFG_INSTALLED_PATH_LIST} resources/share/navit)
+	# Generate the XML files once, then stage them for the bundle.
+	add_custom_target( navit_config_xml_resource COMMAND mkdir -p resources/share/navit COMMAND cp ${XMLCFG_INSTALLED_PATH_LIST} resources/share/navit)
 	add_custom_target( locale_resource DEPENDS locales COMMAND mkdir -p resources/share COMMAND cp -a ${CMAKE_CURRENT_BINARY_DIR}/../locale resources/share/locale)
 	add_custom_target( navit_config_xml ALL DEPENDS ${XMLCFG_OUTPUT_LIST})
+	add_dependencies(navit_config_xml_resource navit_config_xml)
 endif()
 
 if (USE_LIBGNUINTL AND NOT HAVE_GLIB)
@@ -227,9 +270,9 @@ add_subdirectory (textures)
 add_subdirectory (maps)
 if(ANDROID)
 	add_subdirectory (android)
-    if(DEFINED GRADLE_BUILD_DIR)
-        add_dependencies(${PROJECT_NAME} copy_to_gradle)
-    endif(DEFINED GRADLE_BUILD_DIR)
+	if(DEFINED GRADLE_BUILD_DIR)
+		add_dependencies(${PROJECT_NAME} copy_to_gradle)
+	endif(DEFINED GRADLE_BUILD_DIR)
 endif()
 
 install(TARGETS navit
@@ -247,7 +290,8 @@ foreach(XMLCFG_INSTALLED_PATH ${XMLCFG_INSTALLED_PATH_LIST})
 endforeach()
 
 get_directory_property(INCLUDE_DIRECTORIES INCLUDE_DIRECTORIES)
-WRITE_FILE("cmake_plugin_settings.txt"
+# Keep the generated settings for each target in its own build tree.
+WRITE_FILE("${CMAKE_CURRENT_BINARY_DIR}/cmake_plugin_settings.txt"
 	"set(APPLE ${APPLE} CACHE BOOL init)\n"
 	"set(ANDROID ${ANDROID} CACHE BOOL init)\n"
 	"set(USE_PLUGINS ${USE_PLUGINS} CACHE BOOL init)\n"
