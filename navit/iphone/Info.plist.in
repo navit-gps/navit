@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key>
+    <string>${MACOSX_BUNDLE_EXECUTABLE_NAME}</string>
+    <key>CFBundleIdentifier</key>
+    <string>${MACOSX_BUNDLE_GUI_IDENTIFIER}</string>
+    <key>CFBundleName</key>
+    <string>Navit</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleVersion</key>
+    <string>${MACOSX_BUNDLE_BUNDLE_VERSION}</string>
+    <key>CFBundleShortVersionString</key>
+    <string>${MACOSX_BUNDLE_SHORT_VERSION_STRING}</string>
+    <key>CFBundleIconFiles</key>
+    <array><string>navit.png</string></array>
+    <!-- Core Location requests access while the app is in use. -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Navit uses your location to show your position and guide you along a route.</string>
+    <!-- Expose Documents so users can install Navit maps through Finder. -->
+    <key>UIFileSharingEnabled</key>
+    <true/>
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIImageName</key>
+        <string>navit</string>
+        <!-- Center the logo on the full display, including asymmetric safe areas. -->
+        <key>UIImageRespectsSafeAreaInsets</key>
+        <false/>
+    </dict>
+</dict>
+</plist>

@@ -120,17 +120,20 @@ static void print_backtrace(void) {
 #    endif
 
 static void sigsegv(int sig) {
-    char buffer[256];
-    int retval;
 #    ifndef HAVE_API_ANDROID
     print_backtrace();
 #    endif
+    /* Keep the backtrace on iOS, where launching gdb via system() is unavailable. */
+#    ifdef HAVE_SYSTEM
+    char buffer[256];
+    int retval;
     if (segv_level > 1)
         sprintf(buffer, "gdb -ex bt %s %d", gdb_program, getpid());
     else
         sprintf(buffer, "gdb -ex bt -ex detach -ex quit %s %d", gdb_program, getpid());
     retval = system(buffer);
     fprintf(stderr, "calling gdb returned %d\n", retval);
+#    endif
     exit(1);
 }
 #endif
