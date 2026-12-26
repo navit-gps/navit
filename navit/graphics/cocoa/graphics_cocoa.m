@@ -50,7 +50,7 @@ CGContextRef current_context(void) {
 #endif
 
 @interface NavitView : UIView {
-  @public
+    @public
     struct graphics_priv *graphics;
 }
 
@@ -280,11 +280,11 @@ static void resize_layer(struct graphics_priv *gr, int w, int h) {
     myV.translatesAutoresizingMaskIntoConstraints = NO;
     [container addSubview:myV];
     [NSLayoutConstraint activateConstraints:@[
-        [myV.topAnchor constraintEqualToAnchor:safeArea.topAnchor],
-        [myV.bottomAnchor constraintEqualToAnchor:safeArea.bottomAnchor],
-        [myV.leadingAnchor constraintEqualToAnchor:safeArea.leadingAnchor],
-        [myV.trailingAnchor constraintEqualToAnchor:safeArea.trailingAnchor]
-    ]];
+         [myV.topAnchor constraintEqualToAnchor:safeArea.topAnchor],
+         [myV.bottomAnchor constraintEqualToAnchor:safeArea.bottomAnchor],
+         [myV.leadingAnchor constraintEqualToAnchor:safeArea.leadingAnchor],
+         [myV.trailingAnchor constraintEqualToAnchor:safeArea.trailingAnchor]
+     ]];
     [myV release];
     [container release];
 #else
@@ -379,9 +379,9 @@ static void resize_layer(struct graphics_priv *gr, int w, int h) {
     self.window = [[[UIWindow alloc] initWithFrame:windowRect] autorelease];
 #else
     self.window = [[[UIWindow alloc] initWithContentRect:windowRect
-                                               styleMask:NSBorderlessWindowMask
-                                                 backing:NSBackingStoreBuffered
-                                                   defer:NO] autorelease];
+                    styleMask:NSBorderlessWindowMask
+                    backing:NSBackingStoreBuffered
+                    defer:NO] autorelease];
 #endif
 #if USE_UIKIT
     window.rootViewController = viewController;
@@ -480,8 +480,8 @@ static void draw_text(struct graphics_priv *gr, struct graphics_gc_priv *fg, str
     uiFont = [UIFont systemFontOfSize:font->size / 16.0];
     color = [UIColor colorWithRed:fg->rgba[0] green:fg->rgba[1] blue:fg->rgba[2] alpha:fg->rgba[3]];
     label = [[NSAttributedString alloc]
-        initWithString:string
-            attributes:@{NSFontAttributeName : uiFont, NSForegroundColorAttributeName : color}];
+             initWithString:string
+             attributes:@ {NSFontAttributeName : uiFont, NSForegroundColorAttributeName : color}];
     line = CTLineCreateWithAttributedString((CFAttributedStringRef)label);
     CGContextSaveGState(context);
     /* Core Text can change the text matrix while drawing a line. */
@@ -541,7 +541,7 @@ static void draw_drag(struct graphics_priv *gr, struct point *p) {
 }
 
 static struct graphics_font_priv *font_new(struct graphics_priv *gr, struct graphics_font_methods *meth, char *font,
-                                           int size, int flags) {
+        int size, int flags) {
     struct graphics_font_priv *ret = g_new0(struct graphics_font_priv, 1);
     *meth = font_methods;
 
@@ -587,10 +587,10 @@ static void background_gc(struct graphics_priv *gr, struct graphics_gc_priv *gc)
 }
 
 static struct graphics_priv *overlay_new(struct graphics_priv *gr, struct graphics_methods *meth, struct point *p,
-                                         int w, int h, int wraparound);
+        int w, int h, int wraparound);
 
 static struct graphics_image_priv *image_new(struct graphics_priv *gra, struct graphics_image_methods *meth, char *path,
-                                             int *w, int *h, struct point *hot, int rotation) {
+        int *w, int *h, struct point *hot, int rotation) {
     NSData *data = [NSData dataWithContentsOfFile:[NSString stringWithUTF8String:path]];
     CGDataProviderRef imgDataProvider;
     CGImageRef image;
@@ -689,7 +689,7 @@ static struct graphics_methods graphics_methods = {
 };
 
 static struct graphics_priv *overlay_new(struct graphics_priv *gr, struct graphics_methods *meth, struct point *p,
-                                         int w, int h, int wraparound) {
+        int w, int h, int wraparound) {
     struct graphics_priv *ret = g_new0(struct graphics_priv, 1);
     *meth = graphics_methods;
     ret->p = *p;
@@ -703,7 +703,7 @@ static struct graphics_priv *overlay_new(struct graphics_priv *gr, struct graphi
 }
 
 struct graphics_priv *graphics_cocoa_new(struct navit *nav, struct graphics_methods *meth, struct attr **attrs,
-                                         struct callback_list *cbl) {
+        struct callback_list *cbl) {
     struct graphics_priv *ret;
     *meth = graphics_methods;
     dbg(lvl_debug, "enter");
@@ -747,7 +747,7 @@ static void event_cocoa_main_loop_run(void) {
 }
 
 @interface NavitTimer : NSObject {
-  @public
+    @public
     struct callback *cb;
     NSTimer *timer;
 }
@@ -772,10 +772,10 @@ static struct event_timeout *event_cocoa_add_timeout(int timeout, int multi, str
     NavitTimer *ret = [[NavitTimer alloc] init];
     ret->cb = cb;
     ret->timer = [NSTimer scheduledTimerWithTimeInterval:(timeout / 1000.0)
-                                                  target:ret
-                                                selector:@selector(onTimer:)
-                                                userInfo:nil
-                                                 repeats:multi ? YES : NO];
+                  target:ret
+                  selector:@selector(onTimer:)
+                  userInfo:nil
+                  repeats:multi ? YES : NO];
     dbg(1, "timer=%p", ret->timer);
     return (struct event_timeout *)ret;
 }
