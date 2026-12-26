@@ -1820,7 +1820,7 @@ static struct map_priv *map_new_binfile(struct map_methods *meth, struct attr **
     if (!wexp_data || !wexp_data[0]) {
             file_wordexp_destroy(wexp);
             return NULL;
-        }
+    }
 
     dbg(lvl_debug, "map_new_binfile %s", data->u.str);
     *meth = map_methods_binfile;
