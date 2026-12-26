@@ -79,8 +79,14 @@ struct vehicle;
 #define TEXTFILE_COMMENT_NAVI_STOPPED "# navigation stopped\n"
 /* How many times wider/taller than the screen the map source rectangle is made when building
  * a prefetch display list after a pan gesture (and on initial draw).
+ * Windows CE devices are too slow to load the enlarged area after each pan, so only the visible
+ * area is loaded there.
  */
-#define PAN_PREFETCH_SCALE_FACTOR 3
+#ifdef HAVE_API_WIN32_CE
+#    define PAN_PREFETCH_SCALE_FACTOR 1
+#else
+#    define PAN_PREFETCH_SCALE_FACTOR 3
+#endif
 
 /**
  * @defgroup navit The navit core instance
