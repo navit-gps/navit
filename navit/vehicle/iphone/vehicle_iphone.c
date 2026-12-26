@@ -102,7 +102,9 @@ struct vehicle_methods vehicle_iphone_methods = {
     vehicle_iphone_set_attr,
 };
 
-void vehicle_iphone_update(void *arg, double lat, double lng, double dir, double spd, char *str_time, double radius) {
+/** Copy the location and timestamp before Core Location releases the callback data. */
+static void vehicle_iphone_update(void *arg, double lat, double lng, double dir, double spd, const char *str_time,
+                                  double radius) {
     struct vehicle_priv *priv = arg;
     priv->geo.lat = lat;
     priv->geo.lng = lng;

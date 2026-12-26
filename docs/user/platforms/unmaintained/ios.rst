@@ -1,6 +1,12 @@
 IOS
 ===
 
+.. note::
+
+   For the current CMake build, simulator setup and map installation, see
+   :doc:`/development/targets/ios_development`.
+   The instructions below describe the historical iOS port.
+
 .. _on_a_jailbroken_device:
 
 On a jailbroken device

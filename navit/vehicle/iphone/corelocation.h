@@ -19,44 +19,10 @@
 #ifndef VEHICLE_IPHONE_CORELOCATION_H
 #define VEHICLE_IPHONE_CORELOCATION_H
 
-typedef void(*FT_LOCATION_CB)(void *, double , double , double , double, char *, double);
-void corelocation_update(double lat,
-		double lng,
-		double dir,
-		double spd,
-		char * time,
-		double radius);
-void corelocation_init(void * pv_arg, FT_LOCATION_CB pf_cb);
+/** The timestamp is borrowed and valid only during the callback. */
+typedef void (*FT_LOCATION_CB)(void *, double, double, double, double, const char *, double);
+void corelocation_update(double lat, double lng, double dir, double spd, const char *time, double radius);
+void corelocation_init(void *pv_arg, FT_LOCATION_CB pf_cb);
 void corelocation_exit(void);
 
-#ifdef VEHICLE_IPHONE_OBJC
-#import <CoreLocation/CoreLocation.h>
-
-
-@interface corelocation : NSObject <CLLocationManagerDelegate> {
-	CLLocationManager *locationManager;
-	NSDateFormatter *dateFormatter;
-	NSDate* eventDate;
-@public
-	FT_LOCATION_CB pf_cb;
-	void * pv_arg;
-}
-
-@property (nonatomic, retain) CLLocationManager *locationManager;
-@property (nonatomic, retain) NSDateFormatter *dateFormatter;
-@property (nonatomic, retain) NSDate* eventDate;
-@property (nonatomic) int first;
-@property (nonatomic) void * pv_arg;
-@property (nonatomic) FT_LOCATION_CB pf_cb;
-
-- (void)locationManager:(CLLocationManager *)manager
-	didUpdateToLocation:(CLLocation *)newLocation
-		   fromLocation:(CLLocation *)oldLocation;
-
-- (void)locationManager:(CLLocationManager *)manager
-	   didFailWithError:(NSError *)error;
-
-@end
-
-#endif
 #endif
