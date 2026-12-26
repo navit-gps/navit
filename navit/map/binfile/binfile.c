@@ -1818,8 +1818,8 @@ static struct map_priv *map_new_binfile(struct map_methods *meth, struct attr **
     wexp_data = file_wordexp_get_array(wexp);
 
     if (!wexp_data || !wexp_data[0]) {
-            file_wordexp_destroy(wexp);
-            return NULL;
+        file_wordexp_destroy(wexp);
+        return NULL;
     }
 
     dbg(lvl_debug, "map_new_binfile %s", data->u.str);
