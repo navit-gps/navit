@@ -1805,7 +1805,23 @@ static struct map_priv *map_new_binfile(struct map_methods *meth, struct attr **
         return NULL;
 
     wexp = file_wordexp_new(data->u.str);
+
+    if (!wexp)
+        return NULL;
+
+    if (file_wordexp_get_count(wexp) < 1) {
+        dbg(lvl_error, "file_wordexp_get_count returned 0 for '%s'", data->u.str);
+        file_wordexp_destroy(wexp);
+        return NULL;
+    }
+
     wexp_data = file_wordexp_get_array(wexp);
+
+    if (!wexp_data || !wexp_data[0]) {
+        file_wordexp_destroy(wexp);
+        return NULL;
+    }
+
     dbg(lvl_debug, "map_new_binfile %s", data->u.str);
     *meth = map_methods_binfile;
 
