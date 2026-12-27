@@ -72,7 +72,8 @@ check_po() {
 
 	for po in *.po
 	do
-		if diff -u $po ../../po/$po.in 2>&1 | grep -Eq "[+-]msgid"
+		[ -f "../../po/$po.in" ] || continue
+		if ! diff -u <(grep '^msgid ' "$po" | LC_ALL=C sort) <(grep '^msgid ' "../../po/$po.in" | LC_ALL=C sort) >/dev/null
 		then
 			echo "[ERROR] new or changed msgid found in $po.in" >&2
 			cp $po ../../po/$po.in
