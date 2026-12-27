@@ -182,6 +182,8 @@ The speeds are in km/h.
 
 Only the vehicle profile names "car", "bike" and "pedestrian" are translated in the GUI. Others appear as-is from the XML config file.
 
+.. _vehicleprofile_attributes:
+
 Vehicleprofile attributes
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -207,6 +209,9 @@ The ``vehicleprofile`` tag supports the following routing attributes:
   waypoint in which these roads are considered, or a percentage of the
   longer side of the route when followed by a ``%`` sign. Increasing
   these values increases time and memory needed to calculate routes.
+  On devices with little memory, lower values such as
+  ``route_depth="4:15%,8:20000,18:4000"`` can help, but Navit may then
+  miss routes that use small roads far away from the waypoints.
 * **route_mode** - ``0`` automatically selects between an on-road and an
   off-road route, ``1`` always uses an on-road route, ``2`` always uses
   an off-road route.
