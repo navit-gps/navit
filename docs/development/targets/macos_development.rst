@@ -17,7 +17,7 @@ See `Mac-How <http://www.mac-how.net/>`_
 
 Make sure you don't have fink installed on your system, it can confuse MacPorts package building and installation.
 
- * GTK Gui: You should only need gtk3 and glib2 via macPorts
+ * GTK: You should only need gtk3 and glib2 via macPorts
  * SDL Gui: Untested yet.
 
 Installation instruction
@@ -40,7 +40,7 @@ make sure your PATH variables has `/opt/local/bin` and `/opt/local/sbin` in it:
     echo $PATH
 
 
-Install automake, wget, libtool, gpsd (if you want gps support), gtk3 and glib2 (for gkt GUI) with
+Install automake, wget, libtool, gpsd (if you want gps support), gtk3 and glib2 (for the GTK graphics backend) with
 
 .. code-block:: bash
 

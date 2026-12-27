@@ -201,33 +201,15 @@ an example for inserting traffic distortions into the route graph. (See
 `#Dynamic Traffic Reports <#Dynamic_Traffic_Reports>`__ for other
 options to get traffic distortions to the routing engine.)
 
-Traffic distortions can also be entered manually through the GUI, though
-this is not supported by all GUIs and should probably be considered an
-experimental feature. See `#GUI <#GUI>`__.
-
-GUI
----
-
-**The GTK GUI has menu items to enter traffic distortions, but they
-don’t work in a straightforward manner.** If you find Navit happily
-routing even over the segment you just marked as closed, read on.
-
-All the menu items do is write the segment and its traffic distortion to
-a map in `textfile <textfile>`__ format called *distortion.txt*, found
-in Navit’s data dir. However, that file doesn’t do anything unless it is
-added to the active mapset. Apparently this is a feature that never got
-fully implemented to the point of being usable out of the box.
-
 .. _traffic_distortion_in_maps:
 
 Traffic Distortion in Maps
 --------------------------
 
 Traffic distortions are map items and can (presumably) be stored in any
-map, whether in memory or read from a file. As mentioned under
-`#GUI <#GUI>`__, this is what happens with traffic distortions entered
-manually through the GTK GUI—they get written to a
-`textfile <textfile>`__ map. Here’s an example of its contents:
+map, whether in memory or read from a file. A `textfile <textfile>`__
+map is a simple way to add them by hand. Here’s an example of its
+contents:
 
 ::
 
@@ -249,17 +231,18 @@ The first line for each distortion is the item data: item type (always
 ``traffic_distortion`` here) and its attributes. The following lines are
 the coordinates for the affected segment.
 
-In the default configuration, that file doesn’t do anything as it is
-just written to, but never read. You can change that by adding the
+By default this file is not read. You can enable it by adding the
 following line to the active mapset in your *navit.xml* file:
 
 .. code:: xml
 
    <map type="textfile" enabled="yes" data="distortion.txt"/>
 
+The *data* path is used as-is, relative to Navit's working directory,
+so place *distortion.txt* accordingly.
+
 Restart Navit, and it will route around the distortions you have just
-entered. Note that no path is necessary for the map created by GTK GUI,
-as the it resides in Navit’s default data path.
+entered.
 
 Changes to this file will not be picked up immediately, because Navit
 lacks a notification mechanism for changes to the map.

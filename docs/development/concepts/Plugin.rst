@@ -149,7 +149,7 @@ starts up:
 
 .. code:: xml
 
-   <gui type="gtk" enabled="yes" menubar="1" toolbar="1" statusbar="1"/>
+   <gui type="internal" enabled="yes"/>
    <osd type="compass" enabled="yes"/>
    <map type="binfile" enabled="yes" data="/media/mmc2/MapsNavit/osm_europe.bin"/>
 
