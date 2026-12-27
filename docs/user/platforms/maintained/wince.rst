@@ -225,6 +225,9 @@ stop those immediate crashes after you have selected your destination.
 Also, using a specific ``navit.xml`` configuration file like
 http://ix.io/18Jb might help (see the reference above).
 
+Lowering ``route_depth`` in your vehicle profile also reduces the memory
+needed to calculate a route, see :ref:`vehicleprofile_attributes`.
+
 Vehicle settings for various devices
 ------------------------------------
 
