@@ -1604,278 +1604,99 @@ msgstr "kan inte skriva bokmärkefil"
 msgid "Map Point"
 msgstr "Kartpunkt"
 
-msgid "Car"
-msgstr "Bil"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Land"
 
-msgid "Postal"
-msgstr "Post"
 
 msgid "Town"
 msgstr "Stad"
 
-msgid "District"
-msgstr "Distrikt"
 
 msgid "Street"
 msgstr "Gata"
 
-msgid "Number"
-msgstr "Nummer"
 
-msgid "Enter Destination"
-msgstr "Ange destination"
 
-msgid "Zip Code"
-msgstr "Postnummer"
 
-msgid "City"
-msgstr "Stad"
 
-msgid "District/Township"
-msgstr "Distrikt"
 
-msgid "Map"
-msgstr "Karta"
 
-msgid "Bookmark"
-msgstr "Bokmärke"
 
-msgid "Destination"
-msgstr "Destination"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Visa"
 
-msgid "_Route"
-msgstr "Rutt"
 
-msgid "_Former Destinations"
-msgstr "Tidigare destinationer"
 
-msgid "_Bookmarks"
-msgstr "Bokmärken"
 
-msgid "_Map"
-msgstr "Karta"
 
-msgid "_Layout"
-msgstr "Layout"
 
-msgid "_Projection"
-msgstr "Projektion"
 
-msgid "_Vehicle"
-msgstr "Fordon"
 
-msgid "Zoom_Out"
-msgstr "Zooma ut"
 
-msgid "Decrease zoom level"
-msgstr "Zooma ut"
 
-msgid "Zoom_In"
-msgstr "Zooma in"
 
-msgid "Increase zoom level"
-msgstr "Zooma in"
 
-msgid "_Recalculate"
-msgstr "Gör ny beräkning"
 
-msgid "Redraw map"
-msgstr "Rita om kartan"
 
-msgid "_Info"
-msgstr "Info"
 
-msgid "Set _destination"
-msgstr "Ställ in destinationen"
 
-msgid "Opens address search dialog"
-msgstr "Öppna adressökning"
 
-msgid "_POI search"
-msgstr "_Intressepunkt sökning"
 
-msgid "Opens POI search dialog"
-msgstr "Öppnar sökdialogrutan för intressepunkt"
 
-msgid "_Stop Navigation"
-msgstr "Avsluta navigering"
 
-msgid "Test"
-msgstr "Testa"
 
-msgid "_Quit"
-msgstr "_Avsluta"
 
-msgid "Quit the application"
-msgstr "Avsluta programmet"
 
-msgid "Show position _cursor"
-msgstr "Visa positionsmarkör"
 
-msgid "_Lock on Road"
-msgstr "Lås till vägen"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "_Håll riktningen mott norr (eller håll nordlig riktning)"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Växlar orientering mot norr eller enligt rörelse"
 
-msgid "_Roadbook"
-msgstr "Vägbok"
 
-msgid "Show/hide route description"
-msgstr "Visa/dölj vägbeskrivning"
 
-msgid "_Autozoom"
-msgstr "Autozoom"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Växla automatisk zoomnivå"
 
-msgid "_Fullscreen"
-msgstr "Helskärm"
 
-msgid "Data"
-msgstr "Data"
 
-msgid "Pharmacy"
-msgstr "Apotek"
 
-msgid "Restaurant"
-msgstr "Restaurang"
 
-msgid "Restaurant. Fast food"
-msgstr "Snabbmatsrestaurang"
 
-msgid "Hotel"
-msgstr "Hotell"
 
-msgid "Car parking"
-msgstr "Bilparkering"
 
-msgid "Fuel station"
-msgstr "bensinstation"
 
-msgid "Bank"
-msgstr "Bank"
 
-msgid "Hospital"
-msgstr "Sjukhus"
 
-msgid "Cinema"
-msgstr "Biograf"
 
-msgid "Train station"
-msgstr "Tågstation"
 
-msgid "School"
-msgstr "Skola"
 
-msgid "Police"
-msgstr "Polisstation"
 
-msgid "Justice"
-msgstr "Menar du Justice department? Eller RÄTTVISA"
 
-msgid "Taxi"
-msgstr "Taxi"
 
-msgid "Shopping"
-msgstr "Shopping"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr "Intressepunkt %s. %s"
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr "Intressepunktssökning"
 
-msgid "Select a category"
-msgstr "Välj en kategori"
 
-msgid "Select a POI"
-msgstr "Välj en intressepunkt"
 
-msgid " "
-msgstr " "
 
-msgid "Category"
-msgstr "Kategori"
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "N"
 
-msgid "NE"
-msgstr "NÖ"
 
-msgid "E"
-msgstr "Ö"
 
-msgid "SE"
-msgstr "SÖ"
 
-msgid "S"
-msgstr "S"
 
-msgid "SW"
-msgstr "SV"
 
-msgid "W"
-msgstr "V"
 
-msgid "NW"
-msgstr "NV"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1887,15 +1708,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Rutt 0000km  0+00:00 Ankomsttid"
 
 msgid "Help"
 msgstr "Hjälp"

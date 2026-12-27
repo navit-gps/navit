@@ -1616,278 +1616,99 @@ msgstr "فشلت في كتابة ملف علامات القراءة"
 msgid "Map Point"
 msgstr "النقطة على الخريطة"
 
-msgid "Car"
-msgstr "سيارة"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "الدولة"
 
-msgid "Postal"
-msgstr "بريدي"
 
 msgid "Town"
 msgstr "البلدة"
 
-msgid "District"
-msgstr "حي"
 
 msgid "Street"
 msgstr "الشارع"
 
-msgid "Number"
-msgstr "الرقم"
 
-msgid "Enter Destination"
-msgstr "أدخل الهدف"
 
-msgid "Zip Code"
-msgstr "الرمز البريدي"
 
-msgid "City"
-msgstr "المدينة"
 
-msgid "District/Township"
-msgstr "الحي/البلدة"
 
-msgid "Map"
-msgstr "الخريطة"
 
-msgid "Bookmark"
-msgstr "إشارة مرجعية"
 
-msgid "Destination"
-msgstr "الهدف"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "المظهار"
 
-msgid "_Route"
-msgstr "الطريق"
 
-msgid "_Former Destinations"
-msgstr "الأهداف السابقة"
 
-msgid "_Bookmarks"
-msgstr "إشارات مرجعية"
 
-msgid "_Map"
-msgstr "الخريطة"
 
-msgid "_Layout"
-msgstr "التصميم"
 
-msgid "_Projection"
-msgstr "الإسقاط"
 
-msgid "_Vehicle"
-msgstr "وسيلة التنقل"
 
-msgid "Zoom_Out"
-msgstr "صغّر الروئية"
 
-msgid "Decrease zoom level"
-msgstr "خفض مستوى التكبير"
 
-msgid "Zoom_In"
-msgstr "كبّر الروئية"
 
-msgid "Increase zoom level"
-msgstr "إرفع مستوى التكبير"
 
-msgid "_Recalculate"
-msgstr "إعادة الحساب"
 
-msgid "Redraw map"
-msgstr "أرسم الخريطو مجددا"
 
-msgid "_Info"
-msgstr "معلومات"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr "إفتح حوار البحث عن عنوان"
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "قف الملاحة"
 
-msgid "Test"
-msgstr "اختبار"
 
-msgid "_Quit"
-msgstr "_إنهاء"
 
-msgid "Quit the application"
-msgstr "أنهِ التطبيق"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr "إقفال على الطريق"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "_حافظ على الإتجاه شمالا"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "تبديل اتجاه الخريطة إلى الشمال أو إلى السيارة"
 
-msgid "_Roadbook"
-msgstr "سجل خريطة الطريق"
 
-msgid "Show/hide route description"
-msgstr "أعرض/خبئ وصف الطريق"
 
-msgid "_Autozoom"
-msgstr "تكبير/تصغير تلقائي"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "فعل\\عطل تغيير مستوى التقريب تلقائياً"
 
-msgid "_Fullscreen"
-msgstr "ملء الشاشة"
 
-msgid "Data"
-msgstr "المعطيات"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "ش."
 
-msgid "NE"
-msgstr "ش. ش."
 
-msgid "E"
-msgstr "ش."
 
-msgid "SE"
-msgstr "ج. ش."
 
-msgid "S"
-msgstr "ج."
 
-msgid "SW"
-msgstr "ج. غ."
 
-msgid "W"
-msgstr "غ."
 
-msgid "NW"
-msgstr "ش. غ."
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1899,15 +1720,8 @@ msgstr "ثنائي الأبعاد"
 msgid "3D"
 msgstr "ثلاثي الأبعاد"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "الطريك 0000كلم  0+00:00 ETA"
 
 msgid "Help"
 msgstr "المساعدة"

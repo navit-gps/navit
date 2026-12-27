@@ -1602,278 +1602,99 @@ msgstr "Neizdevās atjaunināt grāmatzīmju failu"
 msgid "Map Point"
 msgstr "Punkts uz Kartes"
 
-msgid "Car"
-msgstr "Automašīna"
 
-msgid "Iso2"
-msgstr ""
 
-msgid "Iso3"
-msgstr ""
 
 msgid "Country"
 msgstr "Valsts"
 
-msgid "Postal"
-msgstr "Pasta"
 
 msgid "Town"
 msgstr "Pilsēta"
 
-msgid "District"
-msgstr "Rajons"
 
 msgid "Street"
 msgstr "Iela"
 
-msgid "Number"
-msgstr "Numurs"
 
-msgid "Enter Destination"
-msgstr "Izvēlies galamērķi"
 
-msgid "Zip Code"
-msgstr "Pasta indekss"
 
-msgid "City"
-msgstr "Pilsēta"
 
-msgid "District/Township"
-msgstr "Rajons/Pārvaldes rajons"
 
-msgid "Map"
-msgstr "Karte"
 
-msgid "Bookmark"
-msgstr "Grāmatzīme"
 
-msgid "Destination"
-msgstr "Galamērķis"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "_Ekrāns"
 
-msgid "_Route"
-msgstr "_Maršruts"
 
-msgid "_Former Destinations"
-msgstr "_Nesenais Galamērķis"
 
-msgid "_Bookmarks"
-msgstr "_Grāmatzīmes"
 
-msgid "_Map"
-msgstr "_Karte"
 
-msgid "_Layout"
-msgstr "_Izklājums"
 
-msgid "_Projection"
-msgstr "_Projekcija"
 
-msgid "_Vehicle"
-msgstr "_Transporta līdzeklis"
 
-msgid "Zoom_Out"
-msgstr "_Attālināt"
 
-msgid "Decrease zoom level"
-msgstr "Samazināt tuvinājumu"
 
-msgid "Zoom_In"
-msgstr "_Pietuviāt"
 
-msgid "Increase zoom level"
-msgstr "Palielināt tuvinājumu"
 
-msgid "_Recalculate"
-msgstr "_Pārrēķināt"
 
-msgid "Redraw map"
-msgstr "Pārzīmēt karti"
 
-msgid "_Info"
-msgstr "_Informācija"
 
-msgid "Set _destination"
-msgstr "Iestatīt _galamēķi"
 
-msgid "Opens address search dialog"
-msgstr "Atvērt adreses meklēšanas dialogu"
 
-msgid "_POI search"
-msgstr "I_P neklēšana"
 
-msgid "Opens POI search dialog"
-msgstr "Atver IP meklēšanas dialogu"
 
-msgid "_Stop Navigation"
-msgstr "_Apturēt Navigāciju"
 
-msgid "Test"
-msgstr "Tests"
 
-msgid "_Quit"
-msgstr "_Iziet"
 
-msgid "Quit the application"
-msgstr "Iziet no aplikācijas"
 
-msgid "Show position _cursor"
-msgstr "Rādīt atrašanās _kursoru"
 
-msgid "_Lock on Road"
-msgstr "_Piesaistīt Ceļam"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "_Saglabāt orientāciju uz Ziemeļiem"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Mainīt kartes orientāciju uz ziemeļiem vai transportlīdzekli"
 
-msgid "_Roadbook"
-msgstr "_Ceļagrāmata"
 
-msgid "Show/hide route description"
-msgstr "Rādīt/slēpt maršruta aprakstu"
 
-msgid "_Autozoom"
-msgstr "_Autotālummiņa"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Ieslēgt/izslēgt automātisku tālummaiņu"
 
-msgid "_Fullscreen"
-msgstr "_Pilnekrāns"
 
-msgid "Data"
-msgstr "Dati"
 
-msgid "Pharmacy"
-msgstr "Farmācija"
 
-msgid "Restaurant"
-msgstr "Restorāns"
 
-msgid "Restaurant. Fast food"
-msgstr "Restorāns. Bistro"
 
-msgid "Hotel"
-msgstr "Viesnīca"
 
-msgid "Car parking"
-msgstr "Auto novietne"
 
-msgid "Fuel station"
-msgstr "Benzīntanks"
 
-msgid "Bank"
-msgstr "Banka"
 
-msgid "Hospital"
-msgstr "Slimnīca"
 
-msgid "Cinema"
-msgstr "Kino"
 
-msgid "Train station"
-msgstr "Vilcienu stacija"
 
-msgid "School"
-msgstr "Skola"
 
-msgid "Police"
-msgstr "Policija"
 
-msgid "Justice"
-msgstr "Tiesībsargi"
 
-msgid "Taxi"
-msgstr "Taksometrs"
 
-msgid "Shopping"
-msgstr "Iepirkšanās"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr "IP %s. %s"
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr "IP meklēšana"
 
-msgid "Select a category"
-msgstr "Izvēlieties kategoriju"
 
-msgid "Select a POI"
-msgstr "Izvēlaties IP"
 
-msgid " "
-msgstr " "
 
-msgid "Category"
-msgstr "Kategorija"
 
-msgid "Direction"
-msgstr "Norādes"
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr "Vārds"
 
-msgid "Visit Before"
-msgstr "Apmeklēt vispirms"
 
-msgid "N"
-msgstr "Z"
 
-msgid "NE"
-msgstr "ZA"
 
-msgid "E"
-msgstr "A"
 
-msgid "SE"
-msgstr "DA"
 
-msgid "S"
-msgstr "D"
 
-msgid "SW"
-msgstr "DR"
 
-msgid "W"
-msgstr "R"
 
-msgid "NW"
-msgstr "ZR"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1885,15 +1706,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr ""
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Ceļš 0000km  0+00:00 ETA"
 
 msgid "Help"
 msgstr "Palīdzība"

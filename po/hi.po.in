@@ -1596,278 +1596,99 @@ msgstr "बुकमार्क फ़ाइल लिखने में व�
 msgid "Map Point"
 msgstr "मानचित्र बिंदु"
 
-msgid "Car"
-msgstr "कार"
 
-msgid "Iso2"
-msgstr "ISO2"
 
-msgid "Iso3"
-msgstr "iso3"
 
 msgid "Country"
 msgstr "देश"
 
-msgid "Postal"
-msgstr "पोस्टल"
 
 msgid "Town"
 msgstr "नगर"
 
-msgid "District"
-msgstr "ज़िला"
 
 msgid "Street"
 msgstr "सड़क"
 
-msgid "Number"
-msgstr "संख्या"
 
-msgid "Enter Destination"
-msgstr "गंतव्य दर्ज करें"
 
-msgid "Zip Code"
-msgstr "ज़िप कोड / पिन कोड"
 
-msgid "City"
-msgstr "शहर"
 
-msgid "District/Township"
-msgstr "ज़िला / नगर पंचायत"
 
-msgid "Map"
-msgstr "मानचित्र"
 
-msgid "Bookmark"
-msgstr "बुकमार्क"
 
-msgid "Destination"
-msgstr "गंतव्य"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "_प्रदर्शन"
 
-msgid "_Route"
-msgstr "_मार्ग"
 
-msgid "_Former Destinations"
-msgstr "_पिछले गंतव्य"
 
-msgid "_Bookmarks"
-msgstr "_बुकमार्क"
 
-msgid "_Map"
-msgstr "_मानचित्र"
 
-msgid "_Layout"
-msgstr "_लेआउट"
 
-msgid "_Projection"
-msgstr "_प्रोजेक्शन"
 
-msgid "_Vehicle"
-msgstr "_वाहन"
 
-msgid "Zoom_Out"
-msgstr "दूर करें"
 
-msgid "Decrease zoom level"
-msgstr "दूर करें"
 
-msgid "Zoom_In"
-msgstr "बड़ा करें"
 
-msgid "Increase zoom level"
-msgstr "आवर्धन बढ़ाएँ"
 
-msgid "_Recalculate"
-msgstr "_पुनः गणना"
 
-msgid "Redraw map"
-msgstr "मानचित्र फिर से बनाएं"
 
-msgid "_Info"
-msgstr "_जानकारी"
 
-msgid "Set _destination"
-msgstr "_गंतव्य सेट करें"
 
-msgid "Opens address search dialog"
-msgstr "पता खोज संवाद खोलता है"
 
-msgid "_POI search"
-msgstr "_POI खोज"
 
-msgid "Opens POI search dialog"
-msgstr "POI खोज संवाद खोलता है"
 
-msgid "_Stop Navigation"
-msgstr "_नेविगेशन रोकें"
 
-msgid "Test"
-msgstr "परीक्षण"
 
-msgid "_Quit"
-msgstr "_बंद करें"
 
-msgid "Quit the application"
-msgstr "अनुप्रयोग बंद करें"
 
-msgid "Show position _cursor"
-msgstr "स्थिति _कर्सर दिखाएँ"
 
-msgid "_Lock on Road"
-msgstr "_सड़क पर लॉक करें"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "_दिशा उत्तर पर स्थिर रखें"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "मानचित्र की दिशा उत्तर या वाहन की ओर बदलता है"
 
-msgid "_Roadbook"
-msgstr "_रोडबुक"
 
-msgid "Show/hide route description"
-msgstr "मार्ग विवरण दिखाएँ/छिपाएँ"
 
-msgid "_Autozoom"
-msgstr "_स्वचलित ज़ूम"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "स्वचालित ज़ूम स्तर बदलना चालू/बंद करें"
 
-msgid "_Fullscreen"
-msgstr "_पूर्ण स्क्रीन"
 
-msgid "Data"
-msgstr "डेटा"
 
-msgid "Pharmacy"
-msgstr "दवा दुकान"
 
-msgid "Restaurant"
-msgstr "भोजनालय"
 
-msgid "Restaurant. Fast food"
-msgstr "त्वरित-भोजनालय"
 
-msgid "Hotel"
-msgstr "विश्रामालय"
 
-msgid "Car parking"
-msgstr "वाहन-स्थापन स्थल"
 
-msgid "Fuel station"
-msgstr "ईंधन-केन्द्र"
 
-msgid "Bank"
-msgstr "बैंक"
 
-msgid "Hospital"
-msgstr "आंकड़े"
 
-msgid "Cinema"
-msgstr "चलचित्र गृह"
 
-msgid "Train station"
-msgstr "रेलवे स्टेशन"
 
-msgid "School"
-msgstr "विद्यालय"
 
-msgid "Police"
-msgstr "पुलिस"
 
-msgid "Justice"
-msgstr "न्यायालय"
 
-msgid "Taxi"
-msgstr "टैक्सी"
 
-msgid "Shopping"
-msgstr "खरीदारी"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr "रुचि-बिन्दु %s. %s"
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr "रुचि-बिन्दु खोज"
 
-msgid "Select a category"
-msgstr "एक श्रेणी चुनें"
 
-msgid "Select a POI"
-msgstr "रुचि-बिन्दु चुनें"
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr "श्रेणी"
 
-msgid "Direction"
-msgstr "दिशा"
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr "नाम"
 
-msgid "Visit Before"
-msgstr "पहले भ्रमण किया हुआ"
 
-msgid "N"
-msgstr "उ (उत्तर)"
 
-msgid "NE"
-msgstr "उपू (उत्तर-पूर्व)"
 
-msgid "E"
-msgstr "पू (पूर्व)"
 
-msgid "SE"
-msgstr "दपू (दक्षिण-पूर्व)"
 
-msgid "S"
-msgstr "द (दक्षिण)"
 
-msgid "SW"
-msgstr "दपशि (दक्षिण-पश्चिम)"
 
-msgid "W"
-msgstr "पशि (पश्चिम)"
 
-msgid "NW"
-msgstr "उपशि (उत्तर-पश्चिम)"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1879,15 +1700,8 @@ msgstr "2D दो-आयामी"
 msgid "3D"
 msgstr "3D त्रि-आयामी"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "मार्ग 0000 कि.मी. 0+00:00 अनुमानित आगमन समय"
 
 msgid "Help"
 msgstr "सहायता"

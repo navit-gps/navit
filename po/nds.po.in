@@ -1602,278 +1602,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "Kartenpunkt"
 
-msgid "Car"
-msgstr "Auto"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Land"
 
-msgid "Postal"
-msgstr "Postanschrift"
 
 msgid "Town"
 msgstr "Stadt"
 
-msgid "District"
-msgstr "Bezirk"
 
 msgid "Street"
 msgstr "Straße"
 
-msgid "Number"
-msgstr "Nummer"
 
-msgid "Enter Destination"
-msgstr "Reiseziel eingeben"
 
-msgid "Zip Code"
-msgstr "Postleitzahl"
 
-msgid "City"
-msgstr "Stadt"
 
-msgid "District/Township"
-msgstr "Ortsteil/Gemeinde"
 
-msgid "Map"
-msgstr "Karte"
 
-msgid "Bookmark"
-msgstr "Lesezeichen"
 
-msgid "Destination"
-msgstr "Reiseziel"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Anzeige"
 
-msgid "_Route"
-msgstr "Route"
 
-msgid "_Former Destinations"
-msgstr "Vorherige Ziele"
 
-msgid "_Bookmarks"
-msgstr "Lesezeichen"
 
-msgid "_Map"
-msgstr "Karte"
 
-msgid "_Layout"
-msgstr "Erscheinungsbild"
 
-msgid "_Projection"
-msgstr "Darstellung"
 
-msgid "_Vehicle"
-msgstr "Fahrzeug"
 
-msgid "Zoom_Out"
-msgstr "Verkleinern"
 
-msgid "Decrease zoom level"
-msgstr ""
 
-msgid "Zoom_In"
-msgstr "Vergrößern"
 
-msgid "Increase zoom level"
-msgstr "näher zoomen"
 
-msgid "_Recalculate"
-msgstr "Neu berechnen"
 
-msgid "Redraw map"
-msgstr ""
 
-msgid "_Info"
-msgstr "Information"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr ""
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "Navigation beenden"
 
-msgid "Test"
-msgstr "Test"
 
-msgid "_Quit"
-msgstr "_Beenden"
 
-msgid "Quit the application"
-msgstr ""
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr "Auf Straße zeigen"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr ""
 
-msgid "_Roadbook"
-msgstr "Straßenatlas"
 
-msgid "Show/hide route description"
-msgstr ""
 
-msgid "_Autozoom"
-msgstr "automatischer Zoom"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr ""
 
-msgid "_Fullscreen"
-msgstr "Vollbild"
 
-msgid "Data"
-msgstr "Daten"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "N"
 
-msgid "NE"
-msgstr "NO"
 
-msgid "E"
-msgstr "O"
 
-msgid "SE"
-msgstr "SO"
 
-msgid "S"
-msgstr "S"
 
-msgid "SW"
-msgstr "SW"
 
-msgid "W"
-msgstr "W"
 
-msgid "NW"
-msgstr "NW"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1885,15 +1706,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Route 0000km 0+00:00 ETA"
 
 msgid "Help"
 msgstr "Hilfe"

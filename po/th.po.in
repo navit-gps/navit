@@ -1590,278 +1590,99 @@ msgstr ""
 msgid "Map Point"
 msgstr ""
 
-msgid "Car"
-msgstr "รถยนต์"
 
-msgid "Iso2"
-msgstr "ISO2"
 
-msgid "Iso3"
-msgstr "ISO3"
 
 msgid "Country"
 msgstr "ประเทศ"
 
-msgid "Postal"
-msgstr "ไปรษณีย์"
 
 msgid "Town"
 msgstr "เมือง"
 
-msgid "District"
-msgstr "เขต"
 
 msgid "Street"
 msgstr "ถนน"
 
-msgid "Number"
-msgstr "หมายเลข"
 
-msgid "Enter Destination"
-msgstr "กำหนด ที่หมาย"
 
-msgid "Zip Code"
-msgstr "รหัสไปรษณีย์"
 
-msgid "City"
-msgstr "เมือง"
 
-msgid "District/Township"
-msgstr ""
 
-msgid "Map"
-msgstr "แผนที่"
 
-msgid "Bookmark"
-msgstr ""
 
-msgid "Destination"
-msgstr "จุดหมาย"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "แสดง"
 
-msgid "_Route"
-msgstr "เส้นทาง"
 
-msgid "_Former Destinations"
-msgstr "ก่อนถึง ที่หมาย"
 
-msgid "_Bookmarks"
-msgstr "บุ๊กมาร์ก"
 
-msgid "_Map"
-msgstr "แผนที่"
 
-msgid "_Layout"
-msgstr "การจัดเรียง"
 
-msgid "_Projection"
-msgstr "การฉายแผนที่"
 
-msgid "_Vehicle"
-msgstr "ยานพาหนะ"
 
-msgid "Zoom_Out"
-msgstr "ขยายออก"
 
-msgid "Decrease zoom level"
-msgstr ""
 
-msgid "Zoom_In"
-msgstr "ขยายเข้า"
 
-msgid "Increase zoom level"
-msgstr ""
 
-msgid "_Recalculate"
-msgstr "คำนวนใหม่"
 
-msgid "Redraw map"
-msgstr ""
 
-msgid "_Info"
-msgstr "ข้อมูล"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr ""
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "หยุดการนำทาง"
 
-msgid "Test"
-msgstr "ทดสอบ"
 
-msgid "_Quit"
-msgstr "_ออกจากโปรแกรม"
 
-msgid "Quit the application"
-msgstr ""
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr ""
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr ""
 
-msgid "_Roadbook"
-msgstr ""
 
-msgid "Show/hide route description"
-msgstr ""
 
-msgid "_Autozoom"
-msgstr ""
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr ""
 
-msgid "_Fullscreen"
-msgstr "แสดงผลเต็มจอภาพ"
 
-msgid "Data"
-msgstr "ข้อมูล"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "เหนือ"
 
-msgid "NE"
-msgstr "ตะวันออกเฉียงเหนือ"
 
-msgid "E"
-msgstr "ตะวันออก"
 
-msgid "SE"
-msgstr "ตะวันออกเฉียงใต้"
 
-msgid "S"
-msgstr "ใต้"
 
-msgid "SW"
-msgstr "ตะวันตกเฉียงใต้"
 
-msgid "W"
-msgstr "ตะวันตก"
 
-msgid "NW"
-msgstr "ตะวันออกเฉียงเหนือ"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1873,15 +1694,8 @@ msgstr ""
 msgid "3D"
 msgstr ""
 
-msgid "OT"
-msgstr ""
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "เส้นทาง 0000km 0+00:00 ETA"
 
 msgid "Help"
 msgstr ""

@@ -1609,278 +1609,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "Locație pe hartă"
 
-msgid "Car"
-msgstr "Maşină"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Ţară"
 
-msgid "Postal"
-msgstr "Poştal"
 
 msgid "Town"
 msgstr "Oraş"
 
-msgid "District"
-msgstr "Cartier"
 
 msgid "Street"
 msgstr "Stradă"
 
-msgid "Number"
-msgstr "Număr"
 
-msgid "Enter Destination"
-msgstr "Introduceți destinaţia"
 
-msgid "Zip Code"
-msgstr "Cod poștal"
 
-msgid "City"
-msgstr "Oraș"
 
-msgid "District/Township"
-msgstr "District/Reședință"
 
-msgid "Map"
-msgstr "Hartă"
 
-msgid "Bookmark"
-msgstr "Semn de carte"
 
-msgid "Destination"
-msgstr "Destinaţie"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Ecran"
 
-msgid "_Route"
-msgstr "Traseu"
 
-msgid "_Former Destinations"
-msgstr "Destinații anterioare"
 
-msgid "_Bookmarks"
-msgstr "Semne de carte"
 
-msgid "_Map"
-msgstr "Hartă"
 
-msgid "_Layout"
-msgstr "Dispunere"
 
-msgid "_Projection"
-msgstr "Proiecție"
 
-msgid "_Vehicle"
-msgstr "Vehicul"
 
-msgid "Zoom_Out"
-msgstr "Depărtează"
 
-msgid "Decrease zoom level"
-msgstr "Scade nivelul de zoom"
 
-msgid "Zoom_In"
-msgstr "Apropie"
 
-msgid "Increase zoom level"
-msgstr "Creste nivelul de zoom"
 
-msgid "_Recalculate"
-msgstr "Recalculează"
 
-msgid "Redraw map"
-msgstr "Reînnoieste harta"
 
-msgid "_Info"
-msgstr "Informații"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr "Deschide căutare adresa"
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "Oprește navigarea"
 
-msgid "Test"
-msgstr "Testează"
 
-msgid "_Quit"
-msgstr "_Ieșire"
 
-msgid "Quit the application"
-msgstr "Ieşire din aplicaţie"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr "Fixează strada"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Schimbă orientarea hărtii spre nord sau la vehicul"
 
-msgid "_Roadbook"
-msgstr "Drum blocat"
 
-msgid "Show/hide route description"
-msgstr "Arată/ascunde descrierea rutei"
 
-msgid "_Autozoom"
-msgstr "Autozoom"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Activare/Dezactivare a schimbarii automate al zoomului"
 
-msgid "_Fullscreen"
-msgstr "Pe tot ecranul"
 
-msgid "Data"
-msgstr "Date"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "N"
 
-msgid "NE"
-msgstr "NE"
 
-msgid "E"
-msgstr "E"
 
-msgid "SE"
-msgstr "SE"
 
-msgid "S"
-msgstr "S"
 
-msgid "SW"
-msgstr "SV"
 
-msgid "W"
-msgstr "V"
 
-msgid "NW"
-msgstr "NV"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1892,15 +1713,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "Glob"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Rută 0000 km sosire estimată 0+00:00"
 
 msgid "Help"
 msgstr "Ajutor"

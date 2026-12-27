@@ -1606,278 +1606,99 @@ msgstr ""
 msgid "Map Point"
 msgstr ""
 
-msgid "Car"
-msgstr "Avto"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Država"
 
-msgid "Postal"
-msgstr "Pošta"
 
 msgid "Town"
 msgstr "Mesto"
 
-msgid "District"
-msgstr "Regija"
 
 msgid "Street"
 msgstr "Ulica"
 
-msgid "Number"
-msgstr "Številka"
 
-msgid "Enter Destination"
-msgstr "Vpišite cilj"
 
-msgid "Zip Code"
-msgstr "Poštna številka"
 
-msgid "City"
-msgstr "Mesto"
 
-msgid "District/Township"
-msgstr "Regija"
 
-msgid "Map"
-msgstr "Zemljevid"
 
-msgid "Bookmark"
-msgstr "Zaznamek"
 
-msgid "Destination"
-msgstr "Cilj"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Prikaz"
 
-msgid "_Route"
-msgstr "Načrt poti"
 
-msgid "_Former Destinations"
-msgstr "Prejšnji cilji"
 
-msgid "_Bookmarks"
-msgstr "Zaznamki"
 
-msgid "_Map"
-msgstr "Zemljevid"
 
-msgid "_Layout"
-msgstr "Razporeditev"
 
-msgid "_Projection"
-msgstr "Projekcija"
 
-msgid "_Vehicle"
-msgstr "Vozilo"
 
-msgid "Zoom_Out"
-msgstr "Pomanjšava"
 
-msgid "Decrease zoom level"
-msgstr "Zmanjšaj stopnjo povečave"
 
-msgid "Zoom_In"
-msgstr "Povečava"
 
-msgid "Increase zoom level"
-msgstr "Povečaj stopnjo povečave"
 
-msgid "_Recalculate"
-msgstr "Preračunaj"
 
-msgid "Redraw map"
-msgstr "Osveži zemljevid"
 
-msgid "_Info"
-msgstr "Podrobnosti"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr "Odpre dialog za iskanje naslova"
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "Ustavi navigacijo"
 
-msgid "Test"
-msgstr "Preizkus"
 
-msgid "_Quit"
-msgstr "_Izhod"
 
-msgid "Quit the application"
-msgstr "Končaj program"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr "Ostani na cesti"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr ""
 
-msgid "_Roadbook"
-msgstr "Načrt poti"
 
-msgid "Show/hide route description"
-msgstr ""
 
-msgid "_Autozoom"
-msgstr ""
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr ""
 
-msgid "_Fullscreen"
-msgstr "Celozaslonski način"
 
-msgid "Data"
-msgstr "Podatki"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "S"
 
-msgid "NE"
-msgstr "SV"
 
-msgid "E"
-msgstr "V"
 
-msgid "SE"
-msgstr "JV"
 
-msgid "S"
-msgstr "J"
 
-msgid "SW"
-msgstr "JZ"
 
-msgid "W"
-msgstr "Z"
 
-msgid "NW"
-msgstr "SZ"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1889,15 +1710,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr ""
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Načrt poti 0000km  0+00:00 ETA"
 
 msgid "Help"
 msgstr ""

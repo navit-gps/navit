@@ -1590,278 +1590,99 @@ msgstr ""
 msgid "Map Point"
 msgstr ""
 
-msgid "Car"
-msgstr ""
 
-msgid "Iso2"
-msgstr ""
 
-msgid "Iso3"
-msgstr ""
 
 msgid "Country"
 msgstr "나라"
 
-msgid "Postal"
-msgstr ""
 
 msgid "Town"
 msgstr "마을"
 
-msgid "District"
-msgstr "지역"
 
 msgid "Street"
 msgstr "거리"
 
-msgid "Number"
-msgstr ""
 
-msgid "Enter Destination"
-msgstr "목적지입력"
 
-msgid "Zip Code"
-msgstr "우편번호"
 
-msgid "City"
-msgstr "도시"
 
-msgid "District/Township"
-msgstr ""
 
-msgid "Map"
-msgstr "지도"
 
-msgid "Bookmark"
-msgstr "북마크"
 
-msgid "Destination"
-msgstr "목적지"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr ""
 
-msgid "_Route"
-msgstr "경로"
 
-msgid "_Former Destinations"
-msgstr "이전목적지"
 
-msgid "_Bookmarks"
-msgstr "북마크"
 
-msgid "_Map"
-msgstr "지도"
 
-msgid "_Layout"
-msgstr ""
 
-msgid "_Projection"
-msgstr ""
 
-msgid "_Vehicle"
-msgstr ""
 
-msgid "Zoom_Out"
-msgstr "줌아웃"
 
-msgid "Decrease zoom level"
-msgstr ""
 
-msgid "Zoom_In"
-msgstr "줌인"
 
-msgid "Increase zoom level"
-msgstr ""
 
-msgid "_Recalculate"
-msgstr "재계산"
 
-msgid "Redraw map"
-msgstr ""
 
-msgid "_Info"
-msgstr ""
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr ""
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "안내중지"
 
-msgid "Test"
-msgstr "테스트"
 
-msgid "_Quit"
-msgstr "종료"
 
-msgid "Quit the application"
-msgstr ""
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr ""
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr ""
 
-msgid "_Roadbook"
-msgstr ""
 
-msgid "Show/hide route description"
-msgstr ""
 
-msgid "_Autozoom"
-msgstr ""
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr ""
 
-msgid "_Fullscreen"
-msgstr "전체화면"
 
-msgid "Data"
-msgstr ""
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "북"
 
-msgid "NE"
-msgstr "복동"
 
-msgid "E"
-msgstr "동"
 
-msgid "SE"
-msgstr "남동"
 
-msgid "S"
-msgstr "남"
 
-msgid "SW"
-msgstr "남서"
 
-msgid "W"
-msgstr "서"
 
-msgid "NW"
-msgstr "북서"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1873,15 +1694,8 @@ msgstr ""
 msgid "3D"
 msgstr ""
 
-msgid "OT"
-msgstr ""
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr ""
 
 msgid "Help"
 msgstr ""

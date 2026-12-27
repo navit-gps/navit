@@ -1604,278 +1604,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "Vieta žemėlapyje"
 
-msgid "Car"
-msgstr "Automobilis"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Šalis:"
 
-msgid "Postal"
-msgstr "Pašto"
 
 msgid "Town"
 msgstr "Miestas"
 
-msgid "District"
-msgstr "Rajonas"
 
 msgid "Street"
 msgstr "Gatvė:"
 
-msgid "Number"
-msgstr "Numeris"
 
-msgid "Enter Destination"
-msgstr "Įveskite kelionės tikslą"
 
-msgid "Zip Code"
-msgstr "Pašto kodas"
 
-msgid "City"
-msgstr "Miestas"
 
-msgid "District/Township"
-msgstr "Rajonas/miestas"
 
-msgid "Map"
-msgstr "Žemėlapis"
 
-msgid "Bookmark"
-msgstr "Pažymėti"
 
-msgid "Destination"
-msgstr "Kelionės tikslas"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Rodyti"
 
-msgid "_Route"
-msgstr "Parinkti kelią"
 
-msgid "_Former Destinations"
-msgstr "Ankstesni tikslai"
 
-msgid "_Bookmarks"
-msgstr "Adresynas"
 
-msgid "_Map"
-msgstr "Žemėlapis"
 
-msgid "_Layout"
-msgstr "Išdėstymas"
 
-msgid "_Projection"
-msgstr "Projekcija"
 
-msgid "_Vehicle"
-msgstr "Transporto priemonė"
 
-msgid "Zoom_Out"
-msgstr "Sumažinti"
 
-msgid "Decrease zoom level"
-msgstr "Sumažinti mastelį"
 
-msgid "Zoom_In"
-msgstr "Padidinti"
 
-msgid "Increase zoom level"
-msgstr "Padidinti mastelį"
 
-msgid "_Recalculate"
-msgstr "Perskaičiuoti"
 
-msgid "Redraw map"
-msgstr "Perpiešti žemėlapį"
 
-msgid "_Info"
-msgstr "Informacija"
 
-msgid "Set _destination"
-msgstr "Nustatyti _tikslą"
 
-msgid "Opens address search dialog"
-msgstr "Atidaro adreso paieškos dialogą"
 
-msgid "_POI search"
-msgstr "Lankytinų vietų paieška"
 
-msgid "Opens POI search dialog"
-msgstr "Atidaro lankytinų vietų paieškos dialogą"
 
-msgid "_Stop Navigation"
-msgstr "Stabdyti navigaciją"
 
-msgid "Test"
-msgstr "Bandymas"
 
-msgid "_Quit"
-msgstr "_Išeiti"
 
-msgid "Quit the application"
-msgstr "Uždaryti programą"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr "Sekti kelią"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Perjungia žemėlapio orientaciją į šiaurę arba į judėjimo kryptį."
 
-msgid "_Roadbook"
-msgstr "Kelionės knyga"
 
-msgid "Show/hide route description"
-msgstr "Rodyti/slėpti maršruto aprašymą"
 
-msgid "_Autozoom"
-msgstr "Automatinis didinimas"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Įjungia/išjungia automatinį mastelio keitimą"
 
-msgid "_Fullscreen"
-msgstr "Visas ekranas"
 
-msgid "Data"
-msgstr "Duomenys"
 
-msgid "Pharmacy"
-msgstr "Vaistinė"
 
-msgid "Restaurant"
-msgstr "Restoranas"
 
-msgid "Restaurant. Fast food"
-msgstr "Valgykla. Greitas maistas"
 
-msgid "Hotel"
-msgstr "Viešbutis"
 
-msgid "Car parking"
-msgstr "Stovėjimo aikštelė"
 
-msgid "Fuel station"
-msgstr "Degalinė"
 
-msgid "Bank"
-msgstr "Bankas"
 
-msgid "Hospital"
-msgstr "Ligoninė"
 
-msgid "Cinema"
-msgstr "Kino teatras"
 
-msgid "Train station"
-msgstr "Geležinkelio stotis"
 
-msgid "School"
-msgstr "Mokykla"
 
-msgid "Police"
-msgstr "Policija"
 
-msgid "Justice"
-msgstr "Teismas"
 
-msgid "Taxi"
-msgstr "Taksi"
 
-msgid "Shopping"
-msgstr "Parduotuvė"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr "Lankytina vieta %s. %s"
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr "Lankytinų vietų paieška"
 
-msgid "Select a category"
-msgstr "Pasirinkite kategoriją"
 
-msgid "Select a POI"
-msgstr "Išrinkite lankytiną vietą"
 
-msgid " "
-msgstr " "
 
-msgid "Category"
-msgstr "Kategorija"
 
-msgid "Direction"
-msgstr "Kryptis"
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr "Vardas"
 
-msgid "Visit Before"
-msgstr "Aplankyi prieš"
 
-msgid "N"
-msgstr "Š"
 
-msgid "NE"
-msgstr "ŠR"
 
-msgid "E"
-msgstr "R"
 
-msgid "SE"
-msgstr "PR"
 
-msgid "S"
-msgstr "P"
 
-msgid "SW"
-msgstr "PV"
 
-msgid "W"
-msgstr "V"
 
-msgid "NW"
-msgstr "ŠV"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1887,15 +1708,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Liko kelio 0000km 0+00:00 atvykimo laikas"
 
 msgid "Help"
 msgstr "Žinynas"

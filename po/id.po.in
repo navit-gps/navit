@@ -1594,278 +1594,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "Letak pada peta"
 
-msgid "Car"
-msgstr "Mibil"
 
-msgid "Iso2"
-msgstr ""
 
-msgid "Iso3"
-msgstr ""
 
 msgid "Country"
 msgstr "Negara"
 
-msgid "Postal"
-msgstr "Pos"
 
 msgid "Town"
 msgstr "Kota"
 
-msgid "District"
-msgstr ""
 
 msgid "Street"
 msgstr "Jalan"
 
-msgid "Number"
-msgstr "Nomer"
 
-msgid "Enter Destination"
-msgstr "Masukan Tujuan"
 
-msgid "Zip Code"
-msgstr "kode Pos"
 
-msgid "City"
-msgstr "kota"
 
-msgid "District/Township"
-msgstr ""
 
-msgid "Map"
-msgstr "Peta"
 
-msgid "Bookmark"
-msgstr ""
 
-msgid "Destination"
-msgstr "Tujuan"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Tampilan"
 
-msgid "_Route"
-msgstr "Rute"
 
-msgid "_Former Destinations"
-msgstr ""
 
-msgid "_Bookmarks"
-msgstr ""
 
-msgid "_Map"
-msgstr "Peta"
 
-msgid "_Layout"
-msgstr ""
 
-msgid "_Projection"
-msgstr "Proyeksi"
 
-msgid "_Vehicle"
-msgstr "Kendaraan"
 
-msgid "Zoom_Out"
-msgstr ""
 
-msgid "Decrease zoom level"
-msgstr ""
 
-msgid "Zoom_In"
-msgstr ""
 
-msgid "Increase zoom level"
-msgstr ""
 
-msgid "_Recalculate"
-msgstr "Menghitung ulang"
 
-msgid "Redraw map"
-msgstr ""
 
-msgid "_Info"
-msgstr "Informasi"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr ""
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "Navigasi berhenti"
 
-msgid "Test"
-msgstr "Tes"
 
-msgid "_Quit"
-msgstr ""
 
-msgid "Quit the application"
-msgstr ""
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr ""
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr ""
 
-msgid "_Roadbook"
-msgstr "Panduan perjalanan"
 
-msgid "Show/hide route description"
-msgstr ""
 
-msgid "_Autozoom"
-msgstr "AutoZoom"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr ""
 
-msgid "_Fullscreen"
-msgstr "Layar penuh"
 
-msgid "Data"
-msgstr "Data"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "Utara"
 
-msgid "NE"
-msgstr "Timur Laut"
 
-msgid "E"
-msgstr "Timur"
 
-msgid "SE"
-msgstr "Tenggara"
 
-msgid "S"
-msgstr "Selatan"
 
-msgid "SW"
-msgstr "Barat Daya"
 
-msgid "W"
-msgstr "Barat"
 
-msgid "NW"
-msgstr "Barat Laut"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1877,15 +1698,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Rute 0000km  0+00:00 Perkiraan waktu kedatangan"
 
 msgid "Help"
 msgstr "Bantuan"

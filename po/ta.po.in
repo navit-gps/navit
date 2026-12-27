@@ -1610,278 +1610,99 @@ msgstr "புக்மார்க்குகள் கோப்பை எழ�
 msgid "Map Point"
 msgstr "வரைபட புள்ளி"
 
-msgid "Car"
-msgstr "கார்"
 
-msgid "Iso2"
-msgstr "ஐஎச்ஓ2"
 
-msgid "Iso3"
-msgstr "ஐஎச்ஒ3"
 
 msgid "Country"
 msgstr "நாடு"
 
-msgid "Postal"
-msgstr "தபால்"
 
 msgid "Town"
 msgstr "நகரம்"
 
-msgid "District"
-msgstr "மாவட்டம்"
 
 msgid "Street"
 msgstr "தெரு"
 
-msgid "Number"
-msgstr "எண்"
 
-msgid "Enter Destination"
-msgstr "இலக்கை உள்ளிடவும்"
 
-msgid "Zip Code"
-msgstr "சிப் குறியீடு"
 
-msgid "City"
-msgstr "நகரம்"
 
-msgid "District/Township"
-msgstr "மாவட்டம்/டவுன்சிப்"
 
-msgid "Map"
-msgstr "வரைபடம்"
 
-msgid "Bookmark"
-msgstr "புத்தககுறி"
 
-msgid "Destination"
-msgstr "இலக்கு"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "_ டிச்ப்ளே"
 
-msgid "_Route"
-msgstr "_ ரூட்"
 
-msgid "_Former Destinations"
-msgstr "_ வடிவும் இடங்கள்"
 
-msgid "_Bookmarks"
-msgstr "_Bookmarks"
 
-msgid "_Map"
-msgstr "வரைபடம்"
 
-msgid "_Layout"
-msgstr "_Layout"
 
-msgid "_Projection"
-msgstr "_ திட்டம்"
 
-msgid "_Vehicle"
-msgstr "_Vehicle"
 
-msgid "Zoom_Out"
-msgstr "சூம்_அவுட்"
 
-msgid "Decrease zoom level"
-msgstr "சூம் அளவைக் குறைக்கவும்"
 
-msgid "Zoom_In"
-msgstr "சூம்_இன்"
 
-msgid "Increase zoom level"
-msgstr "சூம் அளவை அதிகரிக்கவும்"
 
-msgid "_Recalculate"
-msgstr "_ ரெக்கல்கேட்"
 
-msgid "Redraw map"
-msgstr "வரைபடத்தை மறுவடிவமைக்கவும்"
 
-msgid "_Info"
-msgstr "_Info"
 
-msgid "Set _destination"
-msgstr "இலக்கை அமை"
 
-msgid "Opens address search dialog"
-msgstr "முகவரி தேடல் உரையாடலைத் திறக்கிறது"
 
-msgid "_POI search"
-msgstr "விபுள்ளி தேடல்"
 
-msgid "Opens POI search dialog"
-msgstr "விபுள்ளி தேடல் உரையாடலைத் திறக்கிறது"
 
-msgid "_Stop Navigation"
-msgstr "_ச்டாப் வழிசெலுத்தல்"
 
-msgid "Test"
-msgstr "தேர்வு"
 
-msgid "_Quit"
-msgstr "_Quit"
 
-msgid "Quit the application"
-msgstr "விண்ணப்பத்தை விட்டு வெளியேறவும்"
 
-msgid "Show position _cursor"
-msgstr "நிலை _cursor ஐக் காட்டு"
 
-msgid "_Lock on Road"
-msgstr "_ சாலையில் செல்லுங்கள்"
 
-msgid "_Follow Vehicle"
-msgstr "_வாகனத்தைப் பின்தொடரவும்"
 
-msgid "_Keep orientation to the North"
-msgstr "_ வடக்கே நோக்குநிலை"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "வரைபட நோக்குநிலையை வடக்கு அல்லது வாகனத்திற்கு மாற்றுகிறது"
 
-msgid "_Roadbook"
-msgstr "_ ரோட் புக்"
 
-msgid "Show/hide route description"
-msgstr "பாதை விளக்கத்தைக் காட்டவும்/மறைக்கவும்"
 
-msgid "_Autozoom"
-msgstr "தானிபெரிதாக்கி"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "தானியங்கி சூம் நிலை மாற்றத்தை இயக்கவும்/முடக்கவும்"
 
-msgid "_Fullscreen"
-msgstr "_Fullscreen"
 
-msgid "Data"
-msgstr "தகவல்கள்"
 
-msgid "Pharmacy"
-msgstr "மருந்தகம்"
 
-msgid "Restaurant"
-msgstr "உணவகம்"
 
-msgid "Restaurant. Fast food"
-msgstr "உணவகம். துரித உணவு"
 
-msgid "Hotel"
-msgstr "ஓட்டல்"
 
-msgid "Car parking"
-msgstr "கார் பார்க்கிங்"
 
-msgid "Fuel station"
-msgstr "எரிபொருள் நிலையம்"
 
-msgid "Bank"
-msgstr "வைப்பகம்"
 
-msgid "Hospital"
-msgstr "மருத்துவமனை"
 
-msgid "Cinema"
-msgstr "சினிமா"
 
-msgid "Train station"
-msgstr "ரயில் நிலையம்"
 
-msgid "School"
-msgstr "பள்ளி"
 
-msgid "Police"
-msgstr "போலீசார்"
 
-msgid "Justice"
-msgstr "அறம்"
 
-msgid "Taxi"
-msgstr "டாக்சி"
 
-msgid "Shopping"
-msgstr "சாப்பிங்"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr "கிமீ உள்ள திரை மையத்தில் இருந்து ஒரு தேடல் ஆரம் தேர்ந்தெடுக்கவும்"
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr "மைல்களில் திரை மையத்தில் இருந்து ஒரு தேடல் ஆரத்தைத் தேர்ந்தெடுக்கவும்"
 
-#, c-format
-msgid "POI %s. %s"
-msgstr "பின்னர் %s. %s"
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr "இலக்கை %ld, %ld என அமைக்கவும்"
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr "வரைபடத்தை %ld, %ld என அமைக்கவும்"
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr "அடுத்த வருகையை %ld, %ld என அமைக்கவும்"
 
-msgid "POI search"
-msgstr "பின்னர் தேடுங்கள்"
 
-msgid "Select a category"
-msgstr "ஒரு வகையைத் தேர்ந்தெடுக்கவும்"
 
-msgid "Select a POI"
-msgstr "ஒரு விருப்பபுள்ளியைத் தேர்ந்தெடு"
 
-msgid " "
-msgstr " "
 
-msgid "Category"
-msgstr "வகை"
 
-msgid "Direction"
-msgstr "திசை"
 
-msgid "Distance"
-msgstr "தூரம்"
 
-msgid "Name"
-msgstr "பெயர்"
 
-msgid "Visit Before"
-msgstr "முன் பார்வையிடவும்"
 
-msgid "N"
-msgstr "N"
 
-msgid "NE"
-msgstr "அது"
 
-msgid "E"
-msgstr "இ"
 
-msgid "SE"
-msgstr "உடன்"
 
-msgid "S"
-msgstr "கள்"
 
-msgid "SW"
-msgstr "தெமே"
 
-msgid "W"
-msgstr "W"
 
-msgid "NW"
-msgstr "வமே"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1893,15 +1714,8 @@ msgstr "மே"
 msgid "3D"
 msgstr "3ப"
 
-msgid "OT"
-msgstr "Ot"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr "பாதை %4.1f%s %02d:%02d எவநே"
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "வழி 0000 கிமீ 0+00: 00 எவநே"
 
 msgid "Help"
 msgstr "உதவி"

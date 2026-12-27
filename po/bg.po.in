@@ -1599,278 +1599,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "Точка на карта"
 
-msgid "Car"
-msgstr "Автомобил"
 
-msgid "Iso2"
-msgstr ""
 
-msgid "Iso3"
-msgstr ""
 
 msgid "Country"
 msgstr "Държава"
 
-msgid "Postal"
-msgstr "Пощенски"
 
 msgid "Town"
 msgstr "Град"
 
-msgid "District"
-msgstr "Окръг"
 
 msgid "Street"
 msgstr "Улица"
 
-msgid "Number"
-msgstr "Номер"
 
-msgid "Enter Destination"
-msgstr "Въведете мостоназначение"
 
-msgid "Zip Code"
-msgstr "Пощенски код"
 
-msgid "City"
-msgstr "Град"
 
-msgid "District/Township"
-msgstr "Община"
 
-msgid "Map"
-msgstr "Карта"
 
-msgid "Bookmark"
-msgstr "Отметка"
 
-msgid "Destination"
-msgstr "Местоназначение"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Показване"
 
-msgid "_Route"
-msgstr "Маршрут"
 
-msgid "_Former Destinations"
-msgstr "Предишни Местоназначения"
 
-msgid "_Bookmarks"
-msgstr "Отметки"
 
-msgid "_Map"
-msgstr "Карта"
 
-msgid "_Layout"
-msgstr "Изглед"
 
-msgid "_Projection"
-msgstr "Проекция"
 
-msgid "_Vehicle"
-msgstr "Превозно средство"
 
-msgid "Zoom_Out"
-msgstr "Отдалечи"
 
-msgid "Decrease zoom level"
-msgstr ""
 
-msgid "Zoom_In"
-msgstr "Приближи"
 
-msgid "Increase zoom level"
-msgstr ""
 
-msgid "_Recalculate"
-msgstr "Преизчисляване"
 
-msgid "Redraw map"
-msgstr "Опресни картата"
 
-msgid "_Info"
-msgstr "Информация"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr "Отваря прозорец Търсене на адрес"
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "Спри Навигацията"
 
-msgid "Test"
-msgstr "Тест"
 
-msgid "_Quit"
-msgstr "_Изход"
 
-msgid "Quit the application"
-msgstr "Изход от приложението"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr "Придържай към пътя"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr ""
 
-msgid "_Roadbook"
-msgstr "Пътна книга"
 
-msgid "Show/hide route description"
-msgstr "Покажи/скрий детайлите на маршрута"
 
-msgid "_Autozoom"
-msgstr ""
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Разреши/забрани смяната на нивото на увеличение"
 
-msgid "_Fullscreen"
-msgstr "Цял екран"
 
-msgid "Data"
-msgstr "Данни"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "С"
 
-msgid "NE"
-msgstr "СИ"
 
-msgid "E"
-msgstr "И"
 
-msgid "SE"
-msgstr "ЮИ"
 
-msgid "S"
-msgstr "Ю"
 
-msgid "SW"
-msgstr "ЮЗ"
 
-msgid "W"
-msgstr "З"
 
-msgid "NW"
-msgstr "СЗ"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1882,15 +1703,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr ""
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Маршрут 0000fкм 0+00:00 ОВП"
 
 msgid "Help"
 msgstr "Помощ"

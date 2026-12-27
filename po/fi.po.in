@@ -1603,281 +1603,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "Karttapiste"
 
-msgid "Car"
-msgstr "Auto"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Maa"
 
-#
-msgid "Postal"
-msgstr "Postinumero"
 
 msgid "Town"
 msgstr "Paikkakunta"
 
-#
-msgid "District"
-msgstr "Alue"
 
 msgid "Street"
 msgstr "Katu"
 
-msgid "Number"
-msgstr "Numero"
 
-#
-msgid "Enter Destination"
-msgstr "Anna kohde"
 
-msgid "Zip Code"
-msgstr "Postinumero"
 
-msgid "City"
-msgstr "Kaupunki"
 
-msgid "District/Township"
-msgstr "Maakunta"
 
-msgid "Map"
-msgstr "Kartta"
 
-msgid "Bookmark"
-msgstr "Kirjanmerkki"
 
-msgid "Destination"
-msgstr "Kohde"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Näyttö"
 
-msgid "_Route"
-msgstr "Reitti"
 
-msgid "_Former Destinations"
-msgstr "Aiemmat kohteet"
 
-msgid "_Bookmarks"
-msgstr "Kirjanmerkit"
 
-msgid "_Map"
-msgstr "Kartta"
 
-msgid "_Layout"
-msgstr "Pohja"
 
-msgid "_Projection"
-msgstr "Projektio"
 
-msgid "_Vehicle"
-msgstr "Kulkuneuvo"
 
-msgid "Zoom_Out"
-msgstr "Loitonna"
 
-msgid "Decrease zoom level"
-msgstr "Loitonna"
 
-msgid "Zoom_In"
-msgstr "Lähennä"
 
-msgid "Increase zoom level"
-msgstr "Lähennä"
 
-msgid "_Recalculate"
-msgstr "Laske uudelleen"
 
-msgid "Redraw map"
-msgstr "Piirrä kartta uudelleen"
 
-msgid "_Info"
-msgstr "Info"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr "Avaa osoitehaun ikkunan"
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "Lopeta navigointi"
 
-msgid "Test"
-msgstr "Testi"
 
-msgid "_Quit"
-msgstr "Sulje"
 
-msgid "Quit the application"
-msgstr "Lopeta sovellus"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr "Lukitse tiehen"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Vaihtaa kartan asentoa pohjoisen ja kulkuvälineen suunnan välillä"
 
-msgid "_Roadbook"
-msgstr "Ohjeistaja"
 
-msgid "Show/hide route description"
-msgstr "Näytä/piillota reitin kuvaus"
 
-msgid "_Autozoom"
-msgstr "Autom. suurennus"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Ota automaattinen lähennystason muuttaminen käyttöön tai pois käytöstä"
 
-msgid "_Fullscreen"
-msgstr "Koko ruutu"
 
-msgid "Data"
-msgstr "Tieto"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "N"
 
-msgid "NE"
-msgstr "NE"
 
-msgid "E"
-msgstr "E"
 
-msgid "SE"
-msgstr "SE"
 
-msgid "S"
-msgstr "S"
 
-msgid "SW"
-msgstr "SW"
 
-msgid "W"
-msgstr "W"
 
-msgid "NW"
-msgstr "NW"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1889,15 +1707,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Reitti 0000km, arvioitu aika 0+00:00"
 
 msgid "Help"
 msgstr "Ohje"

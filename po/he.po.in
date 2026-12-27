@@ -1598,278 +1598,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "נקודה במפה"
 
-msgid "Car"
-msgstr "מכונית"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "ארץ"
 
-msgid "Postal"
-msgstr "דואר"
 
 msgid "Town"
 msgstr "עיירה"
 
-msgid "District"
-msgstr "מחוז"
 
 msgid "Street"
 msgstr "רחוב"
 
-msgid "Number"
-msgstr "מס'"
 
-msgid "Enter Destination"
-msgstr "הכנס יעד"
 
-msgid "Zip Code"
-msgstr "מיקוד"
 
-msgid "City"
-msgstr "עיר"
 
-msgid "District/Township"
-msgstr "מחוז/איזור העיר"
 
-msgid "Map"
-msgstr "מפה"
 
-msgid "Bookmark"
-msgstr "סימניה"
 
-msgid "Destination"
-msgstr "יעד"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "תצוגה"
 
-msgid "_Route"
-msgstr "מסלול"
 
-msgid "_Former Destinations"
-msgstr "יעדים קודמים"
 
-msgid "_Bookmarks"
-msgstr "סימניות"
 
-msgid "_Map"
-msgstr "מפה"
 
-msgid "_Layout"
-msgstr "מערך"
 
-msgid "_Projection"
-msgstr "תכנון"
 
-msgid "_Vehicle"
-msgstr "רכב (ׂGPS)"
 
-msgid "Zoom_Out"
-msgstr "התרחק"
 
-msgid "Decrease zoom level"
-msgstr "התרחקות"
 
-msgid "Zoom_In"
-msgstr "התקרב"
 
-msgid "Increase zoom level"
-msgstr "התקרבות"
 
-msgid "_Recalculate"
-msgstr "חשב מחדש"
 
-msgid "Redraw map"
-msgstr "צייר מפה מחדש"
 
-msgid "_Info"
-msgstr "מידע"
 
-msgid "Set _destination"
-msgstr "הגדרת י_עד"
 
-msgid "Opens address search dialog"
-msgstr ""
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "עצור ניווט"
 
-msgid "Test"
-msgstr "בדיקה"
 
-msgid "_Quit"
-msgstr "_יציאה"
 
-msgid "Quit the application"
-msgstr "סגור יישום"
 
-msgid "Show position _cursor"
-msgstr "הצגת _סמן המיקום"
 
-msgid "_Lock on Road"
-msgstr "הנעל על הדרך"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "קיבוע הכיוון ל_צפון"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "החלפת כיווניות המפה לצפון או לפי כיוון הרכב"
 
-msgid "_Roadbook"
-msgstr "הוראות נסיעה"
 
-msgid "Show/hide route description"
-msgstr "הצגה/הסתרה של תיאור המסלול"
 
-msgid "_Autozoom"
-msgstr "זום אוטומטי"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "הפעלה/נטרול של שינוי אוטומטי של רמת תקריב"
 
-msgid "_Fullscreen"
-msgstr "מסך מלא"
 
-msgid "Data"
-msgstr "מידע"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "צ'"
 
-msgid "NE"
-msgstr "צפון מזרח"
 
-msgid "E"
-msgstr "מז'"
 
-msgid "SE"
-msgstr "דרום מזרח"
 
-msgid "S"
-msgstr "ד'"
 
-msgid "SW"
-msgstr "דרום מערב"
 
-msgid "W"
-msgstr "מע'"
 
-msgid "NW"
-msgstr "צפון מערב"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1881,15 +1702,8 @@ msgstr "דו-מימד"
 msgid "3D"
 msgstr "תלת מימד"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "מסלול 0000ק\"מ 0+00:00 זמן הגעה משוער"
 
 msgid "Help"
 msgstr "עזרה"

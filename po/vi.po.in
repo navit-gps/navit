@@ -1592,278 +1592,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "Map Point"
 
-msgid "Car"
-msgstr "Ô tô"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Quốc gia"
 
-msgid "Postal"
-msgstr "Bưu điện"
 
 msgid "Town"
 msgstr "Thị trấn"
 
-msgid "District"
-msgstr "Huyện"
 
 msgid "Street"
 msgstr "Phố"
 
-msgid "Number"
-msgstr "Số"
 
-msgid "Enter Destination"
-msgstr "Nhập nơi đến"
 
-msgid "Zip Code"
-msgstr "Mã bưu điện"
 
-msgid "City"
-msgstr "Thành phố"
 
-msgid "District/Township"
-msgstr "Huyện/Thị trấn nhỏ"
 
-msgid "Map"
-msgstr "Bản đồ"
 
-msgid "Bookmark"
-msgstr "Đánh dấu"
 
-msgid "Destination"
-msgstr "Điểm đến"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Hiển thị"
 
-msgid "_Route"
-msgstr "Tuyến"
 
-msgid "_Former Destinations"
-msgstr "Điểm đến trước"
 
-msgid "_Bookmarks"
-msgstr "Đánh dấu"
 
-msgid "_Map"
-msgstr "Bản đồ"
 
-msgid "_Layout"
-msgstr "Layout"
 
-msgid "_Projection"
-msgstr "Phép chiếu"
 
-msgid "_Vehicle"
-msgstr "Phương tiện"
 
-msgid "Zoom_Out"
-msgstr "Thu nhỏ"
 
-msgid "Decrease zoom level"
-msgstr "Giảm độ phóng đại"
 
-msgid "Zoom_In"
-msgstr "Phóng to"
 
-msgid "Increase zoom level"
-msgstr "Tăng độ phóng đại"
 
-msgid "_Recalculate"
-msgstr "Tính lại"
 
-msgid "Redraw map"
-msgstr "Vẽ lại bản đồ"
 
-msgid "_Info"
-msgstr "Thông tin"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr "Mở hộp thoại tìm địa chỉ"
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "Dừng dẫn đường"
 
-msgid "Test"
-msgstr "Kiểm tra"
 
-msgid "_Quit"
-msgstr "_Thoát"
 
-msgid "Quit the application"
-msgstr "Thoát ứng dụng"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr "Bám vào đường"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Hiển thị hướng của bản đồ theo hướng bắc hay hướng của phương tiện"
 
-msgid "_Roadbook"
-msgstr "Roadbook"
 
-msgid "Show/hide route description"
-msgstr "Hiển thị/ẩn mô tả về hành trình"
 
-msgid "_Autozoom"
-msgstr "Tự động thu phóng"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Bật/tắt tự động thay đổi độ phóng đại"
 
-msgid "_Fullscreen"
-msgstr "Toàn màn hình"
 
-msgid "Data"
-msgstr "Dữ liệu"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "Bắc"
 
-msgid "NE"
-msgstr "Đông Bắc"
 
-msgid "E"
-msgstr "Đông"
 
-msgid "SE"
-msgstr "Đông Nam"
 
-msgid "S"
-msgstr "Nam"
 
-msgid "SW"
-msgstr "Tây Nam"
 
-msgid "W"
-msgstr "Tây"
 
-msgid "NW"
-msgstr "Tây Bắc"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1875,15 +1696,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Tuyến 0000km  0+00:00 ETA"
 
 msgid "Help"
 msgstr "Trợ giúp"

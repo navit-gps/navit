@@ -1596,278 +1596,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "Mapako puntua"
 
-msgid "Car"
-msgstr "Berebila"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Herrialdea"
 
-msgid "Postal"
-msgstr "Posta"
 
 msgid "Town"
 msgstr "Herria"
 
-msgid "District"
-msgstr "Barrutia"
 
 msgid "Street"
 msgstr "Kalea"
 
-msgid "Number"
-msgstr "Zenbakia"
 
-msgid "Enter Destination"
-msgstr "Sartu helburua"
 
-msgid "Zip Code"
-msgstr "Posta-kodea"
 
-msgid "City"
-msgstr "Hiria"
 
-msgid "District/Township"
-msgstr "Auzoa"
 
-msgid "Map"
-msgstr "Mapa"
 
-msgid "Bookmark"
-msgstr "Gogokoa"
 
-msgid "Destination"
-msgstr "Helburua"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Bistaratzea"
 
-msgid "_Route"
-msgstr "Ibilbidea"
 
-msgid "_Former Destinations"
-msgstr "Aurreko Helburuak"
 
-msgid "_Bookmarks"
-msgstr "Gogokoak"
 
-msgid "_Map"
-msgstr "Mapa"
 
-msgid "_Layout"
-msgstr "Antolaketa"
 
-msgid "_Projection"
-msgstr "Proiekzioa"
 
-msgid "_Vehicle"
-msgstr "Ibilgailua"
 
-msgid "Zoom_Out"
-msgstr "Hurrundu"
 
-msgid "Decrease zoom level"
-msgstr "Txikitu zooma"
 
-msgid "Zoom_In"
-msgstr "Hurbildu"
 
-msgid "Increase zoom level"
-msgstr "Handitu zooma"
 
-msgid "_Recalculate"
-msgstr "Birkalkulatu"
 
-msgid "Redraw map"
-msgstr "Mapa Birmargotu"
 
-msgid "_Info"
-msgstr "Datuak"
 
-msgid "Set _destination"
-msgstr "Helburua ezarri"
 
-msgid "Opens address search dialog"
-msgstr "Ireki helbidea bilatzeko lehioa"
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "Nabigazioa Gelditu"
 
-msgid "Test"
-msgstr "Saiatu"
 
-msgid "_Quit"
-msgstr "_Irten"
 
-msgid "Quit the application"
-msgstr "Irten programatik"
 
-msgid "Show position _cursor"
-msgstr "Erakutsi kurtsore kokalekua"
 
-msgid "_Lock on Road"
-msgstr "Bidean oztopoa"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "Iparralderantz begira"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Maparen norabidea iparralde edo berebilaren artean aldatu"
 
-msgid "_Roadbook"
-msgstr "Gida"
 
-msgid "Show/hide route description"
-msgstr "Erakutsi/ezkutatu hibilbidearen berri"
 
-msgid "_Autozoom"
-msgstr "Autohanditu"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Zoom automatikoa onartu/debekatu"
 
-msgid "_Fullscreen"
-msgstr "Pantaila osoa"
 
-msgid "Data"
-msgstr "Datuak"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "I"
 
-msgid "NE"
-msgstr "IE"
 
-msgid "E"
-msgstr "E"
 
-msgid "SE"
-msgstr "HE"
 
-msgid "S"
-msgstr "H"
 
-msgid "SW"
-msgstr "HM"
 
-msgid "W"
-msgstr "M"
 
-msgid "NW"
-msgstr "IM"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1879,15 +1700,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr ""
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Ibilbide 0000km 0+00:00 EDI"
 
 msgid "Help"
 msgstr "Laguntza"
