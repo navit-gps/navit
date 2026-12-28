@@ -1,2 +1,6 @@
 [files]
 extend-exclude = ["*.gif", "*.jpeg", "*.jpg", "*.png"]
+
+[default.extend-words]
+# UDID (unique device identifier) is not a misspelling of UUID
+UDID = "UDID"
