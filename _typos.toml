@@ -4,4 +4,3 @@ extend-exclude = ["*.gif", "*.jpeg", "*.jpg", "*.png"]
 [default.extend-words]
 # fragments and proper nouns in wrapped doc listings/tables
 Ded = "Ded"
-ths = "ths"

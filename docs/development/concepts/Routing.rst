@@ -54,10 +54,10 @@ Diagnosing Routing Problems
 
 Turn on the route graph map in the Settings/Maps menu (Or from the Map
 menu in GTK). You will see lots of arrows and numbers. The numbers
-indicate the estimate of time in 10ths of seconds to reach your
-destination. The arrows will show the direction to the destination. If
-two very different numbers are close together but there should be a
-connection, there is most likely none.
+indicate the estimate of time to reach your destination, in tenths of
+a second (150 means 15 s). The arrows will show the direction to the
+destination. If two very different numbers are close together but
+there should be a connection, there is most likely none.
 
 Tweaks
 ------
