@@ -1108,10 +1108,11 @@ An osd item can have configuration flags using the following:
    <osd osd_configuration="1" />
 
 The OSD item will only be visible if the value of ``osd_configuration``
-from the ``navit`` tag bitwise ANDed with the value of
-``osd_configuration`` of the OSD is not zero. So you can have up to 32
-dynamically changeable osd layouts. Don't overuse this feature, since a
-non-visible osd will still consume memory and cpu cycles.
+from the ``navit`` tag is applied to the value of
+``osd_configuration`` of the OSD using a bitwise AND; the result must
+not be zero. So you can have up to 32 dynamically changeable osd
+layouts. Don't overuse this feature, since a non-visible osd will still
+consume memory and cpu cycles.
 
 Note that ``osd_configuration`` cannot be used together with
 ``enable_expression``: when both are specified for the same OSD item,
