@@ -1905,8 +1905,7 @@ elsewhere (e.g. in internal GUI menu items), prefix them with
        menu). This example toggles between a
        northing and vehicle oriented map.
 
-       ``comma
-       nd="orientation=orientation==0?-1:0"``
+       ``command="orientation=orientation==0?-1:0"``
    * - **pitch**
      - Use this attribute to vary the pitch
        of view (i.e. switch between 2D and 3D
@@ -1919,8 +1918,7 @@ elsewhere (e.g. in internal GUI menu items), prefix them with
      - The following example toggles speech
        enabled/disabled.
 
-       ``co
-       mmand="speech.active=!speech.active"``
+       ``command="speech.active=!speech.active"``
    * - **zoom**
      - Use this attribute to vary the zoom
        level. The following example sets the
