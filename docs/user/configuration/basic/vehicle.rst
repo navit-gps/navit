@@ -197,8 +197,9 @@ The ``vehicleprofile`` tag supports the following routing attributes:
   bit values.
 * **flags_forward_mask** - the bits that, in addition to ``flags``, a
   way must *not* have set in order to be used in the forward direction.
-  More technically: a way's ``flags`` are ANDed with this mask; the
-  result must match ``flags`` or the way must not be used.
+  More technically: this mask is applied to a way's ``flags`` using a
+  bitwise AND; the result must equal ``flags``, otherwise the way must
+  not be used.
 * **flags_reverse_mask** - identical to ``flags_forward_mask``, but for
   ways used in the reverse direction.
 * **route_depth** - sets which roads to consider for routing, as a
