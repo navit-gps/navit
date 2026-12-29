@@ -8,9 +8,9 @@
 # deepak09A <deepak09@live.com>, 2025.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-01 21:40+0100\n"
 "PO-Revision-Date: 2025-12-06 15:00+0000\n"
 "Last-Translator: deepak09A <deepak09@live.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -393,6 +393,9 @@ msgstr "इंटरचेंज"
 
 msgid "Exit"
 msgstr "निकास"
+
+msgid "destination set to"
+msgstr ""
 
 #. Android resource: @strings/position_popup_title
 msgid "Position"

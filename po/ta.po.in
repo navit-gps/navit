@@ -10,11 +10,11 @@
 # jkoan <jkoan@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
-"PO-Revision-Date: 2026-11-24 19:59+0000\n"
-"Last-Translator: jkoan <jkoan@users.noreply.hosted.weblate.org>\n"
+"POT-Creation-Date: 2026-12-01 21:40+0100\n"
+"PO-Revision-Date: 2026-03-02 06:09+0000\n"
+"Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/navit/navit-core/"
 "ta/>\n"
 "Language: ta\n"
@@ -396,6 +396,9 @@ msgstr "பரிமாற்றம்"
 
 msgid "Exit"
 msgstr "வெளியேறு"
+
+msgid "destination set to"
+msgstr ""
 
 #. Android resource: @strings/position_popup_title
 msgid "Position"
