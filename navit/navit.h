@@ -116,6 +116,18 @@ int navit_add_attr(struct navit *this_, struct attr *attr);
 int navit_remove_attr(struct navit *this_, struct attr *attr);
 struct attr_iter *navit_attr_iter_new(void *unused);
 void navit_attr_iter_destroy(struct attr_iter *iter);
+/**
+ * @brief Get the parsed language preference list.
+ *
+ * lang_pref is a write-only attribute: it is set through
+ * navit_set_attr(attr_lang_pref) but deliberately has no navit_get_attr() case,
+ * because it is stored as a NULL-terminated string array instead of a scalar
+ * attr value. Use this accessor to read it.
+ *
+ * @param this_ the navit instance
+ * @returns the language preference list, or NULL
+ */
+const char **navit_get_lang_pref(struct navit *this_);
 void navit_add_callback(struct navit *this_, struct callback *cb);
 void navit_remove_callback(struct navit *this_, struct callback *cb);
 void navit_set_position(struct navit *this_, struct pcoord *c);

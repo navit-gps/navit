@@ -46,6 +46,7 @@
 <!ATTLIST navit waypoints_flag CDATA #IMPLIED>
 <!ATTLIST navit zoom_min CDATA #IMPLIED>
 <!ATTLIST navit zoom_max CDATA #IMPLIED>
+<!ATTLIST navit lang_pref CDATA #IMPLIED>
 <!ELEMENT gui ANY>
 <!ATTLIST gui type CDATA #REQUIRED>
 <!ATTLIST gui menubar CDATA #IMPLIED>
