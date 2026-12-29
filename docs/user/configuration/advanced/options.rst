@@ -144,9 +144,16 @@ quoted; the text is not passed through a shell.
 
 Note that if any file that is needed to compose the complete phrase is
 missing then Navit will be silent. In that case a warning will be
-printed. Unfortunately, there is no complete list of the samples
-required. However, all the navigation text is contained in the
-translation files (.po files), so you can get a rough list.
+printed.
+There is a list of the samples required for the Dutch language.
+Lists for other languages can be created by reading the log file.i
+Look for lines containing "Cannot speak text" and create the missing audio files.
+The list for Dutch can be used as a starting point (the list for the numbers is the same in every language).
+Other texts are probably different because of the order of words in a sentence.
+
+WARNING: THERE ARE ANNOUNCEMENTS THAT CONTAIN GEOGRAPHICAL NAMES. SO THERE IS NO PRACTICAL USE FOR THIS FEATURE
+AT THIS MOMENT SINCE IT IS IMPOSSIBLE TO CREATE AUDIO FILES FOR ALL THE NAMES.
+A SOLUTION TO USE TEXT TO SPEECH FOR MISSING AUDIO FILES IS BEING TESTED.
 
 By default Navit is trying to announce street names. To disable this
 feature you can set *vocabulary_name* and *vocabulary_name_systematic*
