@@ -12,9 +12,9 @@
 # laznik https://launchpad.net/~orders-strings
 msgid ""
 msgstr ""
-"Project-Id-Version: navit 0.5.7\n"
+"Project-Id-Version: navit 0.5.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:46+0100\n"
+"POT-Creation-Date: 2026-12-16 23:26+0100\n"
 "PO-Revision-Date: 2024-04-13 17:26+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/navit/navit-core/"
@@ -2155,6 +2155,9 @@ msgstr "Pozor! Radar!"
 #. warning told
 msgid "Please decrease your speed"
 msgstr "Znížte rýchlosť proím"
+
+msgid "no destination"
+msgstr ""
 
 msgid "Vehicle Position"
 msgstr "Pozícia vozidla"
