@@ -1595,278 +1595,99 @@ msgstr "ബൂക്ക്മാര്‍ക്ക് എഴുതാന്‍ �
 msgid "Map Point"
 msgstr "ഭൂപടസ്ഥാനം"
 
-msgid "Car"
-msgstr "കാര്‍"
 
-msgid "Iso2"
-msgstr "ഐ എസ് ഓ 2 (ISO2)"
 
-msgid "Iso3"
-msgstr "ഐ. എസ്. ഒ 3"
 
 msgid "Country"
 msgstr "രാജ്യം"
 
-msgid "Postal"
-msgstr "തപാല്‍"
 
 msgid "Town"
 msgstr "പട്ടണം"
 
-msgid "District"
-msgstr "ജില്ല"
 
 msgid "Street"
 msgstr "തെരുവ്"
 
-msgid "Number"
-msgstr "അക്കം"
 
-msgid "Enter Destination"
-msgstr "ഉദ്ദിഷ്ടസ്ഥാനം ചേര്‍ക്കുക"
 
-msgid "Zip Code"
-msgstr "പിന്‍ കോഡ്"
 
-msgid "City"
-msgstr "നഗരം"
 
-msgid "District/Township"
-msgstr "ജില്ല/ടൗണ്ഷിപ്പ്"
 
-msgid "Map"
-msgstr "മാപ്പ്"
 
-msgid "Bookmark"
-msgstr "സൂചിതസ്ഥാനം(bookmark)"
 
-msgid "Destination"
-msgstr "ലക്ഷ്യസ്ഥാനം"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "പ്രദര്‍ശനം"
 
-msgid "_Route"
-msgstr "വഴി"
 
-msgid "_Former Destinations"
-msgstr "മുന്‍ ഉദ്ദിഷ്ട സ്ഥാനങ്ങള്‍"
 
-msgid "_Bookmarks"
-msgstr "_ഓര്‍മ്മക്കുറിപ്പുകള്‍"
 
-msgid "_Map"
-msgstr "_ഭൂപടം"
 
-msgid "_Layout"
-msgstr "_ക്രമീകരണം"
 
-msgid "_Projection"
-msgstr "_പ്രൊജക്ഷന്‍"
 
-msgid "_Vehicle"
-msgstr "‌‌‌_വാഹനം"
 
-msgid "Zoom_Out"
-msgstr "ചെറുതാക്കുക"
 
-msgid "Decrease zoom level"
-msgstr "ചെറുതാക്കുക"
 
-msgid "Zoom_In"
-msgstr "വലുതാക്കുക"
 
-msgid "Increase zoom level"
-msgstr "വലുതാക്കുക"
 
-msgid "_Recalculate"
-msgstr "_വീണ്ടും കണക്കാക്കുക"
 
-msgid "Redraw map"
-msgstr "മാപ് വീണ്ടും വരക്കുക"
 
-msgid "_Info"
-msgstr "വിവരം (_I)"
 
-msgid "Set _destination"
-msgstr "ലക്ഷ്യസ്ഥാനം ഉറപ്പിക്കുക"
 
-msgid "Opens address search dialog"
-msgstr "മേല്‍വിലാസം തിരയാന്‍ തുറക്കുക"
 
-msgid "_POI search"
-msgstr "_സ്ഥലങ്ങള്‍ തിരയുക"
 
-msgid "Opens POI search dialog"
-msgstr "സ്ഥലങ്ങള്‍ തിരയാനുള്ള താള്‍ തുറക്കുക"
 
-msgid "_Stop Navigation"
-msgstr "_വഴികാട്ടി നിറുത്തുക"
 
-msgid "Test"
-msgstr "പരീക്ഷണം"
 
-msgid "_Quit"
-msgstr "പുറത്ത് കടക്കുക"
 
-msgid "Quit the application"
-msgstr "നാവിറ്റില്‍ നിന്ന് പുറത്ത് പോവുക"
 
-msgid "Show position _cursor"
-msgstr "സ്ഥാനം കാണിക്കുക"
 
-msgid "_Lock on Road"
-msgstr "വീഥിയില്‍ നിറുത്തുക"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "വടക്കോട്ട് ദര്‍ശനം"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "വടക്കോട്ട് ദര്‍ശനം/സഞ്ചാര ദിശ"
 
-msgid "_Roadbook"
-msgstr "_ഭൂപടപുസ്തകം"
 
-msgid "Show/hide route description"
-msgstr "വഴി വിവരണം കാണിക്കുക/മറക്കുക"
 
-msgid "_Autozoom"
-msgstr "ശരിയായ വലിപ്പം തന്നത്താന്‍ കണക്കാക്കുക"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "തന്നത്താന്‍ വലിപ്പം  അനുവദിക്കുക/നിരസിക്കുക"
 
-msgid "_Fullscreen"
-msgstr "സ്ക്രീന്‍ പൂര്‍ണ്ണ വലിപ്പത്തില്‍ (_F)"
 
-msgid "Data"
-msgstr "വിവരങ്ങള്‍"
 
-msgid "Pharmacy"
-msgstr "മരുന്നു കട"
 
-msgid "Restaurant"
-msgstr "ഹോട്ടല്‍"
 
-msgid "Restaurant. Fast food"
-msgstr "തട്ടുകട"
 
-msgid "Hotel"
-msgstr "ഹോട്ടല്‍"
 
-msgid "Car parking"
-msgstr "കാര്‍ പാര്‍ക്കിങ്ങ്"
 
-msgid "Fuel station"
-msgstr "പെട്രോള്‍ പമ്പ്"
 
-msgid "Bank"
-msgstr "ബാങ്ക്"
 
-msgid "Hospital"
-msgstr "ആശുപത്രി"
 
-msgid "Cinema"
-msgstr "സിനിമ തിയറ്റര്‍"
 
-msgid "Train station"
-msgstr "റയില്‍വെ സ്ടേഷന്‍"
 
-msgid "School"
-msgstr "സ്കൂള്‍"
 
-msgid "Police"
-msgstr "പോലീസ് സ്ടേഷന്‍"
 
-msgid "Justice"
-msgstr "കോടതി"
 
-msgid "Taxi"
-msgstr "ടാക്സി സ്റ്റാന്റ്"
 
-msgid "Shopping"
-msgstr "കച്ചവടസ്ഥാപനം"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr "പി. ഓ. ഐ (ഇഷ്ടപെട്ട സ്ഥലങ്ങള്‍) %s. %s"
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr "സ്ഥലങ്ങള്‍  (POI) തിരയുക"
 
-msgid "Select a category"
-msgstr "ഒരു വിഭാഗം തെരഞ്ഞെടുക്കുക"
 
-msgid "Select a POI"
-msgstr "സ്ഥലങ്ങള്‍  (POI) തിരഞ്ഞെടുക്കുക"
 
-msgid " "
-msgstr " "
 
-msgid "Category"
-msgstr "വിഭാഗങ്ങള്‍"
 
-msgid "Direction"
-msgstr "ദിശ"
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr "പേരു്"
 
-msgid "Visit Before"
-msgstr "ഉദ്ദിഷ്ടസ്ഥാനത്തിന് മുന്പ് സന്ദര്‍ശിക്കുക"
 
-msgid "N"
-msgstr "വടക്ക് (N)"
 
-msgid "NE"
-msgstr "വടക്കുകിഴക്കു്"
 
-msgid "E"
-msgstr "കിഴക്ക് (E)"
 
-msgid "SE"
-msgstr "തെക്കുകിഴക്കു്"
 
-msgid "S"
-msgstr "തെക്ക് (S)"
 
-msgid "SW"
-msgstr "തെക്കുപടിഞ്ഞാറു്"
 
-msgid "W"
-msgstr "പടിഞ്ഞാറ് (W)"
 
-msgid "NW"
-msgstr "വടക്കുപടിഞ്ഞാറു്"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1878,15 +1699,8 @@ msgstr "ദ്വിമാനം"
 msgid "3D"
 msgstr "ത്രിമാനം"
 
-msgid "OT"
-msgstr "ഓ റ്റി"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "0000km ദൂരം  0+00:00 സമയത്ത് എത്തും"
 
 msgid "Help"
 msgstr "സഹായം"

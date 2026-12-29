@@ -51,7 +51,6 @@ logo used at
 
    -  Android application icon in apk (file res/drawable-\*/icon.png)
    -  Internal GUI menu about
-   -  GTK GUI window icon
    -  Qt icons?
 
 .. |ffda00ff.jpg| image:: ffda00ff.jpg

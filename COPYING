@@ -32,12 +32,6 @@ navit/gui/sdl/gui_sdl.h
 navit/gui/sdl/sdl_events.h
 navit/gui/sdl/cegui_keyboard.cpp
 navit/gui/sdl/gui_sdl_window.cpp
-navit/gui/gtk/gui_gtk.h
-navit/gui/gtk/gui_gtk_window.c
-navit/gui/gtk/datawindow.c
-navit/gui/gtk/destination.c
-navit/gui/gtk/gui_gtk_statusbar.c
-navit/gui/gtk/gui_gtk_action.c
 navit/gui/internal/gui_internal.c
 navit/graphics/opengl/graphics_opengl.c
 navit/graphics/gtk_gl_ext/graphics_gtk_gl_ext.c

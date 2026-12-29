@@ -1621,278 +1621,99 @@ msgstr "Не удалось сохранить файл закладок"
 msgid "Map Point"
 msgstr "Точка на карте"
 
-msgid "Car"
-msgstr "Авто"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Страна"
 
-msgid "Postal"
-msgstr "Индекс"
 
 msgid "Town"
 msgstr "Город"
 
-msgid "District"
-msgstr "Район"
 
 msgid "Street"
 msgstr "Улица"
 
-msgid "Number"
-msgstr "Номер"
 
-msgid "Enter Destination"
-msgstr "Введите пункт назначения"
 
-msgid "Zip Code"
-msgstr "Индекс"
 
-msgid "City"
-msgstr "Город"
 
-msgid "District/Township"
-msgstr "Район"
 
-msgid "Map"
-msgstr "Карта"
 
-msgid "Bookmark"
-msgstr "Закладка"
 
-msgid "Destination"
-msgstr "Пункт назначения"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Дисплей"
 
-msgid "_Route"
-msgstr "Маршрут"
 
-msgid "_Former Destinations"
-msgstr "Старые маршруты"
 
-msgid "_Bookmarks"
-msgstr "Закладки"
 
-msgid "_Map"
-msgstr "Карта"
 
-msgid "_Layout"
-msgstr "Схема"
 
-msgid "_Projection"
-msgstr "Проекция"
 
-msgid "_Vehicle"
-msgstr "Т/с"
 
-msgid "Zoom_Out"
-msgstr "Уменьшить"
 
-msgid "Decrease zoom level"
-msgstr "Уменьшить масштаб"
 
-msgid "Zoom_In"
-msgstr "Увеличить"
 
-msgid "Increase zoom level"
-msgstr "Увеличить масштаб"
 
-msgid "_Recalculate"
-msgstr "Пересчитать"
 
-msgid "Redraw map"
-msgstr "Обновить карту"
 
-msgid "_Info"
-msgstr "Информация"
 
-msgid "Set _destination"
-msgstr "Установить пункт назначения"
 
-msgid "Opens address search dialog"
-msgstr "Диалог поиска по адресу"
 
-msgid "_POI search"
-msgstr "Поиск _POI"
 
-msgid "Opens POI search dialog"
-msgstr "Открыть диалог поиска точек интереса"
 
-msgid "_Stop Navigation"
-msgstr "Остановить навигацию"
 
-msgid "Test"
-msgstr "Тест"
 
-msgid "_Quit"
-msgstr "_Выход"
 
-msgid "Quit the application"
-msgstr "Выйти из программы"
 
-msgid "Show position _cursor"
-msgstr "Показать/скрыть отметку текущей позиции"
 
-msgid "_Lock on Road"
-msgstr "Заблокировать дорогу"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "Ориентировать карту на север"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Переключить ориентацию карты на север или по ходу движения"
 
-msgid "_Roadbook"
-msgstr "Дорожный справочник"
 
-msgid "Show/hide route description"
-msgstr "Показать описание маршрута"
 
-msgid "_Autozoom"
-msgstr "Автомасштабирование"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Включить/выключить автоматическое масштабирование"
 
-msgid "_Fullscreen"
-msgstr "Во весь экран"
 
-msgid "Data"
-msgstr "Данные"
 
-msgid "Pharmacy"
-msgstr "Аптека"
 
-msgid "Restaurant"
-msgstr "Ресторан"
 
-msgid "Restaurant. Fast food"
-msgstr "Ресторан. Фастфуд"
 
-msgid "Hotel"
-msgstr "Гостиница"
 
-msgid "Car parking"
-msgstr "Стоянка"
 
-msgid "Fuel station"
-msgstr "Заправочная станция"
 
-msgid "Bank"
-msgstr "Банк"
 
-msgid "Hospital"
-msgstr "Больница"
 
-msgid "Cinema"
-msgstr "Кинотеатр"
 
-msgid "Train station"
-msgstr "Железнодорожная станция"
 
-msgid "School"
-msgstr "Школа"
 
-msgid "Police"
-msgstr "Полиция"
 
-msgid "Justice"
-msgstr "Суды"
 
-msgid "Taxi"
-msgstr "Такси"
 
-msgid "Shopping"
-msgstr "Магазин"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr "Поиск POI"
 
-msgid "Select a category"
-msgstr "Выберите категорию"
 
-msgid "Select a POI"
-msgstr "Выберите POI"
 
-msgid " "
-msgstr " "
 
-msgid "Category"
-msgstr "Категория"
 
-msgid "Direction"
-msgstr "Направление"
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr "Название"
 
-msgid "Visit Before"
-msgstr "Заехать перед..."
 
-msgid "N"
-msgstr "С"
 
-msgid "NE"
-msgstr "СВ"
 
-msgid "E"
-msgstr "В"
 
-msgid "SE"
-msgstr "ЮВ"
 
-msgid "S"
-msgstr "Ю"
 
-msgid "SW"
-msgstr "ЮЗ"
 
-msgid "W"
-msgstr "З"
 
-msgid "NW"
-msgstr "СЗ"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1904,15 +1725,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "Другой"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Маршрут 0000км  0+00:00 РВП"
 
 msgid "Help"
 msgstr "Справка"

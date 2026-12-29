@@ -115,11 +115,6 @@ navigation map to diagnose such problems.
    #. Enter the *Settings* submenu, followed by the *Maps* submenu.
    #. Enable the *Navigation* map.
 
--  **GTK GUI**:
-
-   #. Click on the *Map* item in the toolbar.
-   #. Enable the ''navigation:' map.
-
 You should see a navigation symbol at every point where an action is
 required. If the map looks correct, but Navit provided an incorrect
 announcement, the problem is most likely tracking and/or announcement

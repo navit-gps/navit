@@ -1593,278 +1593,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "සිතියමේ පොයින්ට්"
 
-msgid "Car"
-msgstr "මෝටර් රථය"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "රට"
 
-msgid "Postal"
-msgstr "තැපැල්"
 
 msgid "Town"
 msgstr "සුළු නගරය"
 
-msgid "District"
-msgstr "දිස්ත්‍රික්කය"
 
 msgid "Street"
 msgstr "වීදිය"
 
-msgid "Number"
-msgstr "අංකය"
 
-msgid "Enter Destination"
-msgstr "ගමනාන්තය ඇතුල් කරන්න"
 
-msgid "Zip Code"
-msgstr "තැපැල් අංකය"
 
-msgid "City"
-msgstr "නගරය"
 
-msgid "District/Township"
-msgstr "දිස්ත්‍රික්කය/සුළු නගරභාවය"
 
-msgid "Map"
-msgstr "සිතියම"
 
-msgid "Bookmark"
-msgstr "පිටුසන"
 
-msgid "Destination"
-msgstr "ගමනාන්තය"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr ""
 
-msgid "_Route"
-msgstr ""
 
-msgid "_Former Destinations"
-msgstr ""
 
-msgid "_Bookmarks"
-msgstr ""
 
-msgid "_Map"
-msgstr ""
 
-msgid "_Layout"
-msgstr ""
 
-msgid "_Projection"
-msgstr ""
 
-msgid "_Vehicle"
-msgstr ""
 
-msgid "Zoom_Out"
-msgstr ""
 
-msgid "Decrease zoom level"
-msgstr "විශාලන මට්ටම අඩුකරන්න"
 
-msgid "Zoom_In"
-msgstr ""
 
-msgid "Increase zoom level"
-msgstr "විශාලන මට්ටම වැඩිකරන්න"
 
-msgid "_Recalculate"
-msgstr ""
 
-msgid "Redraw map"
-msgstr "නැවත සිතියම අඳින්න"
 
-msgid "_Info"
-msgstr ""
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr "ලිපින සෙවුම් සංවාදය විවෘත කරයි"
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr ""
 
-msgid "Test"
-msgstr "පිරික්සුම"
 
-msgid "_Quit"
-msgstr "_ඉවත් වෙන්න"
 
-msgid "Quit the application"
-msgstr "යෙදුමෙන් ඉවත් වෙන්න"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr ""
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "සිතියම් දිශානතිය උතුරට හෝ වාහනයට විචලනය කරයි"
 
-msgid "_Roadbook"
-msgstr ""
 
-msgid "Show/hide route description"
-msgstr "පෙන්වන්න/සඟවන්න රවුට් විස්තරය"
 
-msgid "_Autozoom"
-msgstr ""
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "සක්‍රීය/ අක්‍රීය කරන්න ස්වයංක්‍රීය විශාලන මට්ටම් වෙනස"
 
-msgid "_Fullscreen"
-msgstr ""
 
-msgid "Data"
-msgstr "දත්ත"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "උ"
 
-msgid "NE"
-msgstr "උ නැ"
 
-msgid "E"
-msgstr "නැ"
 
-msgid "SE"
-msgstr "ද නැ"
 
-msgid "S"
-msgstr "ද"
 
-msgid "SW"
-msgstr "ද බ"
 
-msgid "W"
-msgstr "බ"
 
-msgid "NW"
-msgstr "උ බ"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1876,15 +1697,8 @@ msgstr "ද්විමාන"
 msgid "3D"
 msgstr "ත්‍රිමාන"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "රවුට් කරන්න 0000 කි.මී. 0+00:00 ETA"
 
 msgid "Help"
 msgstr "සහාය"

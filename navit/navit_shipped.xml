@@ -66,12 +66,6 @@
 		 -->
 
 		<!--
-		The following line let you select which graphical user interface you'd like to use.
-		Options include internal (optimized for touch screen devices), gtk (useful for desktop computers).
-		If you don't like the internal gui, set enabled=yes for the following tag and enabled=no for the gui internal tag
-		-->
-		<gui type="gtk" enabled="no" menubar="1" toolbar="1" statusbar="1"/>
-		<!--
 		In case of the internal GUI, you can even influence the size of the text and of the icons in the toolbar and the viewport.
 		Here's an example for a freerunner:
 		<gui type="internal" font_size="350" icon_xs="32" icon_s="96" icon_l="96"/>

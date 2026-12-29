@@ -1600,278 +1600,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "Σημείο Χάρτη"
 
-msgid "Car"
-msgstr "Αυτοκίνητο"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Χώρα"
 
-msgid "Postal"
-msgstr "Ταχυδρομική"
 
 msgid "Town"
 msgstr "Πόλη"
 
-msgid "District"
-msgstr "Επαρχία"
 
 msgid "Street"
 msgstr "Οδός"
 
-msgid "Number"
-msgstr "Αριθμός"
 
-msgid "Enter Destination"
-msgstr "Εισάγετε προορισμό"
 
-msgid "Zip Code"
-msgstr "Ταχ. Κώδικας"
 
-msgid "City"
-msgstr "Πόλη"
 
-msgid "District/Township"
-msgstr "Επαρχία/Οικισμός"
 
-msgid "Map"
-msgstr "Χάρτης"
 
-msgid "Bookmark"
-msgstr "Σελιδοδείκτης"
 
-msgid "Destination"
-msgstr "Προορισμός"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Προβολή"
 
-msgid "_Route"
-msgstr "Διαδρομή"
 
-msgid "_Former Destinations"
-msgstr "Προγενέστερες διαδρομές"
 
-msgid "_Bookmarks"
-msgstr "Σελιδοδείκτες"
 
-msgid "_Map"
-msgstr "Χάρτης"
 
-msgid "_Layout"
-msgstr "Διάταξη"
 
-msgid "_Projection"
-msgstr "Προβολή :"
 
-msgid "_Vehicle"
-msgstr "Όχημα"
 
-msgid "Zoom_Out"
-msgstr "Σμίκρυνση"
 
-msgid "Decrease zoom level"
-msgstr "Μείωση κλίμακας εστίασης"
 
-msgid "Zoom_In"
-msgstr "Μεγέθυνση"
 
-msgid "Increase zoom level"
-msgstr "Αυξηση κλίμακας εστίασης"
 
-msgid "_Recalculate"
-msgstr "Επαναϋπολογισμός"
 
-msgid "Redraw map"
-msgstr "Επανασχεδίαση χάρτη"
 
-msgid "_Info"
-msgstr "Πληροφορίες"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr "Ανοιγμα διαλόγου αναζήτησης διεύθυνσης"
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "Διακοπή πλοήγησης"
 
-msgid "Test"
-msgstr "Δοκιμή"
 
-msgid "_Quit"
-msgstr "_Έξοδος"
 
-msgid "Quit the application"
-msgstr "Έξοδος από την εφαρμογή"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr "Κλείδωμα στο δρόμο"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Εναλάσει το προσανατολισμό του χάρτη στο βορά ή στο αυτοκίνητο"
 
-msgid "_Roadbook"
-msgstr "Οδηγίες Διαδρομής"
 
-msgid "Show/hide route description"
-msgstr "Εμφάνιση/απόκρυψη περιγραφής δρομολογίου"
 
-msgid "_Autozoom"
-msgstr "Αυτόματο Ζουμ"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "(Απ)ενεργοποίηση αυτόματης αλλαγής εστίασης"
 
-msgid "_Fullscreen"
-msgstr "Πλήρης Οθόνη"
 
-msgid "Data"
-msgstr "Δεδομένα"
 
-msgid "Pharmacy"
-msgstr "Φαρμακείο"
 
-msgid "Restaurant"
-msgstr "Εστιατόριο"
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr "Ξενοδοχείο"
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr "Βενζινάδικο"
 
-msgid "Bank"
-msgstr "Τράπεζα"
 
-msgid "Hospital"
-msgstr "Νοσοκομείο"
 
-msgid "Cinema"
-msgstr "Κινηματογράφος"
 
-msgid "Train station"
-msgstr "Σταθμός τρένου"
 
-msgid "School"
-msgstr "Σχολείο"
 
-msgid "Police"
-msgstr "Αστυνομία"
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr "Ταξί"
 
-msgid "Shopping"
-msgstr "Αγορές"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr "Επιλέξτε μια κατηγορία"
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "Β"
 
-msgid "NE"
-msgstr "ΒΑ"
 
-msgid "E"
-msgstr "Α"
 
-msgid "SE"
-msgstr "ΝΑ"
 
-msgid "S"
-msgstr "Ν"
 
-msgid "SW"
-msgstr "ΝΔ"
 
-msgid "W"
-msgstr "Δ"
 
-msgid "NW"
-msgstr "ΒΔ"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1883,15 +1704,8 @@ msgstr "2Δ"
 msgid "3D"
 msgstr "3Δ"
 
-msgid "OT"
-msgstr "ΟΤ"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Διαδρομή 0000χλμ Χρόνος που απομένει 0+00:00"
 
 msgid "Help"
 msgstr "Βοήθεια"

@@ -95,11 +95,8 @@ function. Those functions return TRUE if wverything went fine and FALSE
 otherwise. If the bookmarks with specified name couldn't be found, those
 functions will return FALSE and do nothing.
 
-The last important thing is a callback, issued on map change:
-
-.. code:: c
-
-       bookmarks_add_callback(attr.u.bookmarks, callback_new_attr_1(callback_cast(gui_gtk_bookmarks_update), attr_bookmark_map, this));
+The last important thing is a callback, issued on map change. Register
+it with ``bookmarks_add_callback()`` using ``attr_bookmark_map``.
 
 It is issued only after bookmark operation was successfully written to
 file.

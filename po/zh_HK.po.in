@@ -1594,278 +1594,99 @@ msgstr ""
 msgid "Map Point"
 msgstr ""
 
-msgid "Car"
-msgstr "汽車"
 
-msgid "Iso2"
-msgstr ""
 
-msgid "Iso3"
-msgstr ""
 
 msgid "Country"
 msgstr "国家"
 
-msgid "Postal"
-msgstr "郵遞區號"
 
 msgid "Town"
 msgstr "城镇"
 
-msgid "District"
-msgstr "行政区"
 
 msgid "Street"
 msgstr "街"
 
-msgid "Number"
-msgstr "号"
 
-msgid "Enter Destination"
-msgstr "输入目的地"
 
-msgid "Zip Code"
-msgstr "邮政编码"
 
-msgid "City"
-msgstr "城市"
 
-msgid "District/Township"
-msgstr "區／鎮／鄉"
 
-msgid "Map"
-msgstr "地圖"
 
-msgid "Bookmark"
-msgstr "书签"
 
-msgid "Destination"
-msgstr "目的地"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "显示"
 
-msgid "_Route"
-msgstr "路"
 
-msgid "_Former Destinations"
-msgstr "前一个目的地"
 
-msgid "_Bookmarks"
-msgstr ""
 
-msgid "_Map"
-msgstr ""
 
-msgid "_Layout"
-msgstr ""
 
-msgid "_Projection"
-msgstr "投影"
 
-msgid "_Vehicle"
-msgstr "机动车"
 
-msgid "Zoom_Out"
-msgstr "放大"
 
-msgid "Decrease zoom level"
-msgstr "減少放大層次"
 
-msgid "Zoom_In"
-msgstr "缩小"
 
-msgid "Increase zoom level"
-msgstr "增加放大層次"
 
-msgid "_Recalculate"
-msgstr ""
 
-msgid "Redraw map"
-msgstr "重畫地圖"
 
-msgid "_Info"
-msgstr "信息"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr ""
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "停止浏览"
 
-msgid "Test"
-msgstr "测试"
 
-msgid "_Quit"
-msgstr "退出"
 
-msgid "Quit the application"
-msgstr "結束這個程式"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr ""
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "將地圖向着北面或車輛前進方向"
 
-msgid "_Roadbook"
-msgstr ""
 
-msgid "Show/hide route description"
-msgstr "顯示或隱藏路線說明"
 
-msgid "_Autozoom"
-msgstr ""
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "啟用或停用自動放大"
 
-msgid "_Fullscreen"
-msgstr "全屏"
 
-msgid "Data"
-msgstr "資料"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "北"
 
-msgid "NE"
-msgstr "北偏东（东北）"
 
-msgid "E"
-msgstr "東"
 
-msgid "SE"
-msgstr "南偏东（东南）"
 
-msgid "S"
-msgstr "南"
 
-msgid "SW"
-msgstr "南偏西（西南）"
 
-msgid "W"
-msgstr "西"
 
-msgid "NW"
-msgstr "北偏西"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1877,15 +1698,8 @@ msgstr ""
 msgid "3D"
 msgstr ""
 
-msgid "OT"
-msgstr ""
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "路線 0000千米  0+00:00 ETA"
 
 msgid "Help"
 msgstr ""

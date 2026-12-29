@@ -47,7 +47,7 @@ August 2011), so get it from the http://www.gtk.org/download/win32.php
 (32 bit) or http://www.gtk.org/download/win64.php (64 bit). It is
 recommended to download a pkc-config and gettext from the site,
 mentioned above. You may get full GTK3 download too, as you will be able
-to use a gtk graphics and gui. Qt graphics modules work too; see
+to use the gtk graphics backend. Qt graphics modules work too; see
 :doc:`/user/configuration/gui/qml` for known limitations of the legacy
 QML GUI.
 

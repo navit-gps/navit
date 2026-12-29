@@ -1615,278 +1615,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "Harita Noktası"
 
-msgid "Car"
-msgstr "Araç"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Isa3"
 
 msgid "Country"
 msgstr "Ülke"
 
-msgid "Postal"
-msgstr "Posta"
 
 msgid "Town"
 msgstr "Şehir"
 
-msgid "District"
-msgstr "Bölge"
 
 msgid "Street"
 msgstr "Cadde"
 
-msgid "Number"
-msgstr "Numara"
 
-msgid "Enter Destination"
-msgstr "Hedefi Giriniz"
 
-msgid "Zip Code"
-msgstr "Zip Kodu"
 
-msgid "City"
-msgstr "Şehir"
 
-msgid "District/Township"
-msgstr "Bölge/Mahal"
 
-msgid "Map"
-msgstr "Harita"
 
-msgid "Bookmark"
-msgstr "Yer imi"
 
-msgid "Destination"
-msgstr "Hedef"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Görüntüle"
 
-msgid "_Route"
-msgstr "Rota"
 
-msgid "_Former Destinations"
-msgstr "önceki istikamet"
 
-msgid "_Bookmarks"
-msgstr "Yer İmleri"
 
-msgid "_Map"
-msgstr "Harita"
 
-msgid "_Layout"
-msgstr "Yerleşim"
 
-msgid "_Projection"
-msgstr "İzdüşüm"
 
-msgid "_Vehicle"
-msgstr "Araç"
 
-msgid "Zoom_Out"
-msgstr "Uzaklaştır"
 
-msgid "Decrease zoom level"
-msgstr "Uzaklaştır"
 
-msgid "Zoom_In"
-msgstr "Yakınlaştır"
 
-msgid "Increase zoom level"
-msgstr "Yakınlaştır"
 
-msgid "_Recalculate"
-msgstr "Yeniden hesapla"
 
-msgid "Redraw map"
-msgstr "Haritayı tekrar çiz"
 
-msgid "_Info"
-msgstr "Bilgi"
 
-msgid "Set _destination"
-msgstr ""
 
-msgid "Opens address search dialog"
-msgstr "Adres aramayı açar"
 
-msgid "_POI search"
-msgstr "_POI arama"
 
-msgid "Opens POI search dialog"
-msgstr "POI arama penceresini açar"
 
-msgid "_Stop Navigation"
-msgstr "Dolaşmayı Durdur"
 
-msgid "Test"
-msgstr "Test"
 
-msgid "_Quit"
-msgstr "Çı_kış"
 
-msgid "Quit the application"
-msgstr "Uygulamadan çık"
 
-msgid "Show position _cursor"
-msgstr ""
 
-msgid "_Lock on Road"
-msgstr "Kapalı yol"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr ""
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr ""
 
-msgid "_Roadbook"
-msgstr "Yol Haritası"
 
-msgid "Show/hide route description"
-msgstr "Rota tanımını Göster/Gizle"
 
-msgid "_Autozoom"
-msgstr "Oto-yaklaş"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Otomatik yakınlaştırmayı açar/kapatır"
 
-msgid "_Fullscreen"
-msgstr "Tam Ekran"
 
-msgid "Data"
-msgstr "Veri"
 
-msgid "Pharmacy"
-msgstr "Eczane"
 
-msgid "Restaurant"
-msgstr "Restoran"
 
-msgid "Restaurant. Fast food"
-msgstr "Restoran. Hazır gıda"
 
-msgid "Hotel"
-msgstr "Otel"
 
-msgid "Car parking"
-msgstr "Otopark"
 
-msgid "Fuel station"
-msgstr "Akaryakıt istasyonu"
 
-msgid "Bank"
-msgstr "Banka"
 
-msgid "Hospital"
-msgstr "Hastane"
 
-msgid "Cinema"
-msgstr "Sinema"
 
-msgid "Train station"
-msgstr "Tren istasyonu"
 
-msgid "School"
-msgstr "Okul"
 
-msgid "Police"
-msgstr "Polis"
 
-msgid "Justice"
-msgstr "Adaley Sarayı"
 
-msgid "Taxi"
-msgstr "Taksi"
 
-msgid "Shopping"
-msgstr "Alışveriş"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr "POI %s. %s"
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr "POI arama"
 
-msgid "Select a category"
-msgstr "Bir kategori seç"
 
-msgid "Select a POI"
-msgstr "Bir POI se."
 
-msgid " "
-msgstr " "
 
-msgid "Category"
-msgstr "Kategori"
 
-msgid "Direction"
-msgstr "Yön"
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr "İsim"
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "K"
 
-msgid "NE"
-msgstr "KD"
 
-msgid "E"
-msgstr "D"
 
-msgid "SE"
-msgstr "GD"
 
-msgid "S"
-msgstr "G"
 
-msgid "SW"
-msgstr "GB"
 
-msgid "W"
-msgstr "B"
 
-msgid "NW"
-msgstr "Kuzey-Batı"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1898,15 +1719,8 @@ msgstr "2B"
 msgid "3D"
 msgstr "3B"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Rota 0000km 0+00:00 ETA"
 
 msgid "Help"
 msgstr "Yardım"

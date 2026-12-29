@@ -1624,278 +1624,99 @@ msgstr "Nepodařilo se zapsat do souboru s záložkama"
 msgid "Map Point"
 msgstr "Bod na mapě"
 
-msgid "Car"
-msgstr "Automobil"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Země"
 
-msgid "Postal"
-msgstr "Poštovní"
 
 msgid "Town"
 msgstr "Město"
 
-msgid "District"
-msgstr "Kraj/Okres"
 
 msgid "Street"
 msgstr "Ulice"
 
-msgid "Number"
-msgstr "Číslo"
 
-msgid "Enter Destination"
-msgstr "Zadejte cíl"
 
-msgid "Zip Code"
-msgstr "PSČ"
 
-msgid "City"
-msgstr "Město"
 
-msgid "District/Township"
-msgstr "Kraj/Okres"
 
-msgid "Map"
-msgstr "Mapa"
 
-msgid "Bookmark"
-msgstr "Záložka"
 
-msgid "Destination"
-msgstr "Cíl"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Zobrazit"
 
-msgid "_Route"
-msgstr "Trasa"
 
-msgid "_Former Destinations"
-msgstr "Minulé cíle"
 
-msgid "_Bookmarks"
-msgstr "Záložky"
 
-msgid "_Map"
-msgstr "Mapa"
 
-msgid "_Layout"
-msgstr "Rozvržení"
 
-msgid "_Projection"
-msgstr "Projekce"
 
-msgid "_Vehicle"
-msgstr "Vozidlo"
 
-msgid "Zoom_Out"
-msgstr "Zmenšit"
 
-msgid "Decrease zoom level"
-msgstr "Zmenší zvětšení"
 
-msgid "Zoom_In"
-msgstr "Zvětšit"
 
-msgid "Increase zoom level"
-msgstr "Zvýší zvětšení"
 
-msgid "_Recalculate"
-msgstr "Přepočítat"
 
-msgid "Redraw map"
-msgstr "Překreslí mapu"
 
-msgid "_Info"
-msgstr "Informace"
 
-msgid "Set _destination"
-msgstr "Nastavit _cíl"
 
-msgid "Opens address search dialog"
-msgstr "Otevře vyhledávání adres"
 
-msgid "_POI search"
-msgstr "_POI hledat"
 
-msgid "Opens POI search dialog"
-msgstr "Otevře dialog vyhledávání POI"
 
-msgid "_Stop Navigation"
-msgstr "Přestat navigovat"
 
-msgid "Test"
-msgstr "Vyzkoušet"
 
-msgid "_Quit"
-msgstr "_Konec"
 
-msgid "Quit the application"
-msgstr "Zavře aplikaci"
 
-msgid "Show position _cursor"
-msgstr "Zobrazit pozici _kurzoru"
 
-msgid "_Lock on Road"
-msgstr "Jet jen po silnici"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "_Orientovat na sever"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Přepíná orientaci mapy podle směru vozidla nebo severu"
 
-msgid "_Roadbook"
-msgstr "Itinerář"
 
-msgid "Show/hide route description"
-msgstr "Zobrazí/skryje popis cesty"
 
-msgid "_Autozoom"
-msgstr "Autozoom"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Povolí/zakáže automatické změny úrovně zoomu"
 
-msgid "_Fullscreen"
-msgstr "Celá obrazovka"
 
-msgid "Data"
-msgstr "Data"
 
-msgid "Pharmacy"
-msgstr "Lékárna"
 
-msgid "Restaurant"
-msgstr "Restaurace"
 
-msgid "Restaurant. Fast food"
-msgstr "Restaurace. Rychlé občerstvení"
 
-msgid "Hotel"
-msgstr "Hotel"
 
-msgid "Car parking"
-msgstr "Parkoviště"
 
-msgid "Fuel station"
-msgstr "Čerpací stanice"
 
-msgid "Bank"
-msgstr "Banka"
 
-msgid "Hospital"
-msgstr "Nemocnice"
 
-msgid "Cinema"
-msgstr "Kino"
 
-msgid "Train station"
-msgstr "Vlaková stanice"
 
-msgid "School"
-msgstr "Škola"
 
-msgid "Police"
-msgstr "Policie"
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr "Taxi"
 
-msgid "Shopping"
-msgstr "Nakupování"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr "POI %s. %s"
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr "Vyhledávání POI"
 
-msgid "Select a category"
-msgstr "Vyberte kategorii"
 
-msgid "Select a POI"
-msgstr "Vyberte POI"
 
-msgid " "
-msgstr " "
 
-msgid "Category"
-msgstr "Kategorie"
 
-msgid "Direction"
-msgstr "Směr"
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr "Název"
 
-msgid "Visit Before"
-msgstr "Navštívit před"
 
-msgid "N"
-msgstr "S"
 
-msgid "NE"
-msgstr "SV"
 
-msgid "E"
-msgstr "V"
 
-msgid "SE"
-msgstr "JV"
 
-msgid "S"
-msgstr "J"
 
-msgid "SW"
-msgstr "JZ"
 
-msgid "W"
-msgstr "Z"
 
-msgid "NW"
-msgstr "SZ"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1907,15 +1728,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Trasa 0000km  0+00:00 ETA"
 
 msgid "Help"
 msgstr "Nápověda"

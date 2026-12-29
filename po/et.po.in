@@ -1599,278 +1599,99 @@ msgstr "Järjehoidjate faili kirjutamine ebaõnnestus"
 msgid "Map Point"
 msgstr "Kaardipunkt"
 
-msgid "Car"
-msgstr "Auto"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Riik"
 
-msgid "Postal"
-msgstr "Postiindeks"
 
 msgid "Town"
 msgstr "Asula"
 
-msgid "District"
-msgstr "Linnaosa"
 
 msgid "Street"
 msgstr "Tänav"
 
-msgid "Number"
-msgstr "Number"
 
-msgid "Enter Destination"
-msgstr "Sisesta sihtpunkt"
 
-msgid "Zip Code"
-msgstr "Postiindeks"
 
-msgid "City"
-msgstr "Linn"
 
-msgid "District/Township"
-msgstr "Linnaosa"
 
-msgid "Map"
-msgstr "Kaart"
 
-msgid "Bookmark"
-msgstr "Järjehoidja"
 
-msgid "Destination"
-msgstr "Sihtpunkt"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "_Kuva"
 
-msgid "_Route"
-msgstr "_Teekond"
 
-msgid "_Former Destinations"
-msgstr "_Eelmised sihtkohad"
 
-msgid "_Bookmarks"
-msgstr "_Järjehoidjad"
 
-msgid "_Map"
-msgstr "_Kaart"
 
-msgid "_Layout"
-msgstr "_Paigutus"
 
-msgid "_Projection"
-msgstr "_Projektsioon"
 
-msgid "_Vehicle"
-msgstr "_Liiklusvahend"
 
-msgid "Zoom_Out"
-msgstr "Vähenda"
 
-msgid "Decrease zoom level"
-msgstr "Suurendustaseme vähendamine"
 
-msgid "Zoom_In"
-msgstr "Suurenda"
 
-msgid "Increase zoom level"
-msgstr "Suurendustaseme tõstmine"
 
-msgid "_Recalculate"
-msgstr "Arvuta uuesti"
 
-msgid "Redraw map"
-msgstr "Kaardi uuestijoonistamine"
 
-msgid "_Info"
-msgstr "_Teave"
 
-msgid "Set _destination"
-msgstr "Sihtpunkti _määramine"
 
-msgid "Opens address search dialog"
-msgstr "Ava aadressiotsingu aken"
 
-msgid "_POI search"
-msgstr "_Huvipunkti otsing"
 
-msgid "Opens POI search dialog"
-msgstr "Avab huvipunkti otsinguvaate"
 
-msgid "_Stop Navigation"
-msgstr "_Peata navigeerimine"
 
-msgid "Test"
-msgstr "Test"
 
-msgid "_Quit"
-msgstr "_Välju"
 
-msgid "Quit the application"
-msgstr "Rakenduse sulgemine"
 
-msgid "Show position _cursor"
-msgstr "Positsiooni_kursori näitamine"
 
-msgid "_Lock on Road"
-msgstr "_Lukusta tee peale"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "_Hoia põhjasuunda orienteerituna"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Vahetab kaardi suuna põhjasuunda või sõiduki järgi"
 
-msgid "_Roadbook"
-msgstr "_Teekonna raamat"
 
-msgid "Show/hide route description"
-msgstr "Näita teekonna kirjeldust või peida see"
 
-msgid "_Autozoom"
-msgstr "_Automaatne suurendus"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Luba/keela automaatne suurenduse muutmine"
 
-msgid "_Fullscreen"
-msgstr "_Täisekraan"
 
-msgid "Data"
-msgstr "Andmed"
 
-msgid "Pharmacy"
-msgstr "Apteek"
 
-msgid "Restaurant"
-msgstr "Restoran"
 
-msgid "Restaurant. Fast food"
-msgstr "Restoran. Kiirtoit"
 
-msgid "Hotel"
-msgstr "Hotell"
 
-msgid "Car parking"
-msgstr "Autoparkla"
 
-msgid "Fuel station"
-msgstr "Bensiinijaam"
 
-msgid "Bank"
-msgstr "Pank"
 
-msgid "Hospital"
-msgstr "Haigla"
 
-msgid "Cinema"
-msgstr "Kino"
 
-msgid "Train station"
-msgstr "Raudteejaam"
 
-msgid "School"
-msgstr "Kool"
 
-msgid "Police"
-msgstr "Politsei"
 
-msgid "Justice"
-msgstr "Kohus"
 
-msgid "Taxi"
-msgstr "Takso"
 
-msgid "Shopping"
-msgstr "kauplus"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr "Sisesta otsinguraadius kilomeetrites kaardi keskpunktist"
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr "Sisesta otsinguraadius miilides kaardi keskpunktist"
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr "Huvipunkti otsing"
 
-msgid "Select a category"
-msgstr "Vali kategooria"
 
-msgid "Select a POI"
-msgstr "Vali huvipunkt"
 
-msgid " "
-msgstr " "
 
-msgid "Category"
-msgstr "Kategooria"
 
-msgid "Direction"
-msgstr "Suund"
 
-msgid "Distance"
-msgstr "Vahemaa"
 
-msgid "Name"
-msgstr "Nimi"
 
-msgid "Visit Before"
-msgstr "Külasta enne"
 
-msgid "N"
-msgstr "N"
 
-msgid "NE"
-msgstr "NE"
 
-msgid "E"
-msgstr "E"
 
-msgid "SE"
-msgstr "SE"
 
-msgid "S"
-msgstr "S"
 
-msgid "SW"
-msgstr "SW"
 
-msgid "W"
-msgstr "W"
 
-msgid "NW"
-msgstr "NW"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1882,15 +1703,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Teekond 0000km 0+00:00 ETA"
 
 msgid "Help"
 msgstr "Abiinfo"

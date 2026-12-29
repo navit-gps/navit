@@ -22,7 +22,7 @@ To build maptool:
 -  libprotobuf-c-devel
 
 
-GTK Gui
+GTK
 =======
 
 -  gtk3-devel

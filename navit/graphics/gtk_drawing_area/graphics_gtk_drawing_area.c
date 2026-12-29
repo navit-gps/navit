@@ -916,11 +916,15 @@ static void get_data_window(struct graphics_priv *this, unsigned int xid) {
     gtk_window_set_default_size(GTK_WINDOW(this->win), this->win_w, this->win_h);
     dbg(lvl_debug, "h= %i, w= %i", this->win_h, this->win_w);
     gtk_window_set_title(GTK_WINDOW(this->win), this->window_title);
-    gtk_window_set_wmclass(GTK_WINDOW(this->win), "navit", this->window_title);
+    /* gtk_window_set_wmclass() is deprecated since GTK 3.22; WM_CLASS now derives from the program name. */
     gtk_widget_realize(this->win);
-    if (gtk_widget_get_parent(this->widget))
-        gtk_widget_reparent(this->widget, this->win);
-    else
+    if (gtk_widget_get_parent(this->widget)) {
+        /* gtk_widget_reparent() is deprecated; ref/remove/add/unref is what it did. */
+        g_object_ref(this->widget);
+        gtk_container_remove(GTK_CONTAINER(gtk_widget_get_parent(this->widget)), this->widget);
+        gtk_container_add(GTK_CONTAINER(this->win), this->widget);
+        g_object_unref(this->widget);
+    } else
         gtk_container_add(GTK_CONTAINER(this->win), this->widget);
     gtk_widget_show_all(this->win);
     gtk_widget_set_can_focus(this->widget, TRUE);

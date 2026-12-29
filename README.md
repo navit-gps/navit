@@ -13,7 +13,7 @@ On a Linux-based carputer \
      alt="Get it on Google Play"
      height="130">](https://play.google.com/store/apps/details?id=org.navitproject.navit) \
 Modular design with routing and rendering of one or more vector maps in various formats. \
-GTK and SDL user-interfaces with touch-screen displays. \
+Touch-friendly internal GUI; SDL, Qt5 and GTK+ graphics backends. \
 Current vehicle position from gpsd or directly from NMEA (GPS) sensors. \
 Optimal routes and directions spoken in 70+ languages. \
 Points of interest (POIs) in many formats.

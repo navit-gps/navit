@@ -25,7 +25,7 @@ GPSD Support
 gpsd-devel
 
 
-GTK Gui
+GTK
 -------
 
 -  gtk3-devel

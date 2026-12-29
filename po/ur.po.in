@@ -1597,278 +1597,99 @@ msgstr ""
 msgid "Map Point"
 msgstr "نقشہ کا نقطہ"
 
-msgid "Car"
-msgstr "کار"
 
-msgid "Iso2"
-msgstr "اسو 2"
 
-msgid "Iso3"
-msgstr "اسو 3"
 
 msgid "Country"
 msgstr "ملک"
 
-msgid "Postal"
-msgstr "ڈاک"
 
 msgid "Town"
 msgstr "ٹاؤن"
 
-msgid "District"
-msgstr "ضلع"
 
 msgid "Street"
 msgstr "سڑک"
 
-msgid "Number"
-msgstr "نمبر"
 
-msgid "Enter Destination"
-msgstr "منزل داخل کریں"
 
-msgid "Zip Code"
-msgstr "زپ کوڈ"
 
-msgid "City"
-msgstr "شہر"
 
-msgid "District/Township"
-msgstr "ضلع/قصبہ"
 
-msgid "Map"
-msgstr "نقشہ"
 
-msgid "Bookmark"
-msgstr "بک مارک"
 
-msgid "Destination"
-msgstr "منزل"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "ڈسپلئے"
 
-msgid "_Route"
-msgstr "راستہ"
 
-msgid "_Former Destinations"
-msgstr "سابقہ منازل"
 
-msgid "_Bookmarks"
-msgstr "بک مارکس"
 
-msgid "_Map"
-msgstr "نقشہ"
 
-msgid "_Layout"
-msgstr "بناوٹ"
 
-msgid "_Projection"
-msgstr "پروجیکشن"
 
-msgid "_Vehicle"
-msgstr "گاڑی"
 
-msgid "Zoom_Out"
-msgstr "چھوٹا کریں"
 
-msgid "Decrease zoom level"
-msgstr "زوم لیول کم کریں"
 
-msgid "Zoom_In"
-msgstr "بڑا کریں"
 
-msgid "Increase zoom level"
-msgstr "زوم لیول بڑہائیں"
 
-msgid "_Recalculate"
-msgstr "دوبارہ حساب"
 
-msgid "Redraw map"
-msgstr "نقشہ دوبارہ بنائیں"
 
-msgid "_Info"
-msgstr "معلومات"
 
-msgid "Set _destination"
-msgstr "منزل منتخب کریں"
 
-msgid "Opens address search dialog"
-msgstr "پتہ تلاش والا خانہ کھولیں"
 
-msgid "_POI search"
-msgstr ""
 
-msgid "Opens POI search dialog"
-msgstr ""
 
-msgid "_Stop Navigation"
-msgstr "نیویگیشن بند کریں"
 
-msgid "Test"
-msgstr "ٹیسٹ"
 
-msgid "_Quit"
-msgstr "_بند"
 
-msgid "Quit the application"
-msgstr "پروگرام بند کریں"
 
-msgid "Show position _cursor"
-msgstr "کرسر کا مقام دکھائیں"
 
-msgid "_Lock on Road"
-msgstr "سڑک پر گرفت"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "قطب نما کو شمال کی طرف رکھیں"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "قطب نما کو شمال یا گاڑی کی طرف کریں"
 
-msgid "_Roadbook"
-msgstr "روڈ بک"
 
-msgid "Show/hide route description"
-msgstr "دکھیں/نہ دیکھیں سفر کی تفصیل"
 
-msgid "_Autozoom"
-msgstr "خودکار زوم"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "فعال/غیر فعال کریں زوم کی خود کار تبدیلی"
 
-msgid "_Fullscreen"
-msgstr "پوری سکرین"
 
-msgid "Data"
-msgstr "ڈیٹا"
 
-msgid "Pharmacy"
-msgstr ""
 
-msgid "Restaurant"
-msgstr ""
 
-msgid "Restaurant. Fast food"
-msgstr ""
 
-msgid "Hotel"
-msgstr ""
 
-msgid "Car parking"
-msgstr ""
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr ""
 
-msgid "Hospital"
-msgstr ""
 
-msgid "Cinema"
-msgstr ""
 
-msgid "Train station"
-msgstr ""
 
-msgid "School"
-msgstr ""
 
-msgid "Police"
-msgstr ""
 
-msgid "Justice"
-msgstr ""
 
-msgid "Taxi"
-msgstr ""
 
-msgid "Shopping"
-msgstr ""
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr ""
 
-msgid "Select a category"
-msgstr ""
 
-msgid "Select a POI"
-msgstr ""
 
-msgid " "
-msgstr ""
 
-msgid "Category"
-msgstr ""
 
-msgid "Direction"
-msgstr ""
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr ""
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "شمال"
 
-msgid "NE"
-msgstr "شمال مشرق"
 
-msgid "E"
-msgstr "مشرق"
 
-msgid "SE"
-msgstr "جنوب مشرق"
 
-msgid "S"
-msgstr "جنوب"
 
-msgid "SW"
-msgstr "جنوب مغرب"
 
-msgid "W"
-msgstr "مغرب"
 
-msgid "NW"
-msgstr "شمال مغرب"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1880,15 +1701,8 @@ msgstr "2ڈی"
 msgid "3D"
 msgstr "3ڈی"
 
-msgid "OT"
-msgstr "او ٹی"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "سفر 0000 کلومیٹر 0+00:00 ETA"
 
 msgid "Help"
 msgstr "مدد"

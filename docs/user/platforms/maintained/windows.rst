@@ -3,12 +3,6 @@
 Windows
 =======
 
-.. figure:: Navit_win32_dutch.JPG
-   :alt: Navit under Windows, GTK GUI, Dutch translation
-   :width: 320px
-
-   Navit under Windows, GTK GUI, Dutch translation
-
 Download the binary distribution package of Navit
 -------------------------------------------------
 

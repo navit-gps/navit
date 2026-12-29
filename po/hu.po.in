@@ -1610,278 +1610,99 @@ msgstr "Hiba történt a könyvjelző állomány írása közben"
 msgid "Map Point"
 msgstr "Térképpont"
 
-msgid "Car"
-msgstr "Autó"
 
-msgid "Iso2"
-msgstr "Iso2"
 
-msgid "Iso3"
-msgstr "Iso3"
 
 msgid "Country"
 msgstr "Ország"
 
-msgid "Postal"
-msgstr "Ir. szám"
 
 msgid "Town"
 msgstr "Város"
 
-msgid "District"
-msgstr "Kerület"
 
 msgid "Street"
 msgstr "Utca"
 
-msgid "Number"
-msgstr "Házszám"
 
-msgid "Enter Destination"
-msgstr "Úticél megadása"
 
-msgid "Zip Code"
-msgstr "Irányítószám"
 
-msgid "City"
-msgstr "Város"
 
-msgid "District/Township"
-msgstr "Kerület/Környék"
 
-msgid "Map"
-msgstr "Térkép"
 
-msgid "Bookmark"
-msgstr "Könyvjelző"
 
-msgid "Destination"
-msgstr "Úticél"
 
-#. TRANSLATORS: These texts are for menu items in GTK GUI. The _ indicates the mnemonic key (=underlined character)
-#. for this menu item. Please place the _ before a suitable character in the translation (or omit it if no mnemonic
-#. key is desired).
-msgid "_Display"
-msgstr "Megjelenítés"
 
-msgid "_Route"
-msgstr "Útvonal"
 
-msgid "_Former Destinations"
-msgstr "Korábbi úticélok"
 
-msgid "_Bookmarks"
-msgstr "Könyvjelzők"
 
-msgid "_Map"
-msgstr "Térkép"
 
-msgid "_Layout"
-msgstr "Elrendezés"
 
-msgid "_Projection"
-msgstr "Vetület"
 
-msgid "_Vehicle"
-msgstr "Jármű"
 
-msgid "Zoom_Out"
-msgstr "Távolítás"
 
-msgid "Decrease zoom level"
-msgstr "Távolítás"
 
-msgid "Zoom_In"
-msgstr "Közelítés"
 
-msgid "Increase zoom level"
-msgstr "Közelítés"
 
-msgid "_Recalculate"
-msgstr "Újratervezés"
 
-msgid "Redraw map"
-msgstr "Térkép újrarajzolása"
 
-msgid "_Info"
-msgstr "Információk"
 
-msgid "Set _destination"
-msgstr "Cél beállítása"
 
-msgid "Opens address search dialog"
-msgstr "Címkeresés"
 
-msgid "_POI search"
-msgstr "_POI keresés"
 
-msgid "Opens POI search dialog"
-msgstr "POI keresés megnyitása"
 
-msgid "_Stop Navigation"
-msgstr "Navigálás vége"
 
-msgid "Test"
-msgstr "Teszt"
 
-msgid "_Quit"
-msgstr "_Kilépés"
 
-msgid "Quit the application"
-msgstr "Kilépés az alkalmazásból"
 
-msgid "Show position _cursor"
-msgstr "Helyzetjelző megjelenítése"
 
-msgid "_Lock on Road"
-msgstr "Rögzítés az úthoz"
 
-msgid "_Follow Vehicle"
-msgstr ""
 
-msgid "_Keep orientation to the North"
-msgstr "A tájolás észak felé tartása"
 
-msgid "Switches map orientation to the north or the vehicle"
-msgstr "Térkép rögzítése északra vagy a jármű irányához"
 
-msgid "_Roadbook"
-msgstr "Útikalauz"
 
-msgid "Show/hide route description"
-msgstr "Útvonal leírás megjelenítése/elrejtése"
 
-msgid "_Autozoom"
-msgstr "Ráközelítés"
 
-msgid "Enable/disable automatic zoom level changing"
-msgstr "Automatikus közelítés engedélyezése/tiltása"
 
-msgid "_Fullscreen"
-msgstr "Teljes képernyő"
 
-msgid "Data"
-msgstr "Adat"
 
-msgid "Pharmacy"
-msgstr "Gyógyszertár"
 
-msgid "Restaurant"
-msgstr "Étterem"
 
-msgid "Restaurant. Fast food"
-msgstr "Étterem. Gyorsétterem"
 
-msgid "Hotel"
-msgstr "Szálloda"
 
-msgid "Car parking"
-msgstr "Parkoló"
 
-msgid "Fuel station"
-msgstr ""
 
-msgid "Bank"
-msgstr "Bank"
 
-msgid "Hospital"
-msgstr "Kórház"
 
-msgid "Cinema"
-msgstr "Mozi"
 
-msgid "Train station"
-msgstr "Vasútállomás"
 
-msgid "School"
-msgstr "Iskola"
 
-msgid "Police"
-msgstr "Rendőrség"
 
-msgid "Justice"
-msgstr "Bíróság"
 
-msgid "Taxi"
-msgstr "Taxi"
 
-msgid "Shopping"
-msgstr "Bevásárlás"
 
-#. Input is in kilometers
-msgid "Select a search radius from screen center in km"
-msgstr ""
 
-#. Input is in miles.
-msgid "Select a search radius from screen center in miles"
-msgstr ""
 
-#, c-format
-msgid "POI %s. %s"
-msgstr ""
 
-#, c-format
-msgid "Set destination to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set map to %ld, %ld "
-msgstr ""
 
-#, c-format
-msgid "Set next visit to %ld, %ld "
-msgstr ""
 
-msgid "POI search"
-msgstr "POI keresés"
 
-msgid "Select a category"
-msgstr "Válasszon egy kategóriát"
 
-msgid "Select a POI"
-msgstr "POI kiválasztása"
 
-msgid " "
-msgstr " "
 
-msgid "Category"
-msgstr "Kategória"
 
-msgid "Direction"
-msgstr "Irány"
 
-msgid "Distance"
-msgstr ""
 
-msgid "Name"
-msgstr "Név:"
 
-msgid "Visit Before"
-msgstr ""
 
-msgid "N"
-msgstr "É"
 
-msgid "NE"
-msgstr "ÉK"
 
-msgid "E"
-msgstr "K"
 
-msgid "SE"
-msgstr "DK"
 
-msgid "S"
-msgstr "D"
 
-msgid "SW"
-msgstr "DNy"
 
-msgid "W"
-msgstr "Ny"
 
-msgid "NW"
-msgstr "ÉNy"
 
 #. Android resource: @strings/no
 msgid "No"
@@ -1893,15 +1714,8 @@ msgstr "2D"
 msgid "3D"
 msgstr "3D"
 
-msgid "OT"
-msgstr "OT"
 
-#, c-format
-msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
 
-msgid "Route 0000km  0+00:00 ETA"
-msgstr "Útvonal hossza 0000km, becsült menetidő: 0+00:00"
 
 msgid "Help"
 msgstr "Súgó"

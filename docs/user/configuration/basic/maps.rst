@@ -43,7 +43,7 @@ The ``<map>`` tag supports the following attributes:
 Multiple Maps
 -------------
 
-Navit can display multiple maps simultaneously. You can enable or disable specific maps at runtime using the GTK GUI.
+Navit can display multiple maps simultaneously. You can enable or disable specific maps at runtime using the GUI.
 
 
 Getting Maps
