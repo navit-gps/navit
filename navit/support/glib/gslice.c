@@ -901,6 +901,16 @@ g_slice_free1 (gsize    mem_size,
     }
 }
 
+static inline gpointer
+slice_chain_next (guint8 *current,
+                  gsize   next_offset)
+{
+  gpointer next;
+
+  memcpy (&next, current + next_offset, sizeof (next));
+  return next;
+}
+
 void
 g_slice_free_chain_with_offset (gsize    mem_size,
                                 gpointer mem_chain,
@@ -931,7 +941,7 @@ g_slice_free_chain_with_offset (gsize    mem_size,
       while (slice)
         {
           guint8 *current = slice;
-          slice = *(gpointer*) (current + next_offset);
+          slice = slice_chain_next (current, next_offset);
           if (G_UNLIKELY (allocator->config.debug_blocks) &&
               !smc_notify_free (current, mem_size))
             abort();
@@ -952,7 +962,7 @@ g_slice_free_chain_with_offset (gsize    mem_size,
       while (slice)
         {
           guint8 *current = slice;
-          slice = *(gpointer*) (current + next_offset);
+          slice = slice_chain_next (current, next_offset);
           if (G_UNLIKELY (allocator->config.debug_blocks) &&
               !smc_notify_free (current, mem_size))
             abort();
@@ -966,7 +976,7 @@ g_slice_free_chain_with_offset (gsize    mem_size,
     while (slice)
       {
         guint8 *current = slice;
-        slice = *(gpointer*) (current + next_offset);
+        slice = slice_chain_next (current, next_offset);
         if (G_UNLIKELY (allocator->config.debug_blocks) &&
             !smc_notify_free (current, mem_size))
           abort();
@@ -1035,7 +1045,7 @@ allocator_add_slab (Allocator *allocator,
   /* assert alignment */
   mem_assert (aligned_memory == (gpointer) addr);
   /* basic slab info setup */
-  sinfo = (SlabInfo*) (mem + page_size - SLAB_INFO_SIZE);
+  sinfo = (SlabInfo*) (gpointer) (mem + page_size - SLAB_INFO_SIZE);
   sinfo->n_allocated = 0;
   sinfo->chunks = NULL;
   /* figure cache colorization */
@@ -1047,11 +1057,11 @@ allocator_add_slab (Allocator *allocator,
       allocator->color_accu += allocator->config.color_increment;
     }
   /* add chunks to free list */
-  chunk = (ChunkLink*) (mem + color);
+  chunk = (ChunkLink*) (gpointer) (mem + color);
   sinfo->chunks = chunk;
   for (i = 0; i < n_chunks - 1; i++)
     {
-      chunk->next = (ChunkLink*) ((guint8*) chunk + chunk_size);
+      chunk->next = (ChunkLink*) (gpointer) ((guint8*) chunk + chunk_size);
       chunk = chunk->next;
     }
   chunk->next = NULL;   /* last chunk */
@@ -1088,7 +1098,7 @@ slab_allocator_free_chunk (gsize    chunk_size,
   gsize addr = ((gsize) mem / page_size) * page_size;
   /* mask page adress */
   guint8 *page = (guint8*) addr;
-  SlabInfo *sinfo = (SlabInfo*) (page + page_size - SLAB_INFO_SIZE);
+  SlabInfo *sinfo = (SlabInfo*) (gpointer) (page + page_size - SLAB_INFO_SIZE);
   /* assert valid chunk count */
   mem_assert (sinfo->n_allocated > 0);
   /* add chunk to free list */

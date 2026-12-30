@@ -1338,7 +1338,7 @@ g_utf16_to_ucs4 (const gunichar2  *str,
 	wc = c;
 
       /********** DIFFERENT for UTF8/UCS4 **********/
-      *(gunichar *)out = wc;
+      memcpy (out, &wc, sizeof (wc));
       out += sizeof (gunichar);
 
     next2:
@@ -1346,7 +1346,11 @@ g_utf16_to_ucs4 (const gunichar2  *str,
     }
 
   /********** DIFFERENT for UTF8/UCS4 **********/
-  *(gunichar *)out = 0;
+  {
+    gunichar nul = 0;
+
+    memcpy (out, &nul, sizeof (nul));
+  }
 
   if (items_written)
     /********** DIFFERENT for UTF8/UCS4 **********/
@@ -1356,7 +1360,7 @@ g_utf16_to_ucs4 (const gunichar2  *str,
   if (items_read)
     *items_read = in - str;
 
-  return (gunichar *)result;
+  return (gunichar *) (gpointer) result;
 }
 
 /**
