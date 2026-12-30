@@ -2245,7 +2245,7 @@ static void osm_town_relations_to_poly(GList *boundaries, FILE *towns_poly) {
                         item_bin_add_attr_string(ib, attr_label, a);
                     a = osm_tag_value(b->ib, "osm_relationid");
                     if (a)
-                        item_bin_add_attr_longlong(ib, attr_osm_relationid, atol(a));
+                        item_bin_add_attr_longlong(ib, attr_osm_relationid, g_ascii_strtoull(a, NULL, 10));
                     item_bin_write(ib, towns_poly);
                 }
                 s = g_list_next(s);

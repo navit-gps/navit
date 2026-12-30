@@ -458,7 +458,7 @@ static void osm_protobufdb_parse_info(struct osm_protobufdb_context *ctx, char *
         i->has_version = 1;
     }
     if (osm_xml_get_attribute(str, "changeset", changeset, sizeof(changeset))) {
-        i->changeset = atoll(changeset);
+        i->changeset = g_ascii_strtoll(changeset, NULL, 10);
         i->has_changeset = 1;
     }
     if (osm_xml_get_attribute(str, "user", user, sizeof(user))) {
@@ -489,7 +489,7 @@ static int osm_protobufdb_parse_node(struct osm_protobufdb_context *ctx, char *s
         return 0;
     if (!osm_xml_get_attribute(str, "lon", lon, sizeof(lon)))
         return 0;
-    n->id = atoll(id);
+    n->id = g_ascii_strtoll(id, NULL, 10);
     n->lat = atof(lat) * latlon_scale + 0.5;
     n->lon = atof(lon) * latlon_scale + 0.5;
     int file = n->id / db_config.node_ids_per_file;
@@ -521,7 +521,7 @@ static int osm_protobufdb_parse_way(struct osm_protobufdb_context *ctx, char *st
     *w = wi;
     if (!osm_xml_get_attribute(str, "id", id, sizeof(id)))
         return 0;
-    w->id = atoll(id);
+    w->id = g_ascii_strtoll(id, NULL, 10);
     int file = w->id / db_config.way_ids_per_file;
     int fileo = w->id % db_config.way_ids_per_file;
     int blob = fileo / db_config.way_ids_per_blob;
@@ -551,7 +551,7 @@ static int osm_protobufdb_parse_relation(struct osm_protobufdb_context *ctx, cha
     *r = ri;
     if (!osm_xml_get_attribute(str, "id", id, sizeof(id)))
         return 0;
-    r->id = atoll(id);
+    r->id = g_ascii_strtoll(id, NULL, 10);
     int file = r->id / db_config.relation_ids_per_file;
     int fileo = r->id % db_config.relation_ids_per_file;
     int blob = fileo / db_config.relation_ids_per_blob;
@@ -613,7 +613,7 @@ static int osm_protobufdb_parse_nd(struct osm_protobufdb_context *ctx, char *str
         return 0;
     if (ctx->in_way) {
         w->refs = g_realloc(w->refs, (w->n_refs + 1) * sizeof(w->refs[0]));
-        w->refs[w->n_refs++] = atoll(ref_buffer);
+        w->refs[w->n_refs++] = g_ascii_strtoll(ref_buffer, NULL, 10);
     }
     return 1;
 }
@@ -640,7 +640,7 @@ static int osm_protobufdb_parse_member(struct osm_protobufdb_context *ctx, char 
         r->roles_sid = g_realloc(r->roles_sid, (r->n_roles_sid + 1) * sizeof(r->roles_sid[0]));
         r->roles_sid[r->n_roles_sid++] = osm_protobufdb_string(ctx, role_buffer);
         r->memids = g_realloc(r->memids, (r->n_memids + 1) * sizeof(r->memids[0]));
-        r->memids[r->n_memids++] = atoll(ref_buffer);
+        r->memids[r->n_memids++] = g_ascii_strtoll(ref_buffer, NULL, 10);
         r->types = g_realloc(r->types, (r->n_types + 1) * sizeof(r->types[0]));
         r->types[r->n_types++] = type;
     }
