@@ -290,7 +290,7 @@ g_atomic_int_exchange_and_add (volatile gint *atomic,
 			       gint           val)
 {
   gint result, temp;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("1:       lwarx   %0,0,%3\n"
 			"         add     %1,%0,%4\n"
 			"         stwcx.  %1,0,%3\n"
@@ -316,7 +316,7 @@ g_atomic_int_add (volatile gint *atomic,
 		  gint           val)
 {
   gint result, temp;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("1:       lwarx   %0,0,%3\n"
 			"         add     %1,%0,%4\n"
 			"         stwcx.  %1,0,%3\n"
@@ -365,7 +365,7 @@ g_atomic_int_compare_and_exchange (volatile gint *atomic,
 				   gint           newval)
 {
   gint result;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("sync\n"
 			"1: lwarx   %0,0,%1\n"
 			"   subf.   %0,%2,%0\n"
@@ -397,7 +397,7 @@ g_atomic_pointer_compare_and_exchange (volatile gpointer *atomic,
 				       gpointer           newval)
 {
   gpointer result;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("sync\n"
 			"1: lwarx   %0,0,%1\n"
 			"   subf.   %0,%2,%0\n"
@@ -429,7 +429,7 @@ g_atomic_int_compare_and_exchange (volatile gint *atomic,
 				   gint           newval)
 {
   gpointer result;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("sync\n"
 			"1: lwarx   %0,0,%1\n"
 			"   extsw   %0,%0\n"
@@ -463,7 +463,7 @@ g_atomic_pointer_compare_and_exchange (volatile gpointer *atomic,
 				       gpointer           newval)
 {
   gpointer result;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("sync\n"
 			"1: ldarx   %0,0,%1\n"
 			"   subf.   %0,%2,%0\n"
