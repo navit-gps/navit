@@ -52,6 +52,7 @@ msgstr "Éxecution depuis le dossier d'origine\n"
 #. libc of navit returns "dummy"
 msgid "Error getting current path. use ./ \n"
 msgstr ""
+"Impossible de déterminer le dossier courant. Utilisation de ./ \n"
 
 #, c-format
 msgid "setting '%s' to '%s'\n"
@@ -239,7 +240,7 @@ msgid "Enter the roundabout %s"
 msgstr "%s Entrez dans le rond-point"
 
 msgid "then enter the roundabout"
-msgstr ""
+msgstr "puis entrez dans le rond-point"
 
 #. TRANSLATORS: first arg. is the manieth exit, second arg. is the destination to follow
 #, c-format
@@ -357,11 +358,11 @@ msgstr "fortement "
 
 #, c-format
 msgid "then take the %1$s road to the %2$s"
-msgstr ""
+msgstr "puis prenez la %1$s rue %2$s"
 
 #, c-format
 msgid "Take the %1$s road to the %2$s"
-msgstr "Empreintez la %1$s rue en direction de %2$s"
+msgstr "Empruntez la %1$s rue %2$s"
 
 #, c-format
 msgid "after %i roads"
@@ -432,13 +433,13 @@ msgid "Length"
 msgstr "Distance"
 
 msgid "mi"
-msgstr ""
+msgstr "mi"
 
 msgid "km"
 msgstr "km"
 
 msgid "feet"
-msgstr ""
+msgstr "pieds"
 
 msgid "m"
 msgstr "m"
@@ -1552,7 +1553,7 @@ msgstr "Samoa"
 
 #. 412
 msgid "Kosovo"
-msgstr ""
+msgstr "Kosovo"
 
 #. 887
 msgid "Yemen"
@@ -1602,22 +1603,24 @@ msgstr ""
 
 #. We have not found an existing config file from all possibilities
 msgid "No config file navit.xml, navit.xml.local found"
-msgstr ""
+msgstr "Aucun fichier de configuration navit.xml ou navit.xml.local trouvé"
 
 #, c-format
 msgid "Error parsing config file '%s': %s"
-msgstr ""
+msgstr "Erreur de lecture du fichier de configuration '%s' : %s"
 
 #, c-format
 msgid "Using config file '%s'"
-msgstr ""
+msgstr "Utilisation du fichier de configuration '%s'"
 
 #, c-format
 msgid "Error: No configuration found in config file '%s'"
-msgstr ""
+msgstr "Erreur : aucune configuration trouvée dans le fichier '%s'"
 
 msgid "Internal initialization failed, exiting. Check previous error messages."
 msgstr ""
+"Échec de l'initialisation interne, arrêt du programme. Consultez les "
+"messages d'erreur précédents."
 
 msgid "unknown street"
 msgstr "rue inconnue"
@@ -1760,7 +1763,7 @@ msgid "_Lock on Road"
 msgstr "Coller à la route"
 
 msgid "_Follow Vehicle"
-msgstr ""
+msgstr "Suivre le véhicule"
 
 msgid "_Keep orientation to the North"
 msgstr "Garder l'orientation au Nord"
@@ -1833,11 +1836,11 @@ msgstr "Achats"
 
 #. Input is in kilometers
 msgid "Select a search radius from screen center in km"
-msgstr ""
+msgstr "Choisissez un rayon de recherche en km autour du centre de l'écran"
 
 #. Input is in miles.
 msgid "Select a search radius from screen center in miles"
-msgstr ""
+msgstr "Choisissez un rayon de recherche en miles autour du centre de l'écran"
 
 #, c-format
 msgid "POI %s. %s"
@@ -1845,15 +1848,15 @@ msgstr "Point d'intérêt %s. %s"
 
 #, c-format
 msgid "Set destination to %ld, %ld "
-msgstr ""
+msgstr "Définir la destination à %ld, %ld "
 
 #, c-format
 msgid "Set map to %ld, %ld "
-msgstr ""
+msgstr "Centrer la carte sur %ld, %ld "
 
 #, c-format
 msgid "Set next visit to %ld, %ld "
-msgstr ""
+msgstr "Définir la prochaine étape à %ld, %ld "
 
 msgid "POI search"
 msgstr "recherche de point d'intérêt"
@@ -1874,7 +1877,7 @@ msgid "Direction"
 msgstr "Direction"
 
 msgid "Distance"
-msgstr ""
+msgstr "Distance"
 
 msgid "Name"
 msgstr "Nom"
@@ -1921,7 +1924,7 @@ msgstr "Autre"
 
 #, c-format
 msgid "Route %4.1f%s    %02d:%02d ETA"
-msgstr ""
+msgstr "Itinéraire %4.1f%s    arrivée %02d:%02d"
 
 msgid "Route 0000km  0+00:00 ETA"
 msgstr "Trajet 0000 km  temps estimé 0+00:00"
@@ -2133,9 +2136,11 @@ msgstr "Profil de hauteur"
 
 msgid "please install a map *.heightlines.bin to provide elevationdata"
 msgstr ""
+"veuillez installer une carte *.heightlines.bin pour fournir les données "
+"d'altitude"
 
 msgid "The route must cross at least 2 heightlines"
-msgstr ""
+msgstr "L'itinéraire doit croiser au moins 2 courbes de niveau"
 
 msgid "Route Description"
 msgstr "Description de la route"
@@ -2144,7 +2149,7 @@ msgid "Show Locale"
 msgstr "Afficher la locale"
 
 msgid "Network info"
-msgstr ""
+msgstr "Infos réseau"
 
 msgid "Former Destinations"
 msgstr "Destinations précédentes"
@@ -2242,16 +2247,16 @@ msgid "Window Mode"
 msgstr "Mode fenêtré"
 
 msgid "Auto zoom"
-msgstr ""
+msgstr "Zoom automatique"
 
 msgid "Manual zoom"
-msgstr ""
+msgstr "Zoom manuel"
 
 msgid "Layers"
-msgstr ""
+msgstr "Couches"
 
 msgid "Zoom to route"
-msgstr ""
+msgstr "Zoomer sur l'itinéraire"
 
 msgid "Description"
 msgstr "Description"
@@ -2260,11 +2265,15 @@ msgid ""
 "Drop last\n"
 "Waypoint"
 msgstr ""
+"Supprimer la\n"
+"dernière étape"
 
 msgid ""
 "Drop next\n"
 "Waypoint"
 msgstr ""
+"Supprimer la\n"
+"prochaine étape"
 
 msgid "Satellite Status"
 msgstr "Etat des satellites"
@@ -2298,7 +2307,7 @@ msgstr "Annuler"
 
 #. Android resource: @strings/channel_name
 msgid "Navit"
-msgstr ""
+msgstr "Navit"
 
 #. Android resource: @strings/notification_ticker
 msgid "Navit started"
@@ -2323,6 +2332,15 @@ msgid ""
 "\n"
 "Enjoy Navit!"
 msgstr ""
+"Merci d'avoir installé Navit !\n"
+"\n"
+"Pour commencer, choisissez « Télécharger des cartes » dans le menu. "
+"Remarque : une carte peut être volumineuse (plus de 50 Mo), une connexion "
+"Wi-Fi est recommandée.\n"
+"\n"
+"Données cartographiques : (c) les contributeurs d'OpenStreetMap\n"
+"\n"
+"Bonne route avec Navit !"
 
 #. Android resource: @strings/initial_info_box_OK
 msgid "OK"
@@ -2366,11 +2384,11 @@ msgstr "Conduire ici"
 
 #. Android resource: @strings/position_popup_view
 msgid "View"
-msgstr ""
+msgstr "Voir"
 
 #. Android resource: @strings/use_position_with
 msgid "Use position with"
-msgstr ""
+msgstr "Utiliser la position avec"
 
 #. Android resource: @strings/map_delete
 msgid "Delete this map?"
@@ -2402,7 +2420,7 @@ msgstr "Téléchargement de la carte abandonné"
 
 #. Android resource: @strings/map_download_cancel
 msgid "Cancel download"
-msgstr ""
+msgstr "Annuler le téléchargement"
 
 #. Android resource: @strings/    <string name="map_download_cancelling">Cancelling
 #. Android resource: @strings/    <string name="map_metadata_loading">Loading map list
@@ -2415,6 +2433,8 @@ msgstr ""
 #. Android resource: @strings/map_metadata_failed
 msgid "Could not load map list. Check your connection and try again later."
 msgstr ""
+"Impossible de charger la liste des cartes. Vérifiez votre connexion et "
+"réessayez plus tard."
 
 #. Android resource: @strings/map_download_not_enough_free_space
 msgid "Not enough free space"
@@ -2438,7 +2458,7 @@ msgstr "Cartes couvrant la position actuelle"
 
 #. Android resource: @strings/maps_installed
 msgid "Installed maps"
-msgstr ""
+msgstr "Cartes installées"
 
 #. Android resource: @strings/map_downloading
 msgid "downloading"
@@ -2457,6 +2477,7 @@ msgstr "Erreur d'écriture de carte !"
 #, c-format
 msgid "New location set to %s Restart Navit to apply the changes."
 msgstr ""
+"Nouvel emplacement : %s Redémarrez Navit pour appliquer les changements."
 
 #. Android resource: @strings/map_location_unavailable
 #, c-format
@@ -2464,6 +2485,8 @@ msgid ""
 "Current map location %s is not available Please restart Navit after you "
 "attach an SD card or select a different map location."
 msgstr ""
+"L'emplacement actuel des cartes %s n'est pas disponible. Redémarrez Navit "
+"après avoir inséré une carte SD ou choisissez un autre emplacement."
 
 #. Android resource: @strings/address_search_title
 msgid "Address search"
@@ -2585,10 +2608,12 @@ msgid ""
 "Navit needs permission to access GPS and read the map.\n"
 "If you change your mind please restart Navit and grant the permissions"
 msgstr ""
+"Navit a besoin d'autorisations pour accéder au GPS et lire la carte.\n"
+"Si vous changez d'avis, redémarrez Navit et accordez les autorisations"
 
 #. Android resource: @strings/permissions_info_box_title
 msgid "One or more ungranted permissions"
-msgstr ""
+msgstr "Une ou plusieurs autorisations non accordées"
 
 #. Android resource: @strings/whole_planet
 msgid "Whole Planet"
@@ -2948,7 +2973,7 @@ msgstr "États-Unis"
 
 #. Android resource: @strings/except_alaska_and_hawaii
 msgid "(except Alaska and Hawaii)"
-msgstr ""
+msgstr "(sauf Alaska et Hawaï)"
 
 #. Android resource: @strings/midwest
 msgid "Midwest"
