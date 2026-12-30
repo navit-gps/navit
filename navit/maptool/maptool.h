@@ -27,8 +27,8 @@
 #include "geom.h"
 #include "item.h"
 #include "item_type_def.h"
-#include "types.h"
 #include <glib.h>
+#include <inttypes.h>
 
 #define sq(x) ((double)(x) * (x))
 

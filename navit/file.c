@@ -25,11 +25,11 @@
 #include "debug.h"
 #include "file.h"
 #include "item.h"
-#include "types.h"
 #include "util.h"
 #include "zipfile.h"
 #include <glib.h>
 #include <glib/gtypes.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

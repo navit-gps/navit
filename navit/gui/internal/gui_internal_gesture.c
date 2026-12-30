@@ -6,7 +6,7 @@
 #include "gui_internal_priv.h"
 #include "gui_internal_widget.h"
 #include "point.h"
-#include "types.h"
+#include <inttypes.h>
 #include <stdlib.h>
 #ifdef HAVE_API_WIN32_BASE
 #    include <windows.h>

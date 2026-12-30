@@ -25,11 +25,11 @@
 #include "event.h"
 #include "item.h"
 #include "plugin.h"
-#include "types.h"
 #include "vehicle.h"
 #include <config.h>
 #include <glib.h>
 #include <gps.h>
+#include <inttypes.h>
 #include <math.h>
 #include <string.h>
 #ifdef HAVE_GPSBT
