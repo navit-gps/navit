@@ -71,7 +71,7 @@ int flagsa[4];
 int flags_attr_value;
 
 struct attr_bin osmid_attr;
-long long osmid_attr_value;
+osmid osmid_attr_value;
 
 char is_in_buffer[BUFFER_SIZE];
 
@@ -867,7 +867,7 @@ static void build_attrmap_line(char *line) {
         kvl = NULL;
         if (!(idx = (int)(long)g_hash_table_lookup(attr_hash, kv))) {
             idx = attr_present_count++;
-            g_hash_table_insert(attr_hash, kv, (gpointer)(long long)idx);
+            g_hash_table_insert(attr_hash, kv, (gpointer)(intptr_t)idx);
         }
         attr_mapping = g_realloc(attr_mapping, sizeof(struct attr_mapping) + (attr_mapping_count + 1) * sizeof(int));
         attr_mapping->attr_present_idx[attr_mapping_count++] = idx;
@@ -1001,7 +1001,7 @@ static void attr_strings_save(enum attr_strings_type id, char *str) {
 }
 
 static osmid item_bin_get_nodeid_from_attr(struct item_bin *ib, enum attr_type attr_type) {
-    unsigned long long *ret = item_bin_get_attr(ib, attr_type, NULL);
+    osmid *ret = item_bin_get_attr(ib, attr_type, NULL);
     if (ret)
         return *ret;
     return 0;
@@ -1012,14 +1012,14 @@ osmid item_bin_get_nodeid(struct item_bin *ib) {
 }
 
 osmid item_bin_get_wayid(struct item_bin *ib) {
-    unsigned long long *ret = item_bin_get_attr(ib, attr_osm_wayid, NULL);
+    osmid *ret = item_bin_get_attr(ib, attr_osm_wayid, NULL);
     if (ret)
         return *ret;
     return 0;
 }
 
 osmid item_bin_get_relationid(struct item_bin *ib) {
-    unsigned long long *ret = item_bin_get_attr(ib, attr_osm_relationid, NULL);
+    osmid *ret = item_bin_get_attr(ib, attr_osm_relationid, NULL);
     if (ret)
         return *ret;
     return 0;
@@ -1407,7 +1407,7 @@ static void node_buffer_to_hash(void) {
     struct node_item *ni = (struct node_item *)node_buffer.base;
 
     for (i = 0; i < count; i++)
-        g_hash_table_insert(node_hash, (gpointer)(long long)(ni[i].nd_id), (gpointer)(long long)i);
+        g_hash_table_insert(node_hash, (gpointer)(uintptr_t)(ni[i].nd_id), (gpointer)(intptr_t)i);
 }
 
 void flush_nodes(int final) {
@@ -1467,9 +1467,9 @@ void osm_add_node(osmid id, double lat, double lon) {
             node_hash = g_hash_table_new(NULL, NULL);
             node_buffer_to_hash();
         }
-    } else if (!g_hash_table_lookup(node_hash, (gpointer)(long long)(current_node->nd_id)))
-        g_hash_table_insert(node_hash, (gpointer)(long long)(current_node->nd_id),
-                            (gpointer)(long long)(current_node - (struct node_item *)node_buffer.base));
+    } else if (!g_hash_table_lookup(node_hash, (gpointer)(uintptr_t)(current_node->nd_id)))
+        g_hash_table_insert(node_hash, (gpointer)(uintptr_t)(current_node->nd_id),
+                            (gpointer)(intptr_t)(current_node - (struct node_item *)node_buffer.base));
     else {
         remove_last_node_item_from_buffer();
         nodeid = 0;
@@ -1484,13 +1484,13 @@ void clear_node_item_buffer(void) {
     }
 }
 
-static long long node_item_find_index_in_ordered_list(osmid id) {
+static int64_t node_item_find_index_in_ordered_list(osmid id) {
     struct node_item *node_buffer_base = (struct node_item *)(node_buffer.base);
-    long long node_count = node_buffer.size / sizeof(struct node_item);
+    int64_t node_count = node_buffer.size / sizeof(struct node_item);
     if (node_count == 0)
         return -1;
-    long long search_step = node_count > 4 ? node_count / 4 : 1;
-    long long search_index = node_count / 2;
+    int64_t search_step = node_count > 4 ? node_count / 4 : 1;
+    int64_t search_index = node_count / 2;
     if (node_buffer_base[0].nd_id > id)
         return -1;
     if (node_buffer_base[node_count - 1].nd_id < id)
@@ -1527,11 +1527,14 @@ static long long node_item_find_index_in_ordered_list(osmid id) {
 
 static struct node_item *node_item_get(osmid id) {
     struct node_item *node_buffer_base = (struct node_item *)(node_buffer.base);
-    long long result_index;
+    int64_t result_index;
     if (node_hash) {
         // Use g_hash_table_lookup_extended instead of g_hash_table_lookup
         // to distinguish a key with a value 0 from a missing key.
-        if (!g_hash_table_lookup_extended(node_hash, (gpointer)(id), NULL, (gpointer)&result_index)) {
+        gpointer p = NULL;
+        if (g_hash_table_lookup_extended(node_hash, (gpointer)(uintptr_t)id, NULL, &p)) {
+            result_index = (int64_t)(intptr_t)p;
+        } else {
             result_index = -1;
         }
     } else {
@@ -1770,7 +1773,7 @@ void osm_add_member(enum relation_member_type type, osmid ref, char *role) {
     char member_buffer[bufsize];
     struct attr memberattr = {attr_osm_member};
 
-    snprintf(member_buffer, bufsize, RELATION_MEMBER_PRINT_FORMAT, (int)type, (long long)ref, role);
+    snprintf(member_buffer, bufsize, RELATION_MEMBER_PRINT_FORMAT, (int)type, ref, role);
     memberattr.u.str = member_buffer;
     item_bin_add_attr(tmp_item_bin, &memberattr);
 }
@@ -1853,9 +1856,9 @@ void osm_end_way(struct maptool_osm *osm) {
         return;
 
     if (dedupe_ways_hash) {
-        if (g_hash_table_lookup(dedupe_ways_hash, (gpointer)(long long)wayid))
+        if (g_hash_table_lookup(dedupe_ways_hash, (gpointer)(uintptr_t)wayid))
             return;
-        g_hash_table_insert(dedupe_ways_hash, (gpointer)(long long)wayid, (gpointer)1);
+        g_hash_table_insert(dedupe_ways_hash, (gpointer)(uintptr_t)wayid, (gpointer)1);
     }
 
     count = attr_longest_match(attr_mapping_way, attr_mapping_way_count, types, sizeof(types) / sizeof(enum item_type));
@@ -2123,8 +2126,8 @@ static GList *osm_process_town_by_is_in(struct item_bin *ib) {
  * @returns nothing
  */
 static void osm_process_town_by_boundary_update_attrs(struct item_bin *town, struct town_country *tc, GList *matches) {
-    long long *nodeid;
-    long long node_id = 0;
+    osmid *nodeid;
+    osmid node_id = 0;
     int max_possible_adm_level = -1;
     int max_adm_level = 0;
     GList *l;
@@ -2308,7 +2311,7 @@ void osm_process_towns(FILE *in, FILE *boundaries, FILE *ways, char *suffix) {
         while (l) {
             struct town_country *tc = l->data;
             char *is_in;
-            long long *nodeid;
+            osmid *nodeid;
             char *town_name = NULL;
             int i;
 
@@ -2415,8 +2418,8 @@ void sort_countries(int keep_tmpfiles) {
 int relation_member_parse(char *relation_member_string, struct relation_member *memb) {
     char *type_end;
     char *id_end;
-    gint64 type_numeric;
-    gint64 id;
+    guint64 type_numeric;
+    osmid id;
 
     if (!memb)
         return 0;
@@ -2428,14 +2431,14 @@ int relation_member_parse(char *relation_member_string, struct relation_member *
         return 0;
 
     errno = 0;
-    type_numeric = g_ascii_strtoll(relation_member_string, &type_end, 10);
+    type_numeric = g_ascii_strtoull(relation_member_string, &type_end, 10);
     if (type_end == relation_member_string || *type_end != ':' || errno == ERANGE)
         return 0;
-    if (type_numeric < rel_member_node || type_numeric > rel_member_relation)
+    if (type_numeric < (guint64)rel_member_node || type_numeric > (guint64)rel_member_relation)
         return 0;
 
     errno = 0;
-    id = g_ascii_strtoll(type_end + 1, &id_end, 10);
+    id = (osmid)g_ascii_strtoull(type_end + 1, &id_end, 10);
     if (id_end == type_end + 1 || *id_end != ':' || errno == ERANGE)
         return 0;
 
@@ -2675,7 +2678,7 @@ static void relation_func_writethrough(void *func_priv, void *relation_priv_unus
 static void process_associated_streets_setup(FILE *in, struct relations *relations,
                                              struct process_relation_member_func_priv *fp) {
     struct relation_member relm;
-    long long relid;
+    osmid relid;
     struct item_bin *ib;
     struct relations_func *relations_func;
     int min_count;
@@ -3081,7 +3084,7 @@ static void process_multipolygons_finish(GList *tr, FILE *out) {
             int outer_length;
             struct coord *outer_buffer;
             if (outer_loop_count == 0) {
-                fprintf(stderr, "unresolved outer  %lld\n", multipolygon->relid);
+                fprintf(stderr, "unresolved outer  %" PRIu64 "\n", multipolygon->relid);
                 /* seems this polygons "outer" could not be resolved. Skip it */
                 l = g_list_next(l);
                 continue;
@@ -3204,7 +3207,7 @@ static void process_multipolygons_setup_one(struct item_bin *ib, struct relation
         struct relation_member *inner = NULL;
         ;
         int inner_count = 0;
-        long long relid;
+        osmid relid;
         int a;
         int min_count;
         struct multipolygon *p_multipolygon;
@@ -3560,7 +3563,7 @@ static void process_turn_restrictions_finish(GList *tr, FILE *out) {
 static void process_turn_restrictions_setup_one(struct item_bin *ib, struct relations *relations,
                                                 struct relations_func *relations_func, GList **turn_restrictions) {
     struct relation_member fromm, tom, viam, tmpm;
-    long long relid;
+    osmid relid;
     int min_count;
 
     if (ib != NULL) {
@@ -3970,13 +3973,13 @@ void osm_add_nd(osmid ref) {
 }
 
 static void write_item_way_subsection_index(FILE *out, FILE *out_index, FILE *out_graph, struct item_bin *orig,
-                                            long long *last_id) {
+                                            osmid *last_id) {
     osmid idx[2];
     idx[0] = item_bin_get_wayid(orig);
     idx[1] = ftello(out);
     if (way_hash) {
-        if (!(g_hash_table_lookup_extended(way_hash, (gpointer)(long long)idx[0], NULL, NULL)))
-            g_hash_table_insert(way_hash, (gpointer)(long long)idx[0], (gpointer)(long long)idx[1]);
+        if (!(g_hash_table_lookup_extended(way_hash, (gpointer)(uintptr_t)idx[0], NULL, NULL)))
+            g_hash_table_insert(way_hash, (gpointer)(uintptr_t)idx[0], (gpointer)(intptr_t)idx[1]);
     } else {
         if (!last_id || *last_id != idx[0])
             dbg_assert(fwrite(idx, sizeof(idx), 1, out_index) == 1);
@@ -3986,7 +3989,7 @@ static void write_item_way_subsection_index(FILE *out, FILE *out_index, FILE *ou
 }
 
 static void write_item_way_subsection(FILE *out, FILE *out_index, FILE *out_graph, struct item_bin *orig, int first,
-                                      int last, long long *last_id) {
+                                      int last, osmid *last_id) {
     struct item_bin new;
     struct coord *c = (struct coord *)(orig + 1);
     char *attr = (char *)(c + orig->clen / 2);
@@ -4077,7 +4080,7 @@ int map_resolve_coords_and_split_at_intersections(FILE *in, FILE *out, FILE *out
     osmid ndref;
     struct item_bin *ib;
     struct node_item *ni;
-    long long last_id = 0;
+    osmid last_id = 0;
     processed_nodes = processed_nodes_out = processed_ways = processed_relations = processed_tiles = 0;
     sig_alrm(0);
     while ((ib = read_item(in))) {

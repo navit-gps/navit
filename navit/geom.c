@@ -80,13 +80,13 @@ void geom_coord_revert(struct coord *c, int count) {
     }
 }
 
-long long geom_poly_area(struct coord *c, int count) {
-    long long area = 0;
+int64_t geom_poly_area(struct coord *c, int count) {
+    int64_t area = 0;
     int i, j = 0;
     for (i = 0; i < count; i++) {
         if (++j == count)
             j = 0;
-        area += (long long)(c[i].x + c[j].x) * (c[i].y - c[j].y);
+        area += (int64_t)(c[i].x + c[j].x) * (c[i].y - c[j].y);
     }
     return area / 2;
 }
@@ -99,10 +99,10 @@ long long geom_poly_area(struct coord *c, int count) {
  * @returns 1 on success, 0 if poly area is 0
  */
 int geom_poly_centroid(struct coord *p, int count, struct coord *c) {
-    long long area = 0;
-    long long sx = 0, sy = 0, tmp;
+    int64_t area = 0;
+    int64_t sx = 0, sy = 0, tmp;
     int i, j;
-    long long x0 = p[0].x, y0 = p[0].y, xi, yi, xj, yj;
+    int64_t x0 = p[0].x, y0 = p[0].y, xi, yi, xj, yj;
 
     /*fprintf(stderr,"area=%" PRId64"\n", area );*/
     for (i = 0, j = 0; i < count; i++) {
@@ -135,7 +135,7 @@ int geom_poly_centroid(struct coord *p, int count, struct coord *c) {
  */
 int geom_poly_closest_point(struct coord *pl, int count, struct coord *p, struct coord *c) {
     int i, vertex = 0;
-    long long x, y, xi, xj, yi, yj, u, d, dmin = 0;
+    int64_t x, y, xi, xj, yi, yj, u, d, dmin = 0;
     if (count < 2) {
         c->x = pl->x;
         c->y = pl->y;
@@ -179,7 +179,7 @@ int geom_poly_point_inside(struct coord *cp, int count, struct coord *c) {
     struct coord *last = cp + count - 1;
     while (cp < last) {
         if ((cp[0].y > c->y) != (cp[1].y > c->y)
-            && c->x < ((long long)cp[1].x - cp[0].x) * (c->y - cp[0].y) / (cp[1].y - cp[0].y) + cp[0].x) {
+            && c->x < ((int64_t)cp[1].x - cp[0].x) * (c->y - cp[0].y) / (cp[1].y - cp[0].y) + cp[0].x) {
             ret = !ret;
         }
         cp++;
@@ -290,7 +290,7 @@ GList *geom_poly_segments_sort(GList *in, enum geom_poly_segment_type type) {
     while (in) {
         struct geom_poly_segment *seg = in->data;
         if (coord_is_equal(*seg->first, *seg->last)) {
-            long long area = geom_poly_area(seg->first, seg->last - seg->first + 1);
+            int64_t area = geom_poly_area(seg->first, seg->last - seg->first + 1);
             if (type == geom_poly_segment_type_way_right_side && seg->type == geom_poly_segment_type_way_right_side) {
                 seg->type = area > 0 ? geom_poly_segment_type_way_outer : geom_poly_segment_type_way_inner;
             }
@@ -343,7 +343,7 @@ static int clipcode(struct coord *p, struct rect *r) {
 
 int geom_clip_line_code(struct coord *p1, struct coord *p2, struct rect *r) {
     int code1, code2, ret = 1;
-    long long dx, dy;
+    int64_t dx, dy;
     code1 = clipcode(p1, r);
     if (code1)
         ret |= 2;

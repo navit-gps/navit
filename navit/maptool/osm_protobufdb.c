@@ -261,7 +261,7 @@ static void osm_protobufdb_modify_densenode(OSMPBF__Node *node, OSMPBF__Info *in
 }
 #endif
 
-static int osm_protobufdb_insert_node(long long id, OSMPBF__PrimitiveGroup *pg) {
+static int osm_protobufdb_insert_node(osmid id, OSMPBF__PrimitiveGroup *pg) {
     int l, p;
     OSMPBF__Node node = OSMPBF__NODE__INIT;
     l = pg->n_nodes;
@@ -293,7 +293,7 @@ static void osm_protobufdb_modify_node(OSMPBF__Node *node, OSMPBF__Info *info, i
     }
 }
 
-static int osm_protobufdb_insert_way(long long id, OSMPBF__PrimitiveGroup *pg) {
+static int osm_protobufdb_insert_way(osmid id, OSMPBF__PrimitiveGroup *pg) {
     int l, p;
     OSMPBF__Way way = OSMPBF__WAY__INIT;
     l = pg->n_ways;
@@ -308,7 +308,7 @@ static void osm_protobufdb_modify_way(OSMPBF__Way *way, OSMPBF__Info *info, int 
     OSMPBF__Way *w = pg->ways[pos];
     OSMPBF__Info *old_info;
     int i;
-    long long ref = 0;
+    osmid ref = 0;
 
     g_free(w->keys);
     g_free(w->vals);
@@ -332,7 +332,7 @@ static void osm_protobufdb_modify_way(OSMPBF__Way *way, OSMPBF__Info *info, int 
     }
 }
 
-static int osm_protobufdb_insert_relation(long long id, OSMPBF__PrimitiveGroup *pg) {
+static int osm_protobufdb_insert_relation(osmid id, OSMPBF__PrimitiveGroup *pg) {
     int l, p;
     OSMPBF__Relation relation = OSMPBF__RELATION__INIT;
     l = pg->n_relations;
@@ -348,7 +348,7 @@ static void osm_protobufdb_modify_relation(OSMPBF__Relation *relation, OSMPBF__I
     OSMPBF__Relation *r = pg->relations[pos];
     OSMPBF__Info *old_info;
     int i;
-    long long ref = 0;
+    osmid ref = 0;
 
     g_free(r->keys);
     g_free(r->vals);
@@ -429,7 +429,7 @@ static void finish(void) {
     osm_protobufdb_finish_file(&context);
 }
 
-static long long osm_protobufdb_timestamp(char *str) {
+static int64_t osm_protobufdb_timestamp(char *str) {
     struct tm tm;
     int res =
         sscanf(str, "%d-%d-%dT%d:%d:%dZ", &tm.tm_year, &tm.tm_mon, &tm.tm_mday, &tm.tm_hour, &tm.tm_min, &tm.tm_sec);

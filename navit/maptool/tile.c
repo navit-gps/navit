@@ -172,7 +172,7 @@ int tile_len(char *tile) {
 static void tile_extend(char *tile, struct item_bin *ib, GList **tiles_list) {
     struct tile_head *th = NULL;
     if (debug_tile(tile))
-        fprintf(stderr, "Tile:Writing %d bytes to '%s' (%p,%p) 0x%x %" PRId64 "\n", (ib->len + 1) * 4, tile,
+        fprintf(stderr, "Tile:Writing %d bytes to '%s' (%p,%p) 0x%x %" PRIu64 "\n", (ib->len + 1) * 4, tile,
                 g_hash_table_lookup(tile_hash, tile), tile_hash2 ? g_hash_table_lookup(tile_hash2, tile) : NULL,
                 ib->type, item_bin_get_id(ib));
     if (tile_hash2)
@@ -552,7 +552,7 @@ void merge_tiles(struct tile_info *info) {
     char subtile[1024];
     GList *tiles_list_sorted, *last;
     int i, i_min, len, size_all, size[5], size_min, work_done;
-    long long zip_size;
+    int64_t zip_size;
 
     do {
         tiles_list_sorted = get_tiles_list();

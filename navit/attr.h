@@ -25,6 +25,7 @@ extern "C" {
 #endif
 
 #include "projection.h"
+#include <stdint.h>
 
 #include "item_type_def.h"
 
@@ -190,7 +191,7 @@ struct attr {
         int *dash;
         enum item_type *item_types;
         enum attr_type *attr_types;
-        long long *num64;
+        uint64_t *num64;
         struct attr *attrs;
         struct poly_hole *poly_hole;
     } u;

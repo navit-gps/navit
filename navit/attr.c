@@ -457,7 +457,7 @@ char *attr_to_text_ext(struct attr *attr, char *sep, enum attr_format fmt, enum 
     if (type >= attr_type_int_begin && type <= attr_type_int_end)
         return g_strdup_printf("%ld", attr->u.num);
     if (type >= attr_type_int64_begin && type <= attr_type_int64_end)
-        return g_strdup_printf("%" PRId64, *attr->u.num64);
+        return g_strdup_printf("%" PRIu64, *attr->u.num64);
     if (type >= attr_type_double_begin && type <= attr_type_double_end)
         return g_strdup_printf("%f", *attr->u.numd);
     if (type >= attr_type_object_begin && type <= attr_type_object_end)
@@ -847,7 +847,7 @@ void attr_data_set_le(struct attr *attr, void *data) {
         attr->u.range.min = le16_to_cpu(attr->u.range.min);
         attr->u.range.max = le16_to_cpu(attr->u.range.max);
     } else
-        /* Fixme: Handle long long */
+        /* Fixme: Handle 64-bit integers */
         attr->u.data = data;
 }
 
