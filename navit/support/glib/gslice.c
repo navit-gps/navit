@@ -198,7 +198,9 @@ static int      smc_notify_free   (void   *pointer,
 static GPrivate   *private_thread_memory = NULL;
 static gsize       sys_page_size = 0;
 static gsize       sys_valignment = ((32*1024*1024));
+#ifdef G_OS_WIN32
 static guint8      *virtual_mem = 0;
+#endif
 static Allocator   allocator[1] = { { 0, }, };
 static SliceConfig slice_config = {
   FALSE,        /* always_malloc */
