@@ -47,7 +47,7 @@
 
 #define SLIZE_SIZE_DEFAULT_GB 1
 #define MAP_INDEX_VERSION 15
-long long slice_size = SLIZE_SIZE_DEFAULT_GB * 1024ll * 1024 * 1024;
+int64_t slice_size = (int64_t)SLIZE_SIZE_DEFAULT_GB * 1024 * 1024 * 1024;
 int attr_debug_level = 1;
 int ignore_unknown = 0;
 int thread_count = 0; /* 0 = auto-detect at startup */
@@ -83,7 +83,7 @@ static char coord_tmp_path[PATH_MAX];
 /*
   Asynchronous signal safe lltoa function (note: no trailing \0 char!)
 */
-static int assafe_lltoa(long long n, int maxlen, char *buf) {
+static int assafe_lltoa(int64_t n, int maxlen, char *buf) {
     int i;
     int out_length;
 
@@ -909,7 +909,7 @@ static void maptool_assemble_map(struct maptool_params *p, char *suffix, char **
 
 static void maptool_load_node_table(struct maptool_params *p, int last) {
     if (!p->node_table_loaded) {
-        slices = (sizeof_buffer(coord_tmp_path) + (long long)slice_size - (long long)1) / (long long)slice_size;
+        slices = (sizeof_buffer(coord_tmp_path) + (int64_t)slice_size - (int64_t)1) / (int64_t)slice_size;
         assert(slices > 0);
         load_buffer(coord_tmp_path, &node_buffer, last ? (slices - 1) * slice_size : 0, slice_size);
         p->node_table_loaded = 1;

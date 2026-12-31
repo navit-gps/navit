@@ -28,14 +28,15 @@
 #endif
 
 #include "glib.h"
+#include "gatomic.h"
 #include "gthreadprivate.h"
 #include "galias.h"
 
-# if HAVE_API_WIN32_BASE
+# if defined(HAVE_API_WIN32_BASE)
 #include <windows.h>
 #endif
 
-#if USE_POSIX_THREADS
+#if defined(USE_POSIX_THREADS) && USE_POSIX_THREADS
 #include <pthread.h>
 #endif
 
@@ -289,7 +290,7 @@ g_atomic_int_exchange_and_add (volatile gint *atomic,
 			       gint           val)
 {
   gint result, temp;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("1:       lwarx   %0,0,%3\n"
 			"         add     %1,%0,%4\n"
 			"         stwcx.  %1,0,%3\n"
@@ -315,7 +316,7 @@ g_atomic_int_add (volatile gint *atomic,
 		  gint           val)
 {
   gint result, temp;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("1:       lwarx   %0,0,%3\n"
 			"         add     %1,%0,%4\n"
 			"         stwcx.  %1,0,%3\n"
@@ -364,7 +365,7 @@ g_atomic_int_compare_and_exchange (volatile gint *atomic,
 				   gint           newval)
 {
   gint result;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("sync\n"
 			"1: lwarx   %0,0,%1\n"
 			"   subf.   %0,%2,%0\n"
@@ -396,7 +397,7 @@ g_atomic_pointer_compare_and_exchange (volatile gpointer *atomic,
 				       gpointer           newval)
 {
   gpointer result;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("sync\n"
 			"1: lwarx   %0,0,%1\n"
 			"   subf.   %0,%2,%0\n"
@@ -428,7 +429,7 @@ g_atomic_int_compare_and_exchange (volatile gint *atomic,
 				   gint           newval)
 {
   gpointer result;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("sync\n"
 			"1: lwarx   %0,0,%1\n"
 			"   extsw   %0,%0\n"
@@ -462,7 +463,7 @@ g_atomic_pointer_compare_and_exchange (volatile gpointer *atomic,
 				       gpointer           newval)
 {
   gpointer result;
-#if ASM_NUMERIC_LABELS
+#if defined(ASM_NUMERIC_LABELS) && ASM_NUMERIC_LABELS
   __asm__ __volatile__ ("sync\n"
 			"1: ldarx   %0,0,%1\n"
 			"   subf.   %0,%2,%0\n"
@@ -918,27 +919,27 @@ _g_atomic_thread_init (void)
 gint
 (g_atomic_int_get) (volatile gint *atomic)
 {
-  return g_atomic_int_get (atomic);
+  return *atomic;
 }
 
 void
 (g_atomic_int_set) (volatile gint *atomic,
 		    gint           newval)
 {
-  g_atomic_int_set (atomic, newval);
+  *atomic = newval;
 }
 
 gpointer
 (g_atomic_pointer_get) (volatile gpointer *atomic)
 {
-  return g_atomic_pointer_get (atomic);
+  return *atomic;
 }
 
 void
 (g_atomic_pointer_set) (volatile gpointer *atomic,
 			gpointer           newval)
 {
-  g_atomic_pointer_set (atomic, newval);
+  *atomic = newval;
 }
 #endif /* G_ATOMIC_OP_MEMORY_BARRIER_NEEDED */
 

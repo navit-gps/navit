@@ -198,7 +198,9 @@ static int      smc_notify_free   (void   *pointer,
 static GPrivate   *private_thread_memory = NULL;
 static gsize       sys_page_size = 0;
 static gsize       sys_valignment = ((32*1024*1024));
+#ifdef G_OS_WIN32
 static guint8      *virtual_mem = 0;
+#endif
 static Allocator   allocator[1] = { { 0, }, };
 static SliceConfig slice_config = {
   FALSE,        /* always_malloc */
@@ -278,7 +280,7 @@ static void
 slice_config_init (SliceConfig *config)
 {
   /* don't use g_malloc/g_message here */
-#if NOT_NEEDED_FOR_NAVIT
+#if defined(NOT_NEEDED_FOR_NAVIT)
   gchar buffer[1024];
   const gchar *val = _g_getenv_nomalloc ("G_SLICE", buffer);
   const GDebugKey keys[] = {
@@ -288,7 +290,7 @@ slice_config_init (SliceConfig *config)
   gint flags = !val ? 0 : g_parse_debug_string (val, keys, G_N_ELEMENTS (keys));
 #endif
   *config = slice_config;
-#if NOT_NEEDED_FOR_NAVIT
+#if defined(NOT_NEEDED_FOR_NAVIT)
   if (flags & (1 << 0))         /* always-malloc */
     config->always_malloc = TRUE;
   if (flags & (1 << 1))         /* debug-blocks */
@@ -321,7 +323,7 @@ g_slice_init_nomessage (void)
   mem_assert ((sys_page_size & (sys_page_size - 1)) == 0);
   slice_config_init (&allocator->config);
   allocator->min_page_size = sys_page_size;
-#if HAVE_COMPLIANT_POSIX_MEMALIGN || HAVE_MEMALIGN
+#if defined(HAVE_COMPLIANT_POSIX_MEMALIGN) || defined(HAVE_MEMALIGN)
   /* allow allocation of pages up to 8KB (with 8KB alignment).
    * this is useful because many medium to large sized structures
    * fit less than 8 times (see [4]) into 4KB pages.
@@ -588,7 +590,8 @@ magazine_cache_trim (Allocator *allocator,
   /* trim magazine cache from tail */
   ChunkLink *current = magazine_chain_prev (allocator->magazines[ix]);
   ChunkLink *trash = NULL;
-  while (ABS (stamp - magazine_chain_uint_stamp (current)) >= allocator->config.working_set_msecs)
+  while (ABS ((gint64) (gint) (stamp - magazine_chain_uint_stamp (current)))
+         >= (gint64) allocator->config.working_set_msecs)
     {
       /* unlink */
       ChunkLink *prev = magazine_chain_prev (current);
@@ -899,6 +902,16 @@ g_slice_free1 (gsize    mem_size,
     }
 }
 
+static inline gpointer
+slice_chain_next (guint8 *current,
+                  gsize   next_offset)
+{
+  gpointer next;
+
+  memcpy (&next, current + next_offset, sizeof (next));
+  return next;
+}
+
 void
 g_slice_free_chain_with_offset (gsize    mem_size,
                                 gpointer mem_chain,
@@ -929,7 +942,7 @@ g_slice_free_chain_with_offset (gsize    mem_size,
       while (slice)
         {
           guint8 *current = slice;
-          slice = *(gpointer*) (current + next_offset);
+          slice = slice_chain_next (current, next_offset);
           if (G_UNLIKELY (allocator->config.debug_blocks) &&
               !smc_notify_free (current, mem_size))
             abort();
@@ -950,7 +963,7 @@ g_slice_free_chain_with_offset (gsize    mem_size,
       while (slice)
         {
           guint8 *current = slice;
-          slice = *(gpointer*) (current + next_offset);
+          slice = slice_chain_next (current, next_offset);
           if (G_UNLIKELY (allocator->config.debug_blocks) &&
               !smc_notify_free (current, mem_size))
             abort();
@@ -964,7 +977,7 @@ g_slice_free_chain_with_offset (gsize    mem_size,
     while (slice)
       {
         guint8 *current = slice;
-        slice = *(gpointer*) (current + next_offset);
+        slice = slice_chain_next (current, next_offset);
         if (G_UNLIKELY (allocator->config.debug_blocks) &&
             !smc_notify_free (current, mem_size))
           abort();
@@ -1022,7 +1035,7 @@ allocator_add_slab (Allocator *allocator,
   if (!mem)
     {
       const gchar *syserr = "unknown error";
-#if HAVE_STRERROR
+#if defined(HAVE_STRERROR)
       syserr = strerror (errno);
 #endif
       mem_error ("failed to allocate %u bytes (alignment: %u): %s\n",
@@ -1033,7 +1046,7 @@ allocator_add_slab (Allocator *allocator,
   /* assert alignment */
   mem_assert (aligned_memory == (gpointer) addr);
   /* basic slab info setup */
-  sinfo = (SlabInfo*) (mem + page_size - SLAB_INFO_SIZE);
+  sinfo = (SlabInfo*) (gpointer) (mem + page_size - SLAB_INFO_SIZE);
   sinfo->n_allocated = 0;
   sinfo->chunks = NULL;
   /* figure cache colorization */
@@ -1045,11 +1058,11 @@ allocator_add_slab (Allocator *allocator,
       allocator->color_accu += allocator->config.color_increment;
     }
   /* add chunks to free list */
-  chunk = (ChunkLink*) (mem + color);
+  chunk = (ChunkLink*) (gpointer) (mem + color);
   sinfo->chunks = chunk;
   for (i = 0; i < n_chunks - 1; i++)
     {
-      chunk->next = (ChunkLink*) ((guint8*) chunk + chunk_size);
+      chunk->next = (ChunkLink*) (gpointer) ((guint8*) chunk + chunk_size);
       chunk = chunk->next;
     }
   chunk->next = NULL;   /* last chunk */
@@ -1086,7 +1099,7 @@ slab_allocator_free_chunk (gsize    chunk_size,
   gsize addr = ((gsize) mem / page_size) * page_size;
   /* mask page adress */
   guint8 *page = (guint8*) addr;
-  SlabInfo *sinfo = (SlabInfo*) (page + page_size - SLAB_INFO_SIZE);
+  SlabInfo *sinfo = (SlabInfo*) (gpointer) (page + page_size - SLAB_INFO_SIZE);
   /* assert valid chunk count */
   mem_assert (sinfo->n_allocated > 0);
   /* add chunk to free list */
@@ -1134,7 +1147,7 @@ slab_allocator_free_chunk (gsize    chunk_size,
  * if none is provided, we implement malloc(3)-based alloc-only page alignment
  */
 
-#if !(HAVE_COMPLIANT_POSIX_MEMALIGN || HAVE_MEMALIGN || HAVE_VALLOC)
+#if !(defined(HAVE_COMPLIANT_POSIX_MEMALIGN) || defined(HAVE_MEMALIGN) || defined(HAVE_VALLOC))
 static GTrashStack *compat_valloc_trash = NULL;
 #endif
 
@@ -1144,13 +1157,13 @@ allocator_memalign (gsize alignment,
 {
   gpointer aligned_memory = NULL;
   gint err = ENOMEM;
-#if     HAVE_COMPLIANT_POSIX_MEMALIGN
+#if defined(HAVE_COMPLIANT_POSIX_MEMALIGN)
   err = posix_memalign (&aligned_memory, alignment, memsize);
-#elif   HAVE_MEMALIGN
+#elif defined(HAVE_MEMALIGN)
   errno = 0;
   aligned_memory = memalign (alignment, memsize);
   err = errno;
-#elif   HAVE_VALLOC
+#elif defined(HAVE_VALLOC)
   errno = 0;
   aligned_memory = valloc (memsize);
   err = errno;
@@ -1193,7 +1206,7 @@ static void
 allocator_memfree (gsize    memsize,
                    gpointer mem)
 {
-#if     HAVE_COMPLIANT_POSIX_MEMALIGN || HAVE_MEMALIGN || HAVE_VALLOC
+#if defined(HAVE_COMPLIANT_POSIX_MEMALIGN) || defined(HAVE_MEMALIGN) || defined(HAVE_VALLOC)
   free (mem);
 #else
   mem_assert (memsize <= sys_page_size);
@@ -1300,7 +1313,7 @@ static void
 smc_tree_abort (int errval)
 {
   const char *syserr = "unknown error";
-#if HAVE_STRERROR
+#if defined(HAVE_STRERROR)
   syserr = strerror (errval);
 #endif
   mem_error ("MemChecker: failure in debugging tree: %s", syserr);

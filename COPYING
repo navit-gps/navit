@@ -139,7 +139,6 @@ navit/navigation.h
 navit/graphics.h
 navit/profile.h
 navit/popup.h
-navit/types.h
 navit/coord.h
 navit/draw_info.h
 navit/endianess.h

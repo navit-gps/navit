@@ -84,7 +84,14 @@ void
 g_list_free_full (GList *list,
                   GDestroyNotify free_func)
 {
-  g_list_foreach (list, (GFunc) free_func, NULL);
+  GList *iter = list;
+
+  while (iter)
+    {
+      GList *next = iter->next;
+      free_func (iter->data);
+      iter = next;
+    }
   g_list_free (list);
 }
 
@@ -801,11 +808,26 @@ g_list_foreach (GList	 *list,
     }
 }
 
+typedef struct
+{
+  GCompareFunc compare;
+} GListCompareClosure;
+
+static gint
+g_list_compare_closure (gconstpointer a,
+			gconstpointer b,
+			gpointer      user_data)
+{
+  const GListCompareClosure *closure = user_data;
+
+  return closure->compare (a, b);
+}
+
 static GList*
-g_list_insert_sorted_real (GList    *list,
-			   gpointer  data,
-			   GFunc     func,
-			   gpointer  user_data)
+g_list_insert_sorted_real (GList            *list,
+			   gpointer          data,
+			   GCompareDataFunc  func,
+			   gpointer          user_data)
 {
   GList *tmp_list = list;
   GList *new_list;
@@ -820,13 +842,13 @@ g_list_insert_sorted_real (GList    *list,
       return new_list;
     }
   
-  cmp = ((GCompareDataFunc) func) (data, tmp_list->data, user_data);
+  cmp = func (data, tmp_list->data, user_data);
 
   while ((tmp_list->next) && (cmp > 0))
     {
       tmp_list = tmp_list->next;
 
-      cmp = ((GCompareDataFunc) func) (data, tmp_list->data, user_data);
+      cmp = func (data, tmp_list->data, user_data);
     }
 
   new_list = _g_list_alloc0 ();
@@ -871,7 +893,11 @@ g_list_insert_sorted (GList        *list,
 		      gpointer      data,
 		      GCompareFunc  func)
 {
-  return g_list_insert_sorted_real (list, data, (GFunc) func, NULL);
+  GListCompareClosure closure = { func };
+
+  g_return_val_if_fail (func != NULL, list);
+
+  return g_list_insert_sorted_real (list, data, g_list_compare_closure, &closure);
 }
 
 /**
@@ -896,14 +922,14 @@ g_list_insert_sorted_with_data (GList            *list,
 				GCompareDataFunc  func,
 				gpointer          user_data)
 {
-  return g_list_insert_sorted_real (list, data, (GFunc) func, user_data);
+  return g_list_insert_sorted_real (list, data, func, user_data);
 }
 
 static GList *
-g_list_sort_merge (GList     *l1, 
-		   GList     *l2,
-		   GFunc     compare_func,
-		   gpointer  user_data)
+g_list_sort_merge (GList            *l1,
+		   GList            *l2,
+		   GCompareDataFunc  compare_func,
+		   gpointer          user_data)
 {
   GList list, *l, *lprev;
   gint cmp;
@@ -913,7 +939,7 @@ g_list_sort_merge (GList     *l1,
 
   while (l1 && l2)
     {
-      cmp = ((GCompareDataFunc) compare_func) (l1->data, l2->data, user_data);
+      cmp = compare_func (l1->data, l2->data, user_data);
 
       if (cmp <= 0)
         {
@@ -936,9 +962,9 @@ g_list_sort_merge (GList     *l1,
 }
 
 static GList* 
-g_list_sort_real (GList    *list,
-		  GFunc     compare_func,
-		  gpointer  user_data)
+g_list_sort_real (GList            *list,
+		  GCompareDataFunc  compare_func,
+		  gpointer          user_data)
 {
   GList *l1, *l2;
   
@@ -982,8 +1008,11 @@ GList *
 g_list_sort (GList        *list,
 	     GCompareFunc  compare_func)
 {
-  return g_list_sort_real (list, (GFunc) compare_func, NULL);
-			    
+  GListCompareClosure closure = { compare_func };
+
+  g_return_val_if_fail (compare_func != NULL, list);
+
+  return g_list_sort_real (list, g_list_compare_closure, &closure);
 }
 
 /**
@@ -1002,7 +1031,7 @@ g_list_sort_with_data (GList            *list,
 		       GCompareDataFunc  compare_func,
 		       gpointer          user_data)
 {
-  return g_list_sort_real (list, (GFunc) compare_func, user_data);
+  return g_list_sort_real (list, compare_func, user_data);
 }
 
 #define __G_LIST_C__

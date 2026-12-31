@@ -1709,7 +1709,7 @@ static void route_path_add_line(struct route_path *this, struct coord *start, st
     seg_size = sizeof(*segment) + sizeof(struct coord) * ccnt;
     seg_dat_size = sizeof(struct route_segment_data);
     segment = g_malloc0(seg_size + seg_dat_size);
-    segment->data = (struct route_segment_data *)((char *)segment + seg_size);
+    segment->data = (struct route_segment_data *)(void *)((char *)segment + seg_size);
     segment->ncoords = ccnt;
     segment->direction = 0;
     segment->c[0] = *start;
@@ -1812,7 +1812,7 @@ static int route_path_add_item_from_graph(struct route_path *this, struct route_
     seg_size = sizeof(*segment) + sizeof(struct coord) * (ccnt + extra);
     seg_dat_size = route_segment_data_size(rgs->data.flags);
     segment = g_malloc0(seg_size + seg_dat_size);
-    segment->data = (struct route_segment_data *)((char *)segment + seg_size);
+    segment->data = (struct route_segment_data *)(void *)((char *)segment + seg_size);
     segment->direction = dir;
     cd = segment->c;
     if (pos && (c[0].x != pos->lp.x || c[0].y != pos->lp.y))

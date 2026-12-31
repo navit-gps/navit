@@ -31,6 +31,7 @@
 #include "config.h"
 
 #include "glib.h"
+#include "gprimes.h"
 #include "galias.h"
 
 

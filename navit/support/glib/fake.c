@@ -10,6 +10,9 @@
 #ifdef HAVE_UNISTD_H
 #include <unistd.h>             /* sysconf() */
 #endif
+#ifdef HAVE_SYS_TIME_H
+#include <sys/time.h>
+#endif
 #ifdef G_OS_WIN32
 #include <windows.h>
 #include <process.h>
@@ -37,7 +40,7 @@ pthread_mutex_t* g_mutex_new_navit(void)
 	return ret;
 }
 #else
-#if HAVE_API_WIN32_BASE
+#ifdef HAVE_API_WIN32_BASE
 CRITICAL_SECTION* g_mutex_new_navit(void)
 {
 	CRITICAL_SECTION *ret = malloc(sizeof(CRITICAL_SECTION));
@@ -49,7 +52,7 @@ CRITICAL_SECTION* g_mutex_new_navit(void)
 
 
 GPrivate* g_private_new(GDestroyNotify notify){
-#if HAVE_API_WIN32_BASE
+#ifdef HAVE_API_WIN32_BASE
     int dwTlsIndex;
 #  ifndef TLS_OUT_OF_INDEXES
 #    define TLS_OUT_OF_INDEXES (-1)

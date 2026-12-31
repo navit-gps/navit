@@ -45,6 +45,7 @@
 #include "util.h"
 #include "vehicleprofile.h"
 #include "xmlconfig.h"
+#include <inttypes.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/time.h>
@@ -3763,27 +3764,27 @@ static void traffic_message_dump_to_stderr(struct traffic_message *this_) {
         this_->is_forecast);
     if (this_->receive_time) {
         timestamp = time_to_iso8601(this_->receive_time);
-        dbg(lvl_debug, "  First received: %s (%ld)", timestamp, this_->receive_time);
+        dbg(lvl_debug, "  First received: %s (%" PRId64 ")", timestamp, (int64_t)this_->receive_time);
         g_free(timestamp);
     }
     if (this_->update_time) {
         timestamp = time_to_iso8601(this_->update_time);
-        dbg(lvl_debug, "  Last updated:   %s (%ld)", timestamp, this_->update_time);
+        dbg(lvl_debug, "  Last updated:   %s (%" PRId64 ")", timestamp, (int64_t)this_->update_time);
         g_free(timestamp);
     }
     if (this_->start_time) {
         timestamp = time_to_iso8601(this_->start_time);
-        dbg(lvl_debug, "  Start time:     %s (%ld)", timestamp, this_->start_time);
+        dbg(lvl_debug, "  Start time:     %s (%" PRId64 ")", timestamp, (int64_t)this_->start_time);
         g_free(timestamp);
     }
     if (this_->end_time) {
         timestamp = time_to_iso8601(this_->end_time);
-        dbg(lvl_debug, "  End time:       %s (%ld)", timestamp, this_->end_time);
+        dbg(lvl_debug, "  End time:       %s (%" PRId64 ")", timestamp, (int64_t)this_->end_time);
         g_free(timestamp);
     }
     if (this_->expiration_time) {
         timestamp = time_to_iso8601(this_->expiration_time);
-        dbg(lvl_debug, "  Expires:        %s (%ld)", timestamp, this_->expiration_time);
+        dbg(lvl_debug, "  Expires:        %s (%" PRId64 ")", timestamp, (int64_t)this_->expiration_time);
         g_free(timestamp);
     }
 

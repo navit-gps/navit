@@ -1208,7 +1208,8 @@ static gboolean parse_file(struct xmldocument *document, xmlerror **error) {
 #else
 static void parse_node(struct xmldocument *document, ezxml_t node) {
     while (node) {
-        xi_start_element(NULL, node->name, node->attr, node->attr + 1, document, NULL);
+        xi_start_element(NULL, node->name, (const gchar **)node->attr, (const gchar **)(node->attr + 1), document,
+                         NULL);
         if (node->txt)
             xi_text(NULL, node->txt, strlen(node->txt), document, NULL);
         if (node->child)
