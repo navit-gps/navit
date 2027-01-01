@@ -244,7 +244,7 @@ char *nls_table[][3] = {
     {"LVI", "LVA", "lv_LV"}, // Latvian (Latvia)
     {"LTH", "LTU", "lt_LT"}, // Lithuanian (Lithuania)
     {"LBX", "LUX", "lb_LU"}, // Luxembourgish (Luxembourg)
-    {"MKI", "MKD", "mk_MK"}, // Macedonian (Former Yugoslav Republic of Macedonia)
+    {"MKI", "MKD", "mk_MK"}, // Macedonian (the Republic of North Macedonia)
     {"MSB", "BRN", "ms_BN"}, // Malay (Brunei Darussalam)
     {"MSL", "MYS", "ms_MY"}, // Malay (Malaysia)
     {"MYM", "IND", "ml_IN"}, // Malayalam (India)
