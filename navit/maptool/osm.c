@@ -407,7 +407,7 @@ struct country_table {
     {798, "Tuvalu"},
     {800, "Uganda"},
     {804, "Ukraine", "3s5c78"},
-    {807, "Macedonia,Македонија"},
+    {807, "North Macedonia,Северна Македонија"},
     {818, "Egypt"},
     {826, "United Kingdom,UK", "3s5c7m"},
     {831, "Guernsey"},
@@ -522,7 +522,7 @@ static char *attrmap = {
     "?	military=danger_area	poi_danger_area\n"
     "?	military=range		poi_military\n"
     "?	natural=bay		poi_bay\n"
-    "?	natural=peak,ele=*		poi_peak\n"  // show only major peaks with elevation
+    "?	natural=peak,ele=*	poi_peak\n"  // show only major peaks with elevation
     "?	natural=tree		poi_tree\n"
     "n	place=city		town_label_2e5\n"
     "n	place=hamlet		town_label_2e2\n"

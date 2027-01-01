@@ -183,7 +183,7 @@ static struct country country[] = {
     {663, NULL,  "MF", "MAF", /* 663 */ _n("Saint Martin (French part)")                  },
     {450, "RM",  "MG", "MDG", /* 450 */ _n("Madagascar")                                  },
     {584, "MH",  "MH", "MHL", /* 584 */ _n("Marshall Islands")                            },
-    {807, "MK",  "MK", "MKD", /* 807 */ _n("Macedonia, the former Yugoslav Republic of")  },
+    {807, "MK",  "MK", "MKD", /* 807 */ _n("North Macedonia, the Republic of")            },
     {466, "RMM", "ML", "MLI", /* 466 */ _n("Mali")                                        },
     {104, "MYA", "MM", "MMR", /* 104 */ _n("Myanmar")                                     },
     {496, "MGL", "MN", "MNG", /* 496 */ _n("Mongolia")                                    },
