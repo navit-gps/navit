@@ -1496,10 +1496,13 @@ static inline struct displayitem_poly_holes *display_add_holes(struct item *item
     holes = (struct displayitem_poly_holes *)*p;
     *p += sizeof(*holes);
     holes->count = 0;
-    holes->ccount = (int *)*p;
-    *p += hole_count * sizeof(int);
+
     holes->coords = (struct coord **)*p;
     *p += hole_count * sizeof(struct coord *);
+
+    holes->ccount = (int *)*p;
+    *p += hole_count * sizeof(int);
+
     item_attr_rewind(item);
     while (item_attr_get(item, attr_poly_hole, &attr)) {
         holes->coords[holes->count] = (struct coord *)*p;
