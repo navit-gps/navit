@@ -1,4 +1,4 @@
-if(BUILD_MAPTOOL AND IOS)
+if(IOS)
 	# Keep the host compiler, SDK and dependencies separate from the iOS toolchain.
 	include(ExternalProject)
 	if(POLICY CMP0114)
@@ -30,8 +30,7 @@ if(BUILD_MAPTOOL AND IOS)
 		BUILD_ALWAYS TRUE
 		INSTALL_COMMAND "")
 	add_dependencies(navit maptool)
-elseif(BUILD_MAPTOOL)
-
+else()
 	find_package(PROTOBUF_C REQUIRED)
 	include_directories(${PROTOBUF_C_INCLUDE_DIR})
 	include_directories(${CMAKE_CURRENT_BINARY_DIR})

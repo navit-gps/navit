@@ -264,7 +264,9 @@ if (USE_LIBGNUINTL AND NOT HAVE_GLIB)
 endif()
 
 
-add_subdirectory (maptool)
+if(BUILD_MAPTOOL)
+	add_subdirectory(maptool)
+endif()
 add_subdirectory (icons)
 add_subdirectory (textures)
 add_subdirectory (maps)
