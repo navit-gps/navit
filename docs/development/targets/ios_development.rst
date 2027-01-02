@@ -131,7 +131,7 @@ GitHub Actions
 The **Build Navit Binaries** workflow runs the ``build_ios`` job for
 both targets on pushes and pull requests after ``sanity_check`` passes.
 Each macOS runner uses ``scripts/build_ios.sh`` and checks the executable's
-platform, the bundled configuration and Berlin map, and the host
+platform, the bundled configuration and the host
 ``maptool``.
 
 Download ``navit-ios-simulator.zip`` or ``navit-ios-device.zip`` from the
@@ -161,7 +161,7 @@ desired build directory.
    cmake --build build/xcode-ios --target maptool
 
 Pass ``-DBUILD_MAPTOOL=OFF`` to skip the host build. The ``SAMPLE_MAP``
-option independently controls the bundled Berlin map.
+option independently controls the bundled sample map.
 
 Build with Xcode
 ----------------
@@ -182,12 +182,11 @@ Simulator project
        -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO
    open build/xcode-ios/navit.xcodeproj
 
-If you already built the simulator app with Ninja, you can reuse its
-downloaded map by adding this option to the CMake command above.
+To bundle a local map, add this option to the CMake command above.
 
 .. code:: bash
 
-   -DSAMPLE_MAP_FILE="$PWD/build/ios-simulator/navit/maps/europe-germany-berlin-2026-11-12.bin"
+   -DSAMPLE_MAP_FILE=/path/to/map.bin
 
 In Xcode, select the ``navit`` scheme and an iOS simulator, such as the
 iPhone 17 Pro. Press Command-B to build or Command-R to run.
@@ -283,17 +282,14 @@ for the project you have already configured.
 Maps
 ----
 
-The default iOS build enables ``SAMPLE_MAP``. The ``sample_map`` target
-downloads the `Berlin
-binfile <https://github.com/navit-gps/gh-actions-mapserver/releases/download/2026-11-12/europe-germany-berlin-2026-11-12.bin>`__
-and generates its XML descriptor. Both files go into
-``share/navit/maps`` in the app bundle. Navit loads the map at startup,
-centered on Berlin (52.5200 N, 13.4050 E).
+The iOS build skips the sample map download. To bundle a local Navit
+map, pass ``-DSAMPLE_MAP_FILE=/path/to/map.bin`` to the build script or
+the CMake configuration command. With ``SAMPLE_MAP`` enabled, the build
+copies the map and its generated XML descriptor into ``share/navit/maps``
+in the app bundle. The default position is Munich (48.1333 N, 11.5666 E).
 
-For an offline build, pass ``-DSAMPLE_MAP_FILE=/path/to/map.bin`` to the
-build script or the CMake configuration command. To restore the download
-after using a local file, pass ``-USAMPLE_MAP_FILE``. Use
-``-DSAMPLE_MAP=OFF`` to omit the bundled map.
+To clear a cached map path, pass ``-USAMPLE_MAP_FILE``. To omit the bundled
+map even when a local path is set, use ``-DSAMPLE_MAP=OFF``.
 If the map view is blank, check whether the current location is within
 the map coverage.
 

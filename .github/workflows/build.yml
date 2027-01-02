@@ -111,8 +111,6 @@ jobs:
           plutil -lint "$app/Info.plist"
           xcrun vtool -show-build "$app/navit" | grep -w 'platform ${{ matrix.platform }}'
           test -s "$app/share/navit/navit.xml"
-          test -s "$app/share/navit/maps/europe-germany-berlin-2026-11-12.bin"
-          test -s "$app/share/navit/maps/europe-germany-berlin-2026-11-12.xml"
           "$build/host/bin/maptool" --help
       - name: Package the unsigned app bundle
         run: |

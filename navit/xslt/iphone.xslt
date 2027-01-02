@@ -13,9 +13,7 @@
    </xsl:template>
    <xsl:template match="/config/navit[1]">
       <xsl:copy>
-         <xsl:copy-of select="@*[name() != 'center']"/>
-         <!-- The bundled Berlin map covers this initial position. -->
-         <xsl:attribute name="center">13.4050 52.5200</xsl:attribute>
+         <xsl:copy-of select="@*"/>
          <xsl:attribute name="timeout">86400</xsl:attribute>
          <xsl:apply-templates/>
       </xsl:copy>

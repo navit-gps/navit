@@ -1,10 +1,5 @@
-if(IOS)
-	set(SAMPLE_MAP_NAME europe-germany-berlin-2026-11-12)
-	set(SAMPLE_MAP_URL "https://github.com/navit-gps/gh-actions-mapserver/releases/download/2026-11-12/${SAMPLE_MAP_NAME}.bin")
-else()
-	set(SAMPLE_MAP_NAME osm_bbox_11.3,47.9,11.7,48.2)
-	set(SAMPLE_MAP_URL "http://www1.navit-project.org/maps/${SAMPLE_MAP_NAME}.bin")
-endif()
+# The iOS bundle cleanup also needs the name when the sample map is disabled.
+set(SAMPLE_MAP_NAME osm_bbox_11.3,47.9,11.7,48.2)
 if(SAMPLE_MAP)
 	set(SAMPLE_MAP_FILE "" CACHE FILEPATH "Local Navit sample map (.bin) for offline builds")
 	set(maptool_args "--attr-debug-level=5")
@@ -25,11 +20,11 @@ if(SAMPLE_MAP)
 				"${SAMPLE_MAP_FILE}" "${CMAKE_CURRENT_BINARY_DIR}/${SAMPLE_MAP_NAME}.bin"
 			DEPENDS "${SAMPLE_MAP_FILE}"
 			VERBATIM)
-	elseif(IOS OR DOWNLOAD_SAMPLE_MAP)
+	elseif(DOWNLOAD_SAMPLE_MAP)
 		add_custom_command (
 			OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${SAMPLE_MAP_NAME}.bin
 			COMMAND ${CMAKE_COMMAND}
-			-D URL=${SAMPLE_MAP_URL}
+			-D URL=http://www1.navit-project.org/maps/${SAMPLE_MAP_NAME}.bin
 			-D DST=${CMAKE_CURRENT_BINARY_DIR}/${SAMPLE_MAP_NAME}.bin
 			-P ${PROJECT_SOURCE_DIR}/cmake/navit_download.cmake
 			VERBATIM
