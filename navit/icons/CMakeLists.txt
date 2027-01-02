@@ -150,7 +150,13 @@ endforeach()
 endif()
 
 add_custom_target(images ALL DEPENDS ${IMAGE_TARGETS})
-add_custom_target(images_resource COMMAND mkdir -p ../resources/share/navit/xpm COMMAND cp ${IMAGE_TARGETS} ../resources/share/navit/xpm)
+if(IOS)
+    # Match the configured icon path used by the iOS bundle.
+    set(image_resource_dir "../resources/${IMAGE_DIR}")
+else()
+    set(image_resource_dir "../resources/share/navit/xpm")
+endif()
+add_custom_target(images_resource COMMAND mkdir -p ${image_resource_dir} COMMAND cp ${IMAGE_TARGETS} ${image_resource_dir})
 add_dependencies(images_resource images)
 
 install(

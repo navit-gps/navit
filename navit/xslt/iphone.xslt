@@ -18,11 +18,24 @@
          <xsl:apply-templates/>
       </xsl:copy>
    </xsl:template>
-   <xsl:template match="/config/navit/vehicle[1]">
-      <xsl:copy><xsl:copy-of select="@*[not(name()='gpsd_query')]"/>
-      <xsl:attribute name="source">iphone:</xsl:attribute>
-      <xsl:attribute name="follow">1</xsl:attribute>
-      <xsl:apply-templates/></xsl:copy>
+   <!-- Keep GPS active at startup and offer the demo vehicle in the vehicle menu. -->
+   <xsl:template match="/config/navit/vehicle[@name='Local GPS']">
+      <xsl:copy>
+         <xsl:copy-of select="@*[not(name()='gpsd_query' or name()='source' or name()='active' or name()='follow')]"/>
+         <xsl:attribute name="source">iphone:</xsl:attribute>
+         <xsl:attribute name="active">1</xsl:attribute>
+         <xsl:attribute name="follow">1</xsl:attribute>
+         <xsl:apply-templates/>
+      </xsl:copy>
+   </xsl:template>
+   <xsl:template match="/config/navit/vehicle[@source='demo://']">
+      <xsl:copy>
+         <xsl:copy-of select="@*[not(name()='enabled' or name()='active' or name()='follow')]"/>
+         <xsl:attribute name="enabled">yes</xsl:attribute>
+         <xsl:attribute name="active">0</xsl:attribute>
+         <xsl:attribute name="follow">1</xsl:attribute>
+         <xsl:apply-templates/>
+      </xsl:copy>
    </xsl:template>
    <xsl:template match="/config/navit/speech">
       <xsl:copy>
@@ -32,8 +45,9 @@
       </xsl:copy>
    </xsl:template>
    <xsl:template match="/config/navit/mapset/xi:include">
-      <map type="binfile" enabled="yes" data="/var/mobile/navit/navitmap.bin" />
-      <map type="binfile" enabled="yes" data="../Documents/navitmap.bin" />
+      <!-- Keep the bundled sample map and allow additional maps in Documents. -->
+      <xsl:copy-of select="."/>
+      <map type="binfile" enabled="yes" data="$NAVIT_USER_DATADIR/*.bin" />
    </xsl:template>
    <xsl:template match="@*|node()">
       <xsl:copy><xsl:apply-templates select="@*|node()"/></xsl:copy>
