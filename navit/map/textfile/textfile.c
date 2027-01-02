@@ -347,7 +347,23 @@ static struct map_priv *map_new_textfile(struct map_methods *meth, struct attr *
         is_pipe = 1;
     }
     wexp = file_wordexp_new(wdata);
+
+    if (!wexp)
+        return NULL;
+
+    if (file_wordexp_get_count(wexp) < 1) {
+        dbg(lvl_error, "file_wordexp_get_count returned 0 for '%s'", data->u.str);
+        file_wordexp_destroy(wexp);
+        return NULL;
+    }
+
     wexp_data = file_wordexp_get_array(wexp);
+
+    if (!wexp_data || !wexp_data[0]) {
+        file_wordexp_destroy(wexp);
+        return NULL;
+    }
+
     *meth = map_methods_textfile;
 
     m = g_new0(struct map_priv, 1);
